@@ -13,17 +13,22 @@ Kebutuhan produk ada di `PRD.md`. Urutan kerja ada di `TASKS.md`. Jangan menyali
    - Apakah semua file yang saya ubah memang dibutuhkan item checklist fase ini?
    - Apakah ada aturan, field, status, atau tarif yang saya tambahkan tanpa dasar di `PRD.md` atau jawaban user?
    - Apakah ada pekerjaan dari fase lain yang ikut saya kerjakan?
-   Jika ada jawaban "ya", batalkan perubahan itu atau laporkan ke user dan minta keputusan sebelum lanjut.
+     Jika ada jawaban "ya", batalkan perubahan itu atau laporkan ke user dan minta keputusan sebelum lanjut.
 7. Centang fase sebagai selesai hanya jika semua butir Cek akhir terpenuhi dan Cek jalur bersih.
-8. Setelah Fase 0, isi bagian "Catatan Teknis" di `TASKS.md` (stack, port, package manager, sistem operasi).
+8. Jaga bagian "Catatan Teknis" di `TASKS.md` tetap sesuai kenyataan jika stack atau konfigurasi berubah.
+9. **Urutan besar:** Fase 1–5 hanya frontend dengan data mock lewat satu lapisan akses data. Jangan membuat database, API, atau logika server sebelum Fase 6. Fase 6–10 membuat backend dan menyambungkan halaman ke API.
 
 ## Jika PRD belum memutuskan sesuatu
 
-Lihat `PRD.md` bagian 11 (Keputusan Terbuka, Q1–Q16). Berhenti dan tanyakan. Jangan mengarang. Jika jawaban user bertentangan dengan PRD, tunjukkan bagian yang bertentangan dan minta keputusan.
+Lihat `PRD.md` bagian 10 (Keputusan Terbuka, Q1–Q18). Berhenti dan tanyakan. Jangan mengarang. Jika jawaban user bertentangan dengan PRD, tunjukkan bagian yang bertentangan dan minta keputusan.
 
 ## Aturan teknis
 
-Ikuti `PRD.md` bagian 9. Ringkasnya: validasi di server, kontrol akses per role, password di-hash, tarif dari database, verifikasi QR dan pembayaran aman dipanggil dua kali, kuota dicek di server/database dan aman terhadap permintaan bersamaan, tanpa secret di kode.
+Ikuti `PRD.md` bagian 8. Ringkasnya: validasi di server, kontrol akses per role, password di-hash, verifikasi QR dan pembayaran aman dipanggil dua kali, kuota dicek di server/database dan aman terhadap permintaan bersamaan, tanpa secret di kode.
+
+## Tarif ditunda
+
+Jangan menambahkan harga, tarif, atau perhitungan biaya otomatis. Nominal transaksi diisi Admin sampai ada keputusan (Q18).
 
 ## Larangan
 
