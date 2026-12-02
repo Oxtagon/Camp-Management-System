@@ -17,22 +17,22 @@ Aturan per fase:
 
 **Tanya dulu:** Q1 (stack dan deploy).
 
-- [ ] Putuskan stack dan catat di `docs/DECISIONS.md`
-- [ ] Inisialisasi project dan struktur folder
-- [ ] Script `dev`, `build`, `test`, `lint`
-- [ ] `.env.example` tanpa nilai rahasia, `.gitignore`
-- [ ] `README.md` cara menjalankan lokal
+- [x] Putuskan stack dan catat di `docs/DECISIONS.md`
+- [x] Inisialisasi project dan struktur folder
+- [x] Script `dev`, `build`, `test`, `lint`
+- [x] `.env.example` tanpa nilai rahasia, `.gitignore`
+- [x] `README.md` cara menjalankan lokal
 
 **Cek akhir:**
 
-- [ ] Apakah `dev`, `build`, `lint`, `test` jalan tanpa error?
-- [ ] Apakah `.env.example` bebas secret?
-- [ ] Apakah belum ada fitur bisnis yang dibuat?
+- [x] Apakah `dev`, `build`, `lint`, `test` jalan tanpa error?
+- [x] Apakah `.env.example` bebas secret?
+- [x] Apakah belum ada fitur bisnis yang dibuat?
 
 **Cek jalur:**
 
-- [ ] Apakah ada tabel, halaman, atau logika bisnis yang ikut dibuat? (Itu mulai Fase 1.)
-- [ ] Apakah ada dependency yang tidak dibutuhkan untuk setup?
+- [x] Apakah ada tabel, halaman, atau logika bisnis yang ikut dibuat? (Itu mulai Fase 1.)
+- [x] Apakah ada dependency yang tidak dibutuhkan untuk setup?
 
 ## Fase 1: Database dan Login Admin
 
@@ -241,7 +241,13 @@ Aturan per fase:
 
 ## Catatan Teknis yang Perlu Diingat
 
-- Stack, port, package manager, dan sistem operasi pengembangan belum ditetapkan. Isi bagian ini setelah Fase 0 selesai.
+- Stack: Next.js 16.4.6 (App Router), React 19.3, TypeScript 5, Tailwind CSS 4.
+- Database/ORM: PostgreSQL + Prisma (dipasang Fase 1).
+- Package manager: npm 11.9.0; Node.js 24.21.0.
+- Test: `node --test` bawaan Node; lint: ESLint 9 + `eslint-config-next`.
+- Port dev: 3000 (default `next dev`).
+- Sistem operasi pengembangan: Windows (win32).
+- Deploy: Vercel + PostgreSQL terkelola (default, belum dikonfirmasi user).
 - Tarif selalu dibaca dari database, bukan ditulis di kode.
 - Verifikasi QR dan konfirmasi pembayaran harus aman dipanggil dua kali.
 - Pemeriksaan kuota harus di server/database, bukan di klien.
