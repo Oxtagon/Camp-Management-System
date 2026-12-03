@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dashboard | Camp Management System",
-  description: "Dashboard Camp Management System",
+  title: "Camp Management System",
+  description: "Sistem manajemen Camp Management System",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

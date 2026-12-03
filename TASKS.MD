@@ -1,6 +1,6 @@
-# TASKS: Camp Management System
+# TASKS: Camp Management System (FCC - Future Combat Camp)
 
-> Daftar pekerjaan berurutan. Centang `[x]` saat selesai. Rujukan kebutuhan ada di `PRD.md`, aturan kerja di `AGENTS.md`.
+> Daftar pekerjaan berurutan. Centang `[x]` saat selesai. Rujukan kebutuhan ada di `PRD.md`, aturan kerja di `AGENTS.md`, rujukan tampilan ada di bagian **Acuan Desain** di bawah.
 
 Legenda: `[x]` selesai, `[ ]` belum, `[~]` sedang dikerjakan.
 
@@ -8,12 +8,69 @@ Legenda: `[x]` selesai, `[ ]` belum, `[~]` sedang dikerjakan.
 
 Aturan per fase:
 
-- **Tanya dulu:** pertanyaan yang harus dijawab user sebelum menulis kode (kode Q merujuk `PRD.md` bagian 11). Cek `docs/DECISIONS.md` dulu; tanyakan hanya yang masih kosong. Tunggu jawaban, lalu catat.
+- **Tanya dulu:** pertanyaan yang harus dijawab user sebelum menulis kode (kode Q merujuk `PRD.md` bagian 11; kode QD adalah pertanyaan baru dari gambar desain, tambahkan ke `PRD.md` bagian 11 dan `docs/DECISIONS.md` setelah dijawab). Cek `docs/DECISIONS.md` dulu; tanyakan hanya yang masih kosong. Tunggu jawaban, lalu catat.
 - **Cek akhir:** pertanyaan yang harus dijawab dengan bukti (file, test, output perintah, tangkapan layar) sebelum fase dicentang selesai.
 - **Cek jalur:** pertanyaan agar tidak keluar jalur. Dijawab setelah Cek akhir; jawaban yang "ya" berarti ada pekerjaan di luar fase yang harus dibatalkan atau dilaporkan.
 - Kerjakan satu fase per sesi, berurutan. Jangan menyentuh hal di luar fase.
 
 Aturan frontend (Fase 1–5): semua halaman memakai **data mock** yang bentuknya mengikuti entitas di `PRD.md` bagian 8. Akses data lewat satu lapisan (misal `lib/data`) agar nanti tinggal diganti ke API. Jangan membuat database, API, atau logika server di fase frontend.
+
+Aturan desain: tampilan Admin mengikuti gambar `docs/design/dashboard-admin.jpeg`. Angka pada data mock dibuat **sama persis** dengan angka di gambar agar hasil bisa dibandingkan berdampingan dengan desain. Jangan menambah elemen visual yang tidak ada di gambar tanpa bertanya.
+
+---
+
+## Acuan Desain (dari `docs/design/dashboard-admin.jpeg`)
+
+**Identitas:** logo FCC + teks "FCC / Future Combat Camp" di kiri atas. Judul halaman "Ringkasan FCC", subjudul "Future Combat Camp · Boxing dan Muay Thai · November 2026 · data contoh".
+
+**Gaya umum:** latar abu sangat terang, kartu putih bersudut membulat besar tanpa garis tebal, banyak ruang kosong, font sans-serif geometris, tombol dan tab berbentuk pil. Item aktif pada navigasi dan toggle berwarna gelap (hampir hitam) dengan teks putih.
+
+**Navigasi atas (pil):** Dashboard, Member, Kelas, Verifikasi, Keuangan. Di kanan: ikon pengaturan, ikon lonceng, avatar inisial admin (contoh "AD").
+
+**Warna semantik (perkiraan dari gambar, ambil nilai pasti dari file desain bila ada):**
+
+| Makna | Warna |
+| --- | --- |
+| Boxing | pink/magenta |
+| Muay Thai | biru |
+| Member aktif | hijau |
+| Akan berakhir | kuning/oranye |
+| Tidak aktif | abu |
+| Uang masuk | teal |
+| Uang keluar | oranye |
+| Visit Umum / Visit Pelajar | ungu tua / ungu muda |
+| Membership Umum / Pelajar | teal tua / teal muda |
+| Penurunan/kenaikan | merah/hijau kecil di samping angka |
+
+**Isi dashboard (urutan dari atas ke bawah, grid 4 kolom di desktop):**
+
+1. Header halaman + tombol `Unduh laporan` (outline) dan `Scan verifikasi` (gelap).
+2. Empat kartu KPI (masing-masing ada ikon bulat berwarna, panah ke detail, angka besar, persen perubahan, rincian kecil):
+   - Member aktif **122** (↑6%), rincian "Boxing 66 · Muay Thai 56".
+   - Absensi bulan ini **472** (↑11%), rincian "Boxing 253 · Muay Thai 219".
+   - Uang masuk **Rp 48,5 jt** (↑5%), rincian "Renew 18 · Baru 9 · Visit 14".
+   - Uang keluar **Rp 21,2 jt** (↓4%), rincian "Cashflow bersih Rp 27,3 jt".
+3. Baris dua: **Absensi per minggu** (grafik batang berpasangan Boxing/Muay Thai, toggle Minggu/Bulan, total dan rata-rata per kelas di bawah) dan **Status member** (donat; Aktif 122 · 73%, Akan berakhir 14 · 8%, Tidak aktif 31 · 19%).
+4. Baris tiga: **Uang masuk dan keluar** (grafik garis dua seri Jun–Nov, toggle 6 bulan/Bulan ini, total masuk Rp 258,1 jt, total keluar Rp 125,1 jt, cashflow bersih Rp 133,0 jt berwarna hijau) dan **Kapasitas sesi hari ini** (84%, "terisi, 67 dari 80 tempat", empat batang per kelas dan sesi, badge "Penuh").
+5. Baris empat: **Antrean verifikasi** (3 baris dengan badge jumlah dan tombol `Buka`), **Pemasukan per sumber** (4 batang) dan **Segera berakhir** (4 member dengan tombol `Perpanjang` dan tautan "Lihat semua 14 member →").
+
+**Data mock acuan (harus cocok dengan gambar):**
+
+- Absensi mingguan Boxing: 58, 64, 61, 70 (total 253, rata-rata 63). Muay Thai: 49, 55, 52, 63 (total 219, rata-rata 55).
+- Uang masuk per bulan Jun–Nov naik sampai 48,5 jt di November; uang keluar kira-kira stabil di 20–22 jt, November 21,2 jt. Total 6 bulan: masuk 258,1 jt, keluar 125,1 jt, bersih 133,0 jt.
+- Kapasitas hari ini (maks 20 per sesi): Boxing Sesi 1 19.00–21.00 = 18/20; Boxing Sesi 2 21.00–23.00 = 20/20 (Penuh); Muay Thai Sesi 1 19.00–21.00 = 12/20; Muay Thai Sesi 2 21.00–23.00 = 17/20. Total 67 dari 80 = 84%.
+- Antrean verifikasi: Pendaftaran menunggu 5, QR absensi menunggu 3, Visit belum lunas 2.
+- Pemasukan November per sumber: Membership Umum Rp 24,0 jt, Membership Pelajar Rp 11,5 jt, Visit Umum Rp 8,0 jt, Visit Pelajar Rp 5,0 jt (total Rp 48,5 jt).
+- Segera berakhir (14 member dalam 14 hari): Andi Pratama (Boxing, berakhir 5 Des), Siti Rahma (Muay Thai, 6 Des), Budi Santoso (Boxing, 8 Des), Dewi Lestari (Muay Thai, 10 Des).
+
+**Pertanyaan baru dari desain (perlu jawaban user, nomor menyusul di PRD):**
+
+- **QD1:** Tombol `Unduh laporan` ada di desain, padahal `PRD.md` melarang ekspor/laporan di luar yang tertulis. Apakah ekspor masuk cakupan? Jika ya: format (PDF/CSV), isi, dan fase mana. Selama belum dijawab, tombol tampil **nonaktif** dan tidak melakukan apa pun.
+- **QD2:** Ikon lonceng: berisi apa (antrean verifikasi, member akan berakhir, lainnya)? Terkait Q12; jangan membuat notifikasi ke kanal luar.
+- **QD3:** Ikon pengaturan dan avatar: berisi apa (profil, ganti password, kelola akun Admin, audit log Super Admin)? Tarif tetap ditunda (Q18).
+- **QD4:** Di desain, setiap member punya satu kelas (Boxing 66 + Muay Thai 56 = 122, dan daftar "Segera berakhir" menyebut satu kelas per member). Apakah member terikat ke satu kelas, atau boleh ikut keduanya? Cek `PRD.md` bagian 8; jika tidak ada field kelas pada member, tanyakan sebelum Fase 1 selesai.
+- **QD5:** Ambang "Segera berakhir" di desain adalah 14 hari. Apakah itu aturan resmi (terkait Q2 dan Q3)? Persen kenaikan/penurunan pada kartu KPI dibandingkan dengan periode apa (bulan lalu)?
+- **QD6:** Apakah kartu dan grafik keuangan di Dashboard (Uang masuk/keluar, cashflow) boleh dilihat Admin biasa, atau hanya Super Admin?
 
 ---
 
@@ -42,21 +99,25 @@ Aturan frontend (Fase 1–5): semua halaman memakai **data mock** yang bentuknya
 
 # BAGIAN A: FRONTEND (data mock)
 
-## Fase 1: Halaman Publik Dasar
+## Fase 1: Halaman Publik Dasar dan Fondasi Desain
 
-**Tanya dulu:** Q17 (acuan desain), Q14 (field form pendaftaran), Q4 (bukti pelajar), Q12 (cara user melihat status).
+**Tanya dulu:** Q14 (field form pendaftaran), Q4 (bukti pelajar), Q12 (cara user melihat status), QD4 (member terikat satu kelas atau tidak, menentukan bentuk data mock). Q17 sebagian terjawab: acuan desain Admin adalah `dashboard-admin.jpeg`. Tanyakan apakah halaman publik (Member/Visit) mengikuti bahasa visual yang sama atau ada acuan sendiri.
 
-- [ ] Layout dasar, komponen bersama (tombol, input, kartu, tabel), responsif desktop/tablet/smartphone
-- [ ] Data mock: contoh pendaftaran
-- [ ] Halaman utama dengan tombol Member dan Visit
-- [ ] Menu Member dengan pilihan Absen dan Daftar
-- [ ] Form pendaftaran member (kategori Pelajar/Umum, validasi di UI)
-- [ ] Halaman status pendaftaran (Pending/Approved/Rejected)
-- [ ] State UI: loading, kosong, error, sukses
+- [~] Simpan gambar desain ke `docs/design/dashboard-admin.jpeg`; catat Q17 dan token desain (warna, radius, font) di `docs/DECISIONS.md`
+- [x] Putuskan cara menggambar grafik (pustaka chart ringan atau SVG buatan sendiri) dan catat di `docs/DECISIONS.md`; tambahkan dependency hanya jika diputuskan di sini
+- [~] Token desain di Tailwind (warna semantik Boxing/Muay Thai/status/uang, radius kartu, bayangan halus, font) sesuai Acuan Desain
+- [~] Layout dasar dan komponen bersama: tombol (gelap, outline), pil/tab, toggle segmen, kartu, input, tabel, badge, batang progres, avatar inisial; responsif desktop/tablet/smartphone
+- [~] Data mock: contoh pendaftaran
+- [~] Halaman utama dengan tombol Member dan Visit
+- [~] Menu Member dengan pilihan Absen dan Daftar
+- [~] Form pendaftaran member (kategori Pelajar/Umum, validasi di UI)
+- [~] Halaman status pendaftaran (Pending/Approved/Rejected)
+- [~] State UI: loading, kosong, error, sukses
 
 **Cek akhir:**
 
 - [ ] Apakah halaman tampil baik di lebar ponsel dan desktop (bukti tangkapan layar)?
+- [ ] Apakah token warna dan komponen bersama cocok dengan gambar desain?
 - [ ] Apakah AC-01 terpenuhi di sisi tampilan?
 - [ ] Apakah `lint` dan `build` lulus?
 
@@ -65,15 +126,16 @@ Aturan frontend (Fase 1–5): semua halaman memakai **data mock** yang bentuknya
 - [ ] Apakah saya membuat database, API, atau logika server? (Itu Bagian B.)
 - [ ] Apakah saya membuat halaman Visit, Absen, atau Admin? (Itu Fase 2 dan seterusnya.)
 - [ ] Apakah saya menambah harga, tarif, atau perhitungan biaya? (Tarif ditunda, lihat Q18.)
+- [ ] Apakah saya menambah dependency grafik di luar keputusan yang dicatat?
 
 ## Fase 2: Halaman Visit dan Absen Member
 
-**Tanya dulu:** Q10 (masa berlaku QR), Q9 (login/identifikasi member), Q5 (jadwal untuk data mock), Q6 (kuota Visit).
+**Tanya dulu:** Q10 (masa berlaku QR), Q9 (login/identifikasi member), Q5 (jadwal untuk data mock; desain memakai 2 sesi per kelas: 19.00–21.00 dan 21.00–23.00), Q6 (kuota Visit).
 
 - [ ] Form Visit (nama, kategori, telepon sesuai kebijakan)
 - [ ] Halaman tampilan QR/barcode untuk visit (data mock), termasuk status dan masa berlaku
 - [ ] Halaman identifikasi member sesuai jawaban Q9
-- [ ] Halaman pilih tanggal, sesi, dan kelas (Boxing/Muay Thai), kuota tersisa dari data mock
+- [ ] Halaman pilih tanggal, sesi, dan kelas (Boxing/Muay Thai), kuota tersisa dari data mock; badge "Penuh" untuk sesi 20/20, gaya sama dengan kartu Kapasitas di desain
 - [ ] Halaman QR absensi dan halaman status absensi member
 - [ ] Pesan penolakan di UI (membership tidak aktif, sesi penuh, absensi ganda)
 
@@ -89,72 +151,116 @@ Aturan frontend (Fase 1–5): semua halaman memakai **data mock** yang bentuknya
 - [ ] Apakah mekanisme identifikasi member sesuai jawaban Q9, bukan asumsi saya?
 - [ ] Apakah saya menerapkan kuota untuk Visit padahal Q6 belum dijawab?
 
-## Fase 3: Admin: Login, Layout, dan Dashboard
+## Fase 3: Admin: Login, Layout, dan Dashboard (sesuai desain)
 
-**Tanya dulu:** Q13 (login Admin email atau username).
+**Tanya dulu:** Q13 (login Admin email atau username), QD2 (isi lonceng), QD3 (isi pengaturan/avatar), QD5 (ambang 14 hari, pembanding persen), QD6 (siapa boleh melihat kartu keuangan).
 
-- [ ] Halaman login Admin
-- [ ] Layout dashboard dengan navigasi (menu menyesuaikan role Admin/Super Admin, dari data mock)
-- [ ] Dashboard: member aktif/akan berakhir/tidak aktif, antrean pendaftaran, QR menunggu verifikasi
-- [ ] Dashboard: rekap absensi harian/mingguan/bulanan dengan filter Boxing/Muay Thai
-- [ ] Dashboard: penggunaan kapasitas per sesi dan visit per kategori
+> **Status 2026-12-03:** Dashboard dikerjakan lebih dulu atas permintaan user. Layout memakai shell Capitalio (sidebar + topbar) dengan konten FCC yang sudah ada. QD2, QD3, QD5, dan QD6 sudah dijawab; Q13 belum karena login ditunda. Menu Super Admin dan perbandingan visual dengan `docs/design/dashboard-admin.jpeg` belum selesai.
+
+**Layout dan navigasi**
+
+- [ ] Halaman login Admin (logo FCC, gaya kartu sama dengan desain) — ditunda; user memilih dashboard saja.
+- [x] Shell layout Capitalio: sidebar brand FCC + menu Dashboard/Member/Kelas/Verifikasi/Keuangan, Pengaturan/Notifikasi, avatar Admin; topbar berisi judul, subjudul, periode, `Unduh laporan`, dan `Scan verifikasi`
+- [ ] Menu Super Admin (mis. audit log) hanya muncul pada tampilan Super Admin, ditempatkan sesuai jawaban QD3, dari data mock — belum dibuat; QD3 memilih placeholder statis.
+- [x] Navigasi responsif: sidebar tetap di desktop/tablet, menjadi sheet di ponsel lewat tombol menu; tidak ada gulir horizontal pada 1440/768/390 px.
+- [x] Header halaman/topbar: judul, subjudul (periode dan label "data contoh"), tombol `Unduh laporan` (nonaktif sampai QD1 dijawab) dan `Scan verifikasi` (placeholder Fase 4)
+
+**Komponen dashboard**
+
+- [x] Komponen kartu KPI: ikon berwarna, panah tautan (desktop), angka besar, chip perubahan persen (naik hijau, turun merah), rincian kecil
+- [x] Kartu KPI: Member aktif, Absensi bulan ini, Uang masuk, Uang keluar (angka mock sesuai Acuan Desain)
+- [x] Grafik batang absensi per minggu (Boxing pink, Muay Thai biru), toggle Minggu/Bulan, total dan rata-rata per kelas
+- [x] Donat status member (Aktif, Akan berakhir, Tidak aktif) dengan legenda jumlah dan persen; angka di tengah
+- [x] Grafik garis uang masuk dan keluar Jun–Nov, toggle 6 bulan/Bulan ini, ringkasan total masuk, total keluar, cashflow bersih
+- [x] Kartu kapasitas sesi hari ini: persen total, "67 dari 80 tempat", batang per kelas dan sesi, badge "Penuh"; maksimal 20 per sesi
+- [x] Kartu antrean verifikasi: Pendaftaran menunggu, QR absensi menunggu, Visit belum lunas, tombol `Buka` (tautan placeholder ke Fase 4)
+- [x] Kartu pemasukan per sumber: Membership Umum, Membership Pelajar, Visit Umum, Visit Pelajar
+- [x] Kartu segera berakhir: daftar 4 member, tombol `Perpanjang`, tautan "Lihat semua 14 member →" (placeholder)
+- [x] State tiap kartu: loading (skeleton), kosong, error — pratinjau lewat `/dashboard?state=loading|empty|error`; normal `/dashboard` siap.
+- [x] Semua angka berasal dari lapisan data mock (`lib/data`), tidak ditulis keras di komponen
 
 **Cek akhir:**
 
-- [ ] Apakah dashboard terbaca baik di tablet dan desktop?
-- [ ] Apakah menu Super Admin tidak muncul pada tampilan Admin biasa?
-- [ ] Apakah `lint` dan `build` lulus?
+- [~] Apakah tampilan desktop (±1280px) cocok dengan gambar desain, dibandingkan berdampingan (bukti tangkapan layar)? — tertunda; `docs/design/dashboard-admin.jpeg` belum tersedia.
+- [x] Apakah tablet (±768px) dan ponsel (±390px) terbaca tanpa potongan atau gulir horizontal? — body scrollWidth = viewport pada 1440/768/390; sidebar tetap di desktop/tablet dan menjadi sheet di ponsel.
+- [~] Apakah semua angka mock cocok dengan gambar (472, 122, 48,5 jt, 21,2 jt, 84%, dan seterusnya)? — angka acuan TASKS sudah dipakai; nilai turunan bulanan/mingguan menunggu cek gambar.
+- [x] Apakah menu Super Admin tidak muncul pada tampilan Admin biasa? — belum ada menu Super Admin di tampilan ini.
+- [x] Apakah `lint` dan `build` lulus? — lint exit 0 (1 warning lama Capitalio), build exit 0, test 1 pass.
 
 **Cek jalur:**
 
-- [ ] Apakah saya membuat autentikasi asli, sesi, atau pembatasan akses di server? (Itu Fase 6.)
-- [ ] Apakah ada angka dashboard yang dihitung dengan logika server? (Itu Fase 10; di sini cukup data mock.)
+- [x] Apakah saya membuat autentikasi asli, sesi, atau pembatasan akses di server? (Itu Fase 6.) — tidak.
+- [x] Apakah ada angka dashboard yang dihitung dengan logika server? (Itu Fase 10; di sini cukup data mock.) — tidak; data mock.
+- [x] Apakah tombol `Unduh laporan` melakukan sesuatu padahal QD1 belum dijawab? — tidak; nonaktif.
+- [x] Apakah lonceng mengirim atau menampilkan notifikasi sungguhan? (Q12/QD2; di sini hanya tampilan.) — tidak; placeholder.
+- [x] Apakah saya membuat halaman tujuan tombol (Scan, Perpanjang, Buka)? (Itu Fase 4.) — tidak; placeholder.
 
-## Fase 4: Admin: Verifikasi dan Pengelolaan Data
+## Fase 4: Admin: Verifikasi, Member, dan Kelas
+
+Pemetaan ke navigasi desain: menu **Verifikasi**, **Member**, dan **Kelas**.
 
 **Tanya dulu:** Q11 (perangkat scan), Q2 (periode membership), Q3 (perpanjangan), Q8 (metode pembayaran, pembatalan), Q5 (jadwal kelas), Q16 (siapa koreksi absensi).
 
-- [ ] Halaman Scan/Verifikasi: input kode manual dan pemindai sesuai Q11
+**Menu Verifikasi**
+
+- [ ] Halaman Scan/Verifikasi: input kode manual dan pemindai sesuai Q11 (tujuan tombol `Scan verifikasi`)
 - [ ] Tampilan detail hasil scan (visit atau absensi): identitas, kategori, kelas/sesi, status
 - [ ] Tombol Setujui/Tolak (dengan alasan) dan konfirmasi pembayaran (isian nominal oleh Admin)
-- [ ] Halaman antrean pendaftaran: detail, setujui/tolak
-- [ ] Halaman member dan membership: masa aktif, riwayat perpanjangan, tombol perpanjang, daftar akan/sudah berakhir
+- [ ] Halaman antrean dengan tiga tab/filter yang cocok dengan kartu dashboard: Pendaftaran menunggu, QR absensi menunggu, Visit belum lunas (tujuan tombol `Buka`)
+- [ ] Detail pendaftaran: setujui/tolak dengan alasan
 - [ ] Halaman riwayat visit dengan filter tanggal dan kategori
-- [ ] Halaman kelola kelas dan sesi (kapasitas default 20, tidak bisa lebih)
+
+**Menu Member**
+
+- [ ] Halaman daftar member dengan filter status (Aktif, Akan berakhir, Tidak aktif) dan kelas, mengikuti jawaban QD4
+- [ ] Detail member dan membership: masa aktif, riwayat perpanjangan
+- [ ] Tombol/dialog `Perpanjang` (tujuan tombol di kartu Segera berakhir) dan daftar akan/sudah berakhir (tujuan tautan "Lihat semua 14 member")
+
+**Menu Kelas**
+
+- [ ] Halaman kelola kelas dan sesi Boxing/Muay Thai (kapasitas default 20, tidak bisa lebih)
 - [ ] Halaman rekap absensi dan formulir koreksi (dengan alasan)
 
 **Cek akhir:**
 
+- [ ] Apakah tombol dari dashboard (`Scan verifikasi`, `Buka`, `Perpanjang`, tautan lihat semua) mengarah ke halaman yang benar?
 - [ ] Apakah semua tombol dan formulir tampil lengkap dengan state kosong, loading, dan error?
 - [ ] Apakah isian kapasitas tidak bisa diisi lebih dari 20 di UI?
 - [ ] Apakah halaman scan bisa dipakai di layar ponsel?
+- [ ] Apakah gaya halaman konsisten dengan desain dashboard (kartu, pil, warna)?
 - [ ] Apakah `lint` dan `build` lulus?
 
 **Cek jalur:**
 
 - [ ] Apakah saya membuat logika persetujuan, pembayaran, atau kuota yang jalan sungguhan? (Itu Bagian B.)
 - [ ] Apakah ada status baru di luar yang ada di BR-07?
+- [ ] Apakah saya menambah harga atau tarif pada dialog Perpanjang? (Tarif ditunda, Q18.)
 
-## Fase 5: Admin: Keuangan dan Pengaturan Tarif
+## Fase 5: Admin: Keuangan dan Pengaturan
 
-**Tanya dulu:** Q15 (kategori pengeluaran dan bukti).
+Pemetaan ke navigasi desain: menu **Keuangan** serta ikon pengaturan/avatar.
+
+**Tanya dulu:** Q15 (kategori pengeluaran dan bukti), QD3 (isi pengaturan), QD6 (akses keuangan Admin biasa).
 
 - [ ] Halaman form dan daftar pengeluaran
-- [ ] Halaman rekap pemasukan membership dan visit per kategori
-- [ ] Halaman cashflow bersih per periode dengan filter tanggal, minggu, bulan, dan jenis transaksi
+- [ ] Halaman rekap pemasukan membership dan visit per kategori (Membership Umum/Pelajar, Visit Umum/Pelajar, selaras dengan kartu "Pemasukan per sumber")
+- [ ] Halaman cashflow bersih per periode dengan filter tanggal, minggu, bulan, dan jenis transaksi (grafik garis gaya dashboard)
 - [ ] Halaman riwayat transaksi dengan admin pencatat
-- [ ] Halaman daftar audit log untuk Super Admin (Should)
+- [ ] Halaman daftar audit log untuk Super Admin (Should), diakses sesuai jawaban QD3
+- [ ] Halaman/menu pengaturan dan avatar sebatas isi yang disetujui di QD3
 
 **Cek akhir:**
 
 - [ ] Apakah halaman keuangan terbaca di desktop dan tablet?
+- [ ] Apakah total di halaman rekap sama dengan angka di dashboard (Rp 48,5 jt, 21,2 jt, 133,0 jt)?
 - [ ] Apakah halaman audit log hanya tampil pada tampilan Super Admin?
 - [ ] Apakah `lint` dan `build` lulus?
 
 **Cek jalur:**
 
 - [ ] Apakah saya menghitung cashflow dengan logika server? (Itu Fase 10; di sini cukup data mock.)
-- [ ] Apakah saya menambah laporan, ekspor, atau saldo kas di luar `PRD.md`?
+- [ ] Apakah saya menambah laporan, ekspor, atau saldo kas di luar `PRD.md`? (Termasuk fungsi `Unduh laporan`, lihat QD1.)
+- [ ] Apakah saya menambah isi pengaturan yang tidak disetujui di QD3?
 
 ---
 
@@ -164,7 +270,7 @@ Setiap fase backend berakhir dengan **menyambungkan halaman frontend terkait ke 
 
 ## Fase 6: Database, Login, dan Audit Log
 
-**Tanya dulu:** cek `docs/DECISIONS.md`; tanyakan yang masih kosong: Q4, Q9 (menentukan skema member), Q13.
+**Tanya dulu:** cek `docs/DECISIONS.md`; tanyakan yang masih kosong: Q4, Q9 (menentukan skema member), Q13, QD4 (apakah member punya kelas tetap, menentukan skema).
 
 - [ ] Skema database (Prisma) untuk semua entitas di `PRD.md` bagian 8
 - [ ] Constraint unik: absensi (member + sesi) dan token QR
@@ -173,7 +279,7 @@ Setiap fase backend berakhir dengan **menyambungkan halaman frontend terkait ke 
 - [ ] Role Admin dan Super Admin, kontrol akses di semua route Admin
 - [ ] Seed akun Super Admin lewat env atau perintah CLI
 - [ ] Audit log dasar (aktor, aktivitas, objek, waktu, nilai sebelum/sesudah)
-- [ ] Sambungkan halaman login dan layout Admin (Fase 3)
+- [ ] Sambungkan halaman login dan layout Admin (Fase 3), termasuk avatar inisial dari akun asli
 
 **Cek akhir:**
 
@@ -184,7 +290,7 @@ Setiap fase backend berakhir dengan **menyambungkan halaman frontend terkait ke 
 
 **Cek jalur:**
 
-- [ ] Apakah ada field di skema yang tidak ada di `PRD.md` bagian 8?
+- [ ] Apakah ada field di skema yang tidak ada di `PRD.md` bagian 8? (Field yang datang dari desain, mis. kelas pada member, hanya boleh ada jika QD4 dijawab dan PRD diperbarui.)
 - [ ] Apakah saya membuat API tarif, pendaftaran, atau pembayaran? (Itu Fase 7 dan 8.)
 - [ ] Apakah saya mengubah tampilan di luar penyambungan login?
 
@@ -211,13 +317,13 @@ Setiap fase backend berakhir dengan **menyambungkan halaman frontend terkait ke 
 
 ## Fase 8: API Persetujuan, Membership, dan Pembayaran
 
-**Tanya dulu:** cek `docs/DECISIONS.md`; tanyakan yang masih kosong: Q2, Q3, Q8.
+**Tanya dulu:** cek `docs/DECISIONS.md`; tanyakan yang masih kosong: Q2, Q3, Q8, QD5 (ambang akan berakhir).
 
 - [ ] API antrean pendaftaran, setujui/tolak dengan alasan
 - [ ] Konfirmasi pembayaran manual dan transaksi membership (nominal diisi Admin)
 - [ ] Buat profil member dan membership aktif; perpanjangan (periode baru, riwayat lama tetap)
 - [ ] API verifikasi Visit: setujui/tolak, konfirmasi pembayaran, pemasukan visit, tandai token terpakai
-- [ ] Daftar membership akan/sudah berakhir (Should)
+- [ ] Daftar membership akan/sudah berakhir (Should), memakai ambang dari QD5
 - [ ] Audit log persetujuan, pembayaran, dan verifikasi
 - [ ] Sambungkan halaman Fase 4 untuk pendaftaran, membership, visit, dan scan Visit
 
@@ -264,9 +370,18 @@ Setiap fase backend berakhir dengan **menyambungkan halaman frontend terkait ke 
 
 ## Fase 10: API Dashboard dan Keuangan
 
-**Tanya dulu:** cek `docs/DECISIONS.md`; tanyakan yang masih kosong: Q15.
+**Tanya dulu:** cek `docs/DECISIONS.md`; tanyakan yang masih kosong: Q15, QD1 (ekspor laporan), QD2 (isi lonceng), QD5 (pembanding persen), QD6 (akses keuangan).
 
-- [ ] API ringkasan dashboard dan rekap absensi harian/mingguan/bulanan (filter kelas)
+Satu endpoint ringkasan per kartu dashboard agar tiap kartu bisa dimuat dan gagal sendiri-sendiri:
+
+- [ ] API KPI: member aktif (per kelas), absensi bulan ini (per kelas), uang masuk (rincian renew/baru/visit), uang keluar, cashflow bersih, dan persen perubahan terhadap periode pembanding (QD5)
+- [ ] API rekap absensi per minggu/bulan dengan filter kelas, plus total dan rata-rata
+- [ ] API status member (aktif, akan berakhir, tidak aktif; jumlah dan persen)
+- [ ] API uang masuk dan keluar per bulan (6 bulan/bulan ini)
+- [ ] API kapasitas sesi hari ini (terisi per sesi, total, status penuh), dihitung dari data kuota yang sama dengan Fase 9
+- [ ] API jumlah antrean verifikasi (pendaftaran, QR absensi, visit belum lunas)
+- [ ] API pemasukan per sumber (Membership Umum/Pelajar, Visit Umum/Pelajar)
+- [ ] API member segera berakhir dengan jumlah total
 - [ ] API pengeluaran (CRUD dengan audit log)
 - [ ] API rekap pemasukan membership dan visit per kategori
 - [ ] Cashflow bersih per periode (pemasukan terkonfirmasi − pengeluaran) dan riwayat transaksi
@@ -276,13 +391,14 @@ Setiap fase backend berakhir dengan **menyambungkan halaman frontend terkait ke 
 
 - [ ] Apakah hanya transaksi terkonfirmasi yang masuk pemasukan?
 - [ ] Apakah ada test cashflow dengan data contoh yang cocok dengan hitungan manual?
-- [ ] Apakah angka dashboard cocok dengan data mentah?
+- [ ] Apakah angka tiap kartu dashboard cocok dengan data mentah (termasuk jumlah per kelas yang dijumlahkan sama dengan total)?
+- [ ] Apakah total "Pemasukan per sumber" sama dengan KPI Uang masuk, dan batang kapasitas sama dengan kuota di database?
 - [ ] Apakah AC-09 dan AC-10 terpenuhi?
 - [ ] Apakah tidak ada data mock tersisa di kode produksi?
 
 **Cek jalur:**
 
-- [ ] Apakah saya menambah laporan, ekspor, atau saldo kas di luar `PRD.md`?
+- [ ] Apakah saya menambah laporan, ekspor, atau saldo kas di luar `PRD.md`? (Ekspor hanya jika QD1 disetujui.)
 - [ ] Apakah ada jenis transaksi selain membership dan visit?
 
 ## Fase 11: Pengujian Akhir
@@ -291,7 +407,8 @@ Setiap fase backend berakhir dengan **menyambungkan halaman frontend terkait ke 
 
 - [ ] Test alur: daftar → aktivasi → absen → verifikasi
 - [ ] Test alur: visit → verifikasi → pemasukan
-- [ ] Test akses per role di semua route Admin
+- [ ] Test akses per role di semua route Admin (termasuk kartu keuangan sesuai QD6)
+- [ ] Bandingkan tampilan akhir dashboard dengan `docs/design/dashboard-admin.jpeg` di desktop, tablet, dan ponsel
 - [ ] Pastikan tidak ada secret di repo
 - [ ] Jalankan seluruh lint, typecheck, test, build
 
@@ -317,6 +434,11 @@ Setiap fase backend berakhir dengan **menyambungkan halaman frontend terkait ke 
 - Sistem operasi pengembangan: Windows (win32).
 - Deploy: Vercel + PostgreSQL terkelola (default, belum dikonfirmasi user).
 - Fase 1–5 memakai data mock lewat satu lapisan akses data; diganti ke API di Fase 6–10.
+- Acuan tampilan Admin: `docs/design/dashboard-admin.jpeg`. Data mock memakai angka dari gambar itu. Gambar belum tersedia per 2026-12-03; perbandingan visual dashboard masih tertunda.
+- Grafik: SVG buatan sendiri (diputuskan di Fase 1); Recharts dari template Capitalio tidak dipakai untuk dashboard FCC.
+- Layout dashboard FCC memakai shell Capitalio (`SidebarProvider` + `Sidebar` + `dashboard.css`) dengan konten FCC. Komponen Capitalio lama tetap ada dan tidak diubah.
+- State dashboard: pratinjau `/dashboard?state=loading|empty|error`; normal `/dashboard` siap. Route dashboard dirender dinamis (`instant = false`) karena membaca query state.
 - Tarif ditunda (Q18). Jangan menambahkan harga atau perhitungan tarif; nominal transaksi diisi Admin.
+- Tombol `Unduh laporan` tetap nonaktif sampai QD1 dijawab.
 - Verifikasi QR dan konfirmasi pembayaran harus aman dipanggil dua kali.
 - Pemeriksaan kuota harus di server/database, bukan di klien.

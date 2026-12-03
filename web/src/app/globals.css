@@ -48,6 +48,30 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+@theme inline {
+  --font-display: var(--font-geist-sans);
+  --color-fcc-bg: var(--fcc-bg);
+  --color-fcc-surface: var(--fcc-surface);
+  --color-fcc-ink: var(--fcc-ink);
+  --color-fcc-muted: var(--fcc-muted);
+  --color-fcc-line: var(--fcc-line);
+  --color-fcc-boxing: var(--fcc-boxing);
+  --color-fcc-muaythai: var(--fcc-muaythai);
+  --color-fcc-active: var(--fcc-active);
+  --color-fcc-ending: var(--fcc-ending);
+  --color-fcc-inactive: var(--fcc-inactive);
+  --color-fcc-income: var(--fcc-income);
+  --color-fcc-expense: var(--fcc-expense);
+  --color-fcc-visit-general: var(--fcc-visit-general);
+  --color-fcc-visit-student: var(--fcc-visit-student);
+  --color-fcc-membership-general: var(--fcc-membership-general);
+  --color-fcc-membership-student: var(--fcc-membership-student);
+  --color-fcc-positive: var(--fcc-positive);
+  --color-fcc-negative: var(--fcc-negative);
+  --radius-fcc: var(--fcc-radius);
+  --shadow-fcc: var(--fcc-shadow);
+}
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -81,6 +105,26 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --fcc-bg: #f5f5f2;
+  --fcc-surface: #ffffff;
+  --fcc-ink: #171717;
+  --fcc-muted: #6b6b6b;
+  --fcc-line: #e7e5e0;
+  --fcc-boxing: #e23e8c;
+  --fcc-muaythai: #3b6ef6;
+  --fcc-active: #1f9d61;
+  --fcc-ending: #e8a317;
+  --fcc-inactive: #8a8a8a;
+  --fcc-income: #0e8f7e;
+  --fcc-expense: #e9782e;
+  --fcc-visit-general: #5b2a86;
+  --fcc-visit-student: #b58ad9;
+  --fcc-membership-general: #0f6b5e;
+  --fcc-membership-student: #8fd3c7;
+  --fcc-positive: #1f9d61;
+  --fcc-negative: #d64545;
+  --fcc-radius: 1.75rem;
+  --fcc-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 16px 40px rgb(0 0 0 / 0.05);
 }
 
 .dark {
