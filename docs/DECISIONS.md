@@ -43,6 +43,13 @@
 | QD11 | 3 | Susunan topbar setelah navbar dipusatkan? | Navbar tunggal di tengah atas berisi logo, tab, ikon Unduh laporan, ikon Scan verifikasi, dan avatar; judul/subjudul/periode dihapus. | 2026-12-05 |
 | QD12 | 3 | Posisi ikon Unduh laporan dan Scan verifikasi? | Unduh laporan masuk grup Pengaturan/Notifikasi (nonaktif); ikon Scan verifikasi dihapus; avatar tetap di ujung navbar. | 2026-12-05 |
 | QD13 | 3 | Logo brand di navbar dashboard? | Ganti ikon lucide `Swords` dengan `src/app/icon.png` (logo Future Combat Camp). | 2026-12-05 |
+| QD14 | 3 | Isi empat kartu KPI setelah feedback? | Hapus grafik mini dari keempat kartu KPI; pertahankan label, ikon, angka, chip perubahan, rincian, dan panah detail. | 2026-12-05 |
+| QD15 | 3 | Posisi navbar dan logo setelah feedback? | Navbar menjadi dock tetap di bawah tengah; logo dihapus dari navbar; tab dan avatar tetap. | 2026-12-05 |
+| QD16 | 3 | Posisi Pengaturan/Notifikasi/Unduh/avatar setelah feedback? | Dipisah ke navbar utilitas di atas; dock bawah hanya tab utama Dashboard/Member/Kelas/Verifikasi/Keuangan. | 2026-12-05 |
+| QD17 | 3 | Bentuk navbar utilitas setelah feedback? | Full-width; logo `src/app/icon.png` di kiri; tab utilitas dan avatar di kanan. | 2026-12-05 |
+| QD18 | 3 | Pemisahan pill utilitas di dalam navbar? | Tab utilitas digabung langsung ke navbar full-width tanpa pill terpisah; logo kiri, aksi kanan. | 2026-12-05 |
+| QD19 | 3 | Warna latar dashboard setelah feedback? | Putih (`bg-white`). | 2026-12-05 |
+| QD20 | 3 | Kontras latar dashboard setelah feedback? | Latar dashboard dibuat lebih gelap dari card, navbar, dan dock: `--fcc-bg: #ECECE8`; card/navbar/dock tetap putih. | 2026-12-05 |
 
 ## Keputusan Desain Fase 1
 
@@ -50,7 +57,7 @@ Gambar `docs/design/dashboard-admin.jpeg` belum tersedia saat implementasi dimul
 
 | Token | Nilai | Pemakaian |
 | --- | --- | --- |
-| Latar halaman | `#F5F5F2` | Abu sangat terang |
+| Latar halaman | `#ECECE8` | Lebih gelap dari card/navbar/dock (QD20) |
 | Permukaan kartu | `#FFFFFF` | Kartu, form, panel |
 | Teks utama | `#171717` | Judul dan angka |
 | Teks sekunder | `#6B6B6B` | Subjudul, label |
@@ -73,16 +80,16 @@ Gambar `docs/design/dashboard-admin.jpeg` belum tersedia saat implementasi dimul
 | Font judul | Geist Sans | Geometris |
 | Font isi | Inter | Teks dan form |
 
-**Grafik:** dashboard FCC memakai Recharts yang sudah ada dari template Capitalio (`AreaChart`, `BarChart`, `PieChart`) dan komponen bersama `DashboardChartTooltip`; tidak ada dependency chart baru. Pemetaan kartu KPI: Member aktif → pola Portfolio return (bars), Absensi bulan ini → bar chart Capitalio, Uang masuk → area chart seperti Absensi bulan ini, Uang keluar → Total Net worth (line/area). Target progress pada pola Portfolio return tidak dipakai karena PRD/TASKS tidak menetapkan angka target member.
+**Grafik:** dashboard FCC memakai Recharts yang sudah ada dari template Capitalio (`AreaChart`, `BarChart`, `PieChart`) dan komponen bersama `DashboardChartTooltip`; tidak ada dependency chart baru. Empat kartu KPI tidak memakai grafik mini (QD14); grafik utama tetap di kartu Absensi per minggu, Uang masuk dan keluar, serta donat member. Tidak ada target progress Portfolio return karena PRD/TASKS tidak menetapkan angka target member.
 
 ## Catatan Implementasi Fase 3
 
 - Dashboard dikerjakan lebih dulu atas permintaan user. Halaman login Admin belum dibuat; user memilih **Dashboard saja**, sehingga Q13 tetap kosong dan login ditunda ke Fase 6.
 - State per kartu dapat dipratinjau di `/dashboard?state=loading`, `?state=empty`, atau `?state=error`; `/dashboard` normal menampilkan data contoh.
-- Atas permintaan user, dashboard memakai **navbar tunggal di tengah atas** dengan logo `src/app/icon.png`, tab `ExpandableTabs` (Dashboard/Member/Kelas/Verifikasi/Keuangan, Pengaturan/Notifikasi), ikon `Unduh laporan` nonaktif di grup Pengaturan/Notifikasi, dan avatar Admin. Blok judul/subjudul/periode terpisah dan ikon Scan verifikasi dihapus. `DashboardLayout` Capitalio dipakai dengan `sidebar={null}`; komponen lama tetap ada dan hanya ditambah dukungan sidebar opsional. Navigasi memakai `framer-motion` dan `usehooks-ts`.
+- Atas permintaan user, dashboard memakai **navbar utilitas full-width di atas** dengan logo `src/app/icon.png` di kiri serta tab Pengaturan/Notifikasi, ikon `Unduh laporan` nonaktif, dan avatar Admin di kanan. Tab utilitas menyatu langsung ke navbar tanpa pill terpisah. Tab utama Dashboard/Member/Kelas/Verifikasi/Keuangan berada di **dock tetap bawah tengah**. Blok judul/subjudul/periode terpisah dan ikon Scan verifikasi dihapus. Konten dashboard diberi ruang bawah agar tidak tertutup dock. Latar dashboard memakai `bg-fcc-bg` (`#ECECE8`), lebih gelap dari card/navbar/dock yang putih (QD20). `DashboardLayout` Capitalio dipakai dengan `sidebar={null}`; komponen lama tetap ada dan hanya ditambah dukungan sidebar opsional. Navigasi memakai `framer-motion` dan `usehooks-ts`.
 - `docs/design/dashboard-admin.jpeg` masih belum tersedia. Angka yang ditetapkan di `TASKS.MD` sudah dipakai; nilai bulanan Jun–Okt dan pecahan mingguan November adalah mock turunan sampai gambar asli diperiksa.
 - Dashboard memakai data mock dari `web/src/lib/data/dashboard.ts`; tidak ada autentikasi, API, atau perhitungan server. Route `/dashboard` dirender dinamis (`instant = false`) karena membaca query state.
-- Kartu KPI memakai pola ringkasan Capitalio; angka tetap dari lapisan data mock. Uang masuk memakai area chart seperti Absensi bulan ini dengan seri pemasukan bulanan yang sudah ada; tidak ada tarif atau perhitungan baru.
+- Kartu KPI tidak memakai grafik mini (QD14); angka tetap dari lapisan data mock. Uang masuk memakai area chart seperti Absensi bulan ini dengan seri pemasukan bulanan yang sudah ada; tidak ada tarif atau perhitungan baru.
 - Donat kartu member diubah menjadi komposisi Member Boxing/Member Muay Thai/Visit atas feedback user 2026-12-04. Angka 66 dan 56 berasal dari rincian KPI Member aktif; angka 14 berasal dari rincian Visit. Tidak ada field atau angka baru di luar data mock.
 
 ## Perubahan Keputusan
@@ -96,4 +103,11 @@ Gambar `docs/design/dashboard-admin.jpeg` belum tersedia saat implementasi dimul
 | 2026-12-05 | QD11 | Navbar di bawah blok judul/aksi | Navbar tunggal di tengah atas; Unduh/Scan/avatar di dalam navbar; judul/subjudul/periode dihapus | Feedback user pada halaman `/dashboard` |
 | 2026-12-05 | QD12 | Unduh dan Scan berada di ujung kanan navbar | Unduh laporan masuk grup Pengaturan/Notifikasi (nonaktif); ikon Scan verifikasi dihapus; avatar tetap di ujung navbar | Feedback user pada halaman `/dashboard` |
 | 2026-12-05 | QD13 | Logo brand memakai ikon lucide `Swords` | Logo brand memakai `src/app/icon.png` | Feedback user pada halaman `/dashboard` |
+| 2026-12-05 | QD14 | Empat kartu KPI memakai grafik mini pola Capitalio | Grafik mini dihapus; kartu KPI hanya menampilkan label, ikon, angka, chip perubahan, rincian, dan panah detail | Feedback user pada halaman `/dashboard` |
+| 2026-12-05 | QD15 | Navbar berada di atas dengan logo `icon.png` | Navbar menjadi dock tetap di bawah tengah; logo dihapus dari navbar | Feedback user pada halaman `/dashboard` |
+| 2026-12-05 | QD16 | Semua menu berada dalam satu dock bawah | Pengaturan/Notifikasi/Unduh/avatar dipisah ke navbar utilitas atas; dock bawah hanya tab utama | Feedback user pada halaman `/dashboard` |
+| 2026-12-05 | QD17 | Navbar utilitas ringkas di kanan atas | Navbar utilitas full-width dengan logo `src/app/icon.png` di kiri dan aksi di kanan | Feedback user pada halaman `/dashboard` |
+| 2026-12-05 | QD18 | Tab utilitas berada dalam pill terpisah di navbar | Tab utilitas digabung langsung ke navbar full-width tanpa pill terpisah | Feedback user pada halaman `/dashboard` |
+| 2026-12-05 | QD19 | Latar dashboard memakai `#F5F5F2` | Latar dashboard menjadi putih (`bg-white`) | Feedback user pada halaman `/dashboard` |
+| 2026-12-05 | QD20 | Latar dashboard putih | Latar dashboard dibuat lebih gelap dari card/navbar/dock memakai `#ECECE8`; card/navbar/dock tetap putih | Feedback user pada halaman `/dashboard` |
 | 2026-12-04 | — | Grafik dashboard memakai SVG buatan sendiri | Grafik dashboard memakai Recharts dari template Capitalio | Reuse komponen Capitalio dan tooltip; tidak ada dependency baru |

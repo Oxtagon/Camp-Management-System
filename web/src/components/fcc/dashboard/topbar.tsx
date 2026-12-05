@@ -15,14 +15,16 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { dashboardMeta } from "@/lib/data/dashboard";
 import { ExpandableTabs, type TabItem } from "./expandable-tabs";
 
-const navigation: TabItem[] = [
+const primaryNavigation: TabItem[] = [
   { title: "Dashboard", icon: LayoutDashboard },
   { type: "separator" },
   { title: "Member", icon: Users },
   { title: "Kelas", icon: CalendarDays },
   { title: "Verifikasi", icon: ScanLine },
   { title: "Keuangan", icon: Wallet },
-  { type: "separator" },
+];
+
+const utilityNavigation: TabItem[] = [
   { title: "Pengaturan", icon: Settings },
   { title: "Notifikasi", icon: Bell },
   {
@@ -32,6 +34,16 @@ const navigation: TabItem[] = [
     hint: "Unduh laporan (menunggu keputusan QD1)",
   },
 ];
+
+function NavAccount() {
+  return (
+    <Avatar className="size-9 border border-border" title="Admin FCC">
+      <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
+        AD
+      </AvatarFallback>
+    </Avatar>
+  );
+}
 
 function BrandMark() {
   return (
@@ -48,29 +60,35 @@ function BrandMark() {
   );
 }
 
-function NavAccount() {
-  return (
-    <Avatar className="size-9 border border-border" title="Admin FCC">
-      <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
-        AD
-      </AvatarFallback>
-    </Avatar>
-  );
-}
-
 export function FccTopbar() {
   return (
-    <header className="shrink-0 px-4 py-4 md:px-8">
+    <>
       <h1 className="sr-only">{dashboardMeta.title}</h1>
 
-      <nav aria-label="Navigasi utama">
-        <ExpandableTabs
-          tabs={navigation}
-          leading={<BrandMark />}
-          trailing={<NavAccount />}
-          className="mx-auto w-fit max-w-full"
-        />
-      </nav>
-    </header>
+      <header className="flex shrink-0 items-center justify-between gap-3 border-b border-border/60 bg-white px-4 py-3 md:px-8">
+        <BrandMark />
+
+        <nav aria-label="Navigasi utilitas" className="min-w-0">
+          <ExpandableTabs
+            tabs={utilityNavigation}
+            trailing={<NavAccount />}
+            defaultSelected={null}
+            className="w-fit max-w-full rounded-none border-0 bg-transparent p-0 shadow-none"
+          />
+        </nav>
+      </header>
+
+      <header className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">
+        <nav
+          aria-label="Navigasi utama"
+          className="pointer-events-auto w-fit max-w-full"
+        >
+          <ExpandableTabs
+            tabs={primaryNavigation}
+            className="mx-auto w-fit max-w-full justify-center shadow-lg"
+          />
+        </nav>
+      </header>
+    </>
   );
 }

@@ -9,6 +9,7 @@ export function FccDashboardLayout({ children }: { children: ReactNode }) {
     <DashboardLayout
       sidebar={null}
       topbar={<FccTopbar />}
+      className="bg-fcc-bg"
       surfaceClassName="bg-fcc-bg"
     >
       {children}

@@ -38,9 +38,6 @@ import { formatNumber, formatRupiahCompact } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import {
   AttendanceBarChart,
-  KpiAreaChart,
-  KpiBarsChart,
-  KpiLineChart,
   MemberCompositionDonut,
   MoneyLineChart,
 } from "./charts";
@@ -144,6 +141,8 @@ export function FccDashboard({ state = "ready" }: { state?: DashboardState }) {
         <p className="pt-2 text-center text-[11px] text-muted-foreground">
           Data contoh · Angka mengikuti Acuan Desain Fase 3
         </p>
+
+        <div className="h-32 md:h-16" aria-hidden="true" />
       </section>
     </DashboardStateContext.Provider>
   );
@@ -198,65 +197,6 @@ function KpiCard({ kpi }: { kpi: Kpi }) {
       ? formatRupiahCompact(kpi.value)
       : formatNumber(kpi.value);
 
-  // Map each KPI to its Capitalio-style chart
-  let chart: React.ReactNode | null = null;
-  let chartColor = "";
-
-  switch (kpi.id) {
-    case "active-members":
-      // Member Aktif → Portfolio Return (bars chart)
-      chartColor = "var(--fcc-active)";
-      chart = (
-        <KpiBarsChart
-          data={memberComposition
-            .filter((item) => item.tone !== "visit")
-            .map((item) => ({
-              label: item.label.replace("Member ", ""),
-              value: item.value,
-            }))}
-          color={chartColor}
-          maxValue={80}
-        />
-      );
-      break;
-    case "attendance":
-      // Absensi bulan ini → bar chart seperti komponen Capitalio
-      chartColor = "var(--fcc-muaythai)";
-      chart = (
-        <KpiBarsChart
-          data={attendanceMonthly.map((p) => ({
-            label: p.label,
-            value: p.boxing + p.muayThai,
-          }))}
-          color={chartColor}
-          maxValue={500}
-        />
-      );
-      break;
-    case "income":
-      // Uang masuk → area chart seperti Absensi bulan ini
-      chartColor = "var(--fcc-income)";
-      chart = (
-        <KpiAreaChart
-          data={moneyMonthly.map((p) => ({ label: p.label, value: p.income }))}
-          color={chartColor}
-          baseline={48}
-        />
-      );
-      break;
-    case "expense":
-      // Uang keluar → Net Worth (line chart with area)
-      chartColor = "var(--fcc-expense)";
-      chart = (
-        <KpiLineChart
-          data={moneyMonthly.map((p) => ({ label: p.label, value: p.expense }))}
-          color={chartColor}
-          baseline={58}
-        />
-      );
-      break;
-  }
-
   return (
     <DashboardCard className="flex flex-col gap-4">
       <div className="flex items-start justify-between gap-3">
@@ -294,8 +234,6 @@ function KpiCard({ kpi }: { kpi: Kpi }) {
           {kpi.detail}
         </p>
       </div>
-
-      {chart && <div className="mt-2">{chart}</div>}
     </DashboardCard>
   );
 }
