@@ -105,6 +105,7 @@ export type BadgeTone =
   | "inactive"
   | "income"
   | "expense"
+  | "visit"
   | "dark";
 
 const badgeTones: Record<BadgeTone, string> = {
@@ -116,6 +117,8 @@ const badgeTones: Record<BadgeTone, string> = {
   inactive: "border-fcc-inactive/20 bg-fcc-inactive/10 text-fcc-inactive",
   income: "border-fcc-income/20 bg-fcc-income/10 text-fcc-income",
   expense: "border-fcc-expense/20 bg-fcc-expense/10 text-fcc-expense",
+  visit:
+    "border-fcc-visit-general/20 bg-fcc-visit-general/10 text-fcc-visit-general",
   dark: "border-primary bg-primary text-primary-foreground",
 };
 

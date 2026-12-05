@@ -50,6 +50,11 @@
 | QD18 | 3 | Pemisahan pill utilitas di dalam navbar? | Tab utilitas digabung langsung ke navbar full-width tanpa pill terpisah; logo kiri, aksi kanan. | 2026-12-05 |
 | QD19 | 3 | Warna latar dashboard setelah feedback? | Putih (`bg-white`). | 2026-12-05 |
 | QD20 | 3 | Kontras latar dashboard setelah feedback? | Latar dashboard dibuat lebih gelap dari card, navbar, dan dock: `--fcc-bg: #ECECE8`; card/navbar/dock tetap putih. | 2026-12-05 |
+| QD21 | 3, 4 | Tab Member diarahkan ke halaman apa setelah layout disambungkan? | Klik Member membuka `/dashboard/member` dengan layout FCC yang sama (navbar + dock); isi masih placeholder, konten member Fase 4 menyusul. | 2026-12-05 |
+| QD22 | 3, 4, 5 | Halaman untuk ikon utama yang belum punya route? | Kelas, Verifikasi, dan Keuangan masing-masing mendapat route `/dashboard/kelas`, `/dashboard/verifikasi`, `/dashboard/keuangan` berisi placeholder dengan layout FCC yang sama; konten Fase 4–5 menyusul. | 2026-12-05 |
+| QD23 | 4, 5 | Halaman Member/Kelas/Verifikasi/Keuangan memakai navbar tunggal dari gambar desain atau navbar dashboard yang sekarang? | Tetap navbar utilitas di atas + dock utama di bawah; gambar desain dipakai untuk isi halaman, bukan untuk mengganti navigasi. | 2026-12-05 |
+| QD24 | 4, 5 | Isi keempat halaman dibuat statis atau interaktif? | Interaktif dengan data mock: filter, tab, pencarian, pilih baris, validasi form, dan simpan/setujui hanya mengubah state lokal. Tanpa API/logika bisnis; ekspor nonaktif (QD1), kamera placeholder (Q11), perpanjangan menunggu Q2/Q3, nominal transaksi diisi Admin (Q18). | 2026-12-05 |
+| QD25 | 5 | Bentuk grafik Uang masuk dan keluar di halaman Keuangan? | Line/area chart bergaya chart Capitalio (latar titik, label bulan di bawah, legenda di bawah chart) dengan toggle "Semua bulan" (Jun–Nov) dan "Bulan ini" (mingguan November); tiga garis solid: uang masuk, uang keluar, dan keuntungan bersih berwarna biru; menggantikan bar chart. | 2026-12-05 |
 
 ## Keputusan Desain Fase 1
 
@@ -92,10 +97,20 @@ Gambar `docs/design/dashboard-admin.jpeg` belum tersedia saat implementasi dimul
 - Kartu KPI tidak memakai grafik mini (QD14); angka tetap dari lapisan data mock. Uang masuk memakai area chart seperti Absensi bulan ini dengan seri pemasukan bulanan yang sudah ada; tidak ada tarif atau perhitungan baru.
 - Donat kartu member diubah menjadi komposisi Member Boxing/Member Muay Thai/Visit atas feedback user 2026-12-04. Angka 66 dan 56 berasal dari rincian KPI Member aktif; angka 14 berasal dari rincian Visit. Tidak ada field atau angka baru di luar data mock.
 
+## Catatan Implementasi Fase 4–5 (UI halaman desain)
+
+- Atas permintaan user 2026-12-05, konten placeholder diganti halaman desain: `/dashboard/member` (`docs/design/Member.png`), `/dashboard/kelas` (`Kelas.png`), `/dashboard/verifikasi` (`Verifikasi.png`), dan `/dashboard/keuangan` (`Keuangan.png`). Navbar utilitas atas + dock bawah tetap dipakai (QD23), bukan navbar tunggal di gambar.
+- Data mock berada di `web/src/lib/data/member.ts`, `classes.ts`, `verification.ts`, dan `finance.ts`; angka yang terlihat pada gambar disalin. Tidak ada API, database, atau perhitungan bisnis.
+- Interaksi hanya state lokal: filter/pencarian/pilih member, ganti kelas/sesi, validasi kapasitas 1–20, koreksi absensi dengan alasan, tab antrean + cari kode + setujui/tolak, filter transaksi, dan catat pengeluaran (QD24). Aksi sukses menampilkan notice "data contoh".
+- Batasan yang tetap: ekspor nonaktif (QD1), kamera placeholder (Q11), Perpanjang tidak membuat periode baru (Q2/Q3), nominal transaksi dan pengeluaran diisi Admin tanpa tarif otomatis (Q18), dan kategori pengeluaran baru diambil dari teks desain sampai Q15 final.
+- Grafik Keuangan diganti menjadi line/area chart tiga seri dengan toggle "Semua bulan" (Jun–Nov, `financeMonthly`) dan "Bulan ini" (mingguan November, `moneyThisMonth`), sesuai feedback user 2026-12-05 (QD25). Ketiga garis solid: uang masuk (hijau), uang keluar (oranye), dan keuntungan bersih (biru, `--fcc-muaythai`); keuntungan dihitung dari `income - expense` hanya untuk tampilan. Gaya mengikuti chart Capitalio: latar titik, label bulan di bawah chart, legenda di bawah chart. Kedua dataset berjumlah sama: masuk Rp 48,5 jt dan keluar Rp 21,2 jt untuk November; dataset enam bulan berjumlah Rp 258,1 jt dan Rp 125,1 jt.
+- Token `--primary` di `dashboard.css` diubah dari biru ke `#171717` agar pil aktif sesuai warna gelap pada gambar desain. Token ini dipakai shell dashboard FCC.
+
 ## Perubahan Keputusan
 
 | Tanggal | Kode | Dari | Menjadi | Alasan |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 | QD25 | Grafik batang Uang masuk dan keluar per bulan | Line/area chart tiga garis (masuk, keluar, keuntungan bersih biru) dengan toggle Semua bulan/Bulan ini, gaya chart Capitalio | Feedback user pada halaman `/dashboard/keuangan` |
 | 2026-12-04 | QD7 | Donat status member (Aktif, Akan berakhir, Tidak aktif) | Donat Member Boxing, Member Muay Thai, Visit | Feedback user pada halaman `/dashboard`; angka diambil dari data mock yang ada |
 | 2026-12-04 | QD8 | Uang masuk memakai pola Asset classes (alokasi + legenda) | Uang masuk memakai area chart seperti Absensi bulan ini | Feedback user pada halaman `/dashboard` |
 | 2026-12-04 | QD9 | Absensi bulan ini memakai area chart Risk score | Absensi bulan ini memakai bar chart seperti komponen Capitalio | Feedback user pada halaman `/dashboard` |

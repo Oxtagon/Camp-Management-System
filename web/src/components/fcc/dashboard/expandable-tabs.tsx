@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useOnClickOutside } from "usehooks-ts";
 import { cn } from "@/lib/utils";
@@ -9,6 +10,7 @@ import type { LucideIcon } from "lucide-react";
 export interface Tab {
   title: string;
   icon: LucideIcon;
+  href?: string;
   type?: never;
   disabled?: boolean;
   hint?: string;
@@ -52,6 +54,8 @@ const spanVariants = {
 };
 
 const transition = { delay: 0.1, type: "spring" as const, bounce: 0, duration: 0.6 };
+
+const MotionLink = motion.create(Link);
 
 function SeparatorLine() {
   return (
@@ -102,36 +106,20 @@ export function ExpandableTabs({
         }
 
         const Icon = tab.icon;
-
-        return (
-          <motion.button
-            key={tab.title}
-            type="button"
-            variants={buttonVariants}
-            initial={false}
-            animate="animate"
-            custom={selected === index}
-            onClick={() => {
-              if (!tab.disabled) handleSelect(index);
-            }}
-            transition={transition}
-            disabled={tab.disabled}
-            aria-label={tab.title}
-            aria-disabled={tab.disabled ? true : undefined}
-            title={tab.hint ?? tab.title}
-            aria-current={selected === index ? "page" : undefined}
-            className={cn(
-              "relative flex items-center rounded-xl px-4 py-2 text-sm font-medium transition-colors duration-300",
-              selected === index
-                ? cn("bg-muted", activeColor)
-                : "text-muted-foreground hover:bg-muted hover:text-foreground",
-              tab.disabled &&
-                "cursor-not-allowed opacity-50 hover:bg-transparent hover:text-muted-foreground",
-            )}
-          >
+        const isSelected = selected === index;
+        const tabClassName = cn(
+          "relative flex items-center rounded-xl px-4 py-2 text-sm font-medium transition-colors duration-300",
+          isSelected
+            ? cn("bg-muted", activeColor)
+            : "text-muted-foreground hover:bg-muted hover:text-foreground",
+          tab.disabled &&
+            "cursor-not-allowed opacity-50 hover:bg-transparent hover:text-muted-foreground",
+        );
+        const content = (
+          <>
             <Icon size={20} />
             <AnimatePresence initial={false}>
-              {selected === index && (
+              {isSelected && (
                 <motion.span
                   variants={spanVariants}
                   initial="initial"
@@ -144,6 +132,50 @@ export function ExpandableTabs({
                 </motion.span>
               )}
             </AnimatePresence>
+          </>
+        );
+
+        if (tab.href) {
+          return (
+            <MotionLink
+              key={tab.title}
+              href={tab.href}
+              onClick={() => handleSelect(index)}
+              variants={buttonVariants}
+              initial={false}
+              animate="animate"
+              custom={isSelected}
+              transition={transition}
+              aria-label={tab.title}
+              title={tab.hint ?? tab.title}
+              aria-current={isSelected ? "page" : undefined}
+              className={tabClassName}
+            >
+              {content}
+            </MotionLink>
+          );
+        }
+
+        return (
+          <motion.button
+            key={tab.title}
+            type="button"
+            variants={buttonVariants}
+            initial={false}
+            animate="animate"
+            custom={isSelected}
+            onClick={() => {
+              if (!tab.disabled) handleSelect(index);
+            }}
+            transition={transition}
+            disabled={tab.disabled}
+            aria-label={tab.title}
+            aria-disabled={tab.disabled ? true : undefined}
+            title={tab.hint ?? tab.title}
+            aria-current={isSelected ? "page" : undefined}
+            className={tabClassName}
+          >
+            {content}
           </motion.button>
         );
       })}

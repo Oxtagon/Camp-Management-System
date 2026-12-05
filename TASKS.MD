@@ -155,7 +155,7 @@ Aturan desain: tampilan Admin mengikuti gambar `docs/design/dashboard-admin.jpeg
 
 **Tanya dulu:** Q13 (login Admin email atau username), QD2 (isi lonceng), QD3 (isi pengaturan/avatar), QD5 (ambang 14 hari, pembanding persen), QD6 (siapa boleh melihat kartu keuangan).
 
-> **Status 2026-12-03:** Dashboard dikerjakan lebih dulu atas permintaan user. Layout memakai shell Capitalio (topbar + konten) dengan konten FCC yang sudah ada. QD2, QD3, QD5, dan QD6 sudah dijawab; Q13 belum karena login ditunda. Menu Super Admin dan perbandingan visual dengan `docs/design/dashboard-admin.jpeg` belum selesai. **Update 2026-12-04:** donat member diubah menjadi Member Boxing/Member Muay Thai/Visit atas feedback user. **Update 2026-12-05:** sidebar kiri dihapus dan diganti navigasi `ExpandableTabs`; dock tetap di bawah tengah hanya berisi tab utama (Dashboard/Member/Kelas/Verifikasi/Keuangan), sedangkan Pengaturan/Notifikasi/Unduh laporan/avatar dipisah ke navbar utilitas full-width di atas dengan logo `src/app/icon.png` di kiri; blok judul/subjudul/periode dan ikon Scan verifikasi dihapus. Grafik mini pada empat kartu KPI dihapus. Latar dashboard dibuat lebih gelap dari card/navbar/dock (putih).
+> **Status 2026-12-03:** Dashboard dikerjakan lebih dulu atas permintaan user. Layout memakai shell Capitalio (topbar + konten) dengan konten FCC yang sudah ada. QD2, QD3, QD5, dan QD6 sudah dijawab; Q13 belum karena login ditunda. Menu Super Admin dan perbandingan visual dengan `docs/design/dashboard-admin.jpeg` belum selesai. **Update 2026-12-04:** donat member diubah menjadi Member Boxing/Member Muay Thai/Visit atas feedback user. **Update 2026-12-05:** sidebar kiri dihapus dan diganti navigasi `ExpandableTabs`; dock tetap di bawah tengah hanya berisi tab utama (Dashboard/Member/Kelas/Verifikasi/Keuangan), sedangkan Pengaturan/Notifikasi/Unduh laporan/avatar dipisah ke navbar utilitas full-width di atas dengan logo `src/app/icon.png` di kiri; blok judul/subjudul/periode dan ikon Scan verifikasi dihapus. Grafik mini pada empat kartu KPI dihapus. Latar dashboard dibuat lebih gelap dari card/navbar/dock (putih). Tab Member mengarah ke `/dashboard/member`; Kelas, Verifikasi, dan Keuangan masing-masing mengarah ke route placeholder dengan layout FCC yang sama (konten Fase 4–5 menyusul).
 
 **Layout dan navigasi**
 
@@ -163,6 +163,8 @@ Aturan desain: tampilan Admin mengikuti gambar `docs/design/dashboard-admin.jpeg
 - [x] Shell layout Capitalio: navbar utilitas full-width di atas dengan logo `src/app/icon.png` di kiri, tab Pengaturan/Notifikasi, ikon `Unduh laporan` nonaktif, dan avatar Admin; dock navigasi tetap di bawah tengah hanya berisi tab utama (Dashboard/Member/Kelas/Verifikasi/Keuangan); judul/subjudul/periode dan ikon Scan verifikasi dihapus
 - [ ] Menu Super Admin (mis. audit log) hanya muncul pada tampilan Super Admin, ditempatkan sesuai jawaban QD3, dari data mock — belum dibuat; QD3 memilih placeholder statis.
 - [x] Navigasi responsif: navbar utilitas full-width di atas dan dock tab utama di bawah; label tab yang dipilih terbuka, ikon lain tetap terlihat, dan klik di luar menciutkan label; tidak ada gulir horizontal pada 1440/768/390 px.
+- [x] Tab Member mengarah ke `/dashboard/member` dengan layout FCC yang sama; isi halaman masih placeholder sampai Fase 4.
+- [x] Tab Kelas, Verifikasi, dan Keuangan mengarah ke `/dashboard/kelas`, `/dashboard/verifikasi`, `/dashboard/keuangan`; isinya placeholder sampai Fase 4–5.
 - [x] Header halaman/topbar: navbar utilitas full-width dengan logo `src/app/icon.png` di kiri, tab Pengaturan/Notifikasi, ikon `Unduh laporan` (nonaktif sampai QD1 dijawab), dan avatar; ikon Scan verifikasi dihapus dari navbar
 
 **Komponen dashboard**
@@ -203,23 +205,23 @@ Pemetaan ke navigasi desain: menu **Verifikasi**, **Member**, dan **Kelas**.
 
 **Menu Verifikasi**
 
-- [ ] Halaman Scan/Verifikasi: input kode manual dan pemindai sesuai Q11 (tujuan tombol `Scan verifikasi`)
-- [ ] Tampilan detail hasil scan (visit atau absensi): identitas, kategori, kelas/sesi, status
-- [ ] Tombol Setujui/Tolak (dengan alasan) dan konfirmasi pembayaran (isian nominal oleh Admin)
-- [ ] Halaman antrean dengan tiga tab/filter yang cocok dengan kartu dashboard: Pendaftaran menunggu, QR absensi menunggu, Visit belum lunas (tujuan tombol `Buka`)
-- [ ] Detail pendaftaran: setujui/tolak dengan alasan
+- [~] Halaman Scan/Verifikasi: input kode manual dan pemindai sesuai Q11 (tujuan tombol `Scan verifikasi`) — input kode dan placeholder kamera (Q11) sudah ada; pemindai belum.
+- [~] Tampilan detail hasil scan (visit atau absensi): identitas, kategori, kelas/sesi, status — panel detail mock sudah ada.
+- [~] Tombol Setujui/Tolak (dengan alasan) dan konfirmasi pembayaran (isian nominal oleh Admin) — aksi lokal dengan nominal dan alasan wajib saat menolak.
+- [~] Halaman antrean dengan tiga tab/filter yang cocok dengan kartu dashboard: Pendaftaran menunggu, QR absensi menunggu, Visit belum lunas (tujuan tombol `Buka`) — tiga tab sudah ada; tombol `Buka` di dashboard belum diarahkan.
+- [~] Detail pendaftaran: setujui/tolak dengan alasan — UI mock selesai.
 - [ ] Halaman riwayat visit dengan filter tanggal dan kategori
 
 **Menu Member**
 
-- [ ] Halaman daftar member dengan filter status (Aktif, Akan berakhir, Tidak aktif) dan kelas, mengikuti jawaban QD4
-- [ ] Detail member dan membership: masa aktif, riwayat perpanjangan
-- [ ] Tombol/dialog `Perpanjang` (tujuan tombol di kartu Segera berakhir) dan daftar akan/sudah berakhir (tujuan tautan "Lihat semua 14 member")
+- [~] Halaman daftar member dengan filter status (Aktif, Akan berakhir, Tidak aktif) dan kelas, mengikuti jawaban QD4 — filter, pencarian, dan pilih baris mock selesai.
+- [~] Detail member dan membership: masa aktif, riwayat perpanjangan — panel detail mock selesai.
+- [~] Tombol/dialog `Perpanjang` (tujuan tombol di kartu Segera berakhir) dan daftar akan/sudah berakhir (tujuan tautan "Lihat semua 14 member") — tombol ada dan menampilkan catatan Q2/Q3; dialog perpanjangan dan tautan dashboard belum.
 
 **Menu Kelas**
 
-- [ ] Halaman kelola kelas dan sesi Boxing/Muay Thai (kapasitas default 20, tidak bisa lebih)
-- [ ] Halaman rekap absensi dan formulir koreksi (dengan alasan)
+- [~] Halaman kelola kelas dan sesi Boxing/Muay Thai (kapasitas default 20, tidak bisa lebih) — UI mock dengan validasi 1–20 dan batas terisi selesai.
+- [~] Halaman rekap absensi dan formulir koreksi (dengan alasan) — UI mock selesai.
 
 **Cek akhir:**
 
@@ -242,10 +244,10 @@ Pemetaan ke navigasi desain: menu **Keuangan** serta ikon pengaturan/avatar.
 
 **Tanya dulu:** Q15 (kategori pengeluaran dan bukti), QD3 (isi pengaturan), QD6 (akses keuangan Admin biasa).
 
-- [ ] Halaman form dan daftar pengeluaran
-- [ ] Halaman rekap pemasukan membership dan visit per kategori (Membership Umum/Pelajar, Visit Umum/Pelajar, selaras dengan kartu "Pemasukan per sumber")
-- [ ] Halaman cashflow bersih per periode dengan filter tanggal, minggu, bulan, dan jenis transaksi (grafik garis gaya dashboard)
-- [ ] Halaman riwayat transaksi dengan admin pencatat
+- [~] Halaman form dan daftar pengeluaran — form dan penyisipan lokal selesai; kategori menunggu Q15.
+- [~] Halaman rekap pemasukan membership dan visit per kategori (Membership Umum/Pelajar, Visit Umum/Pelajar, selaras dengan kartu "Pemasukan per sumber") — kartu rekap mock selesai.
+- [~] Halaman cashflow bersih per periode dengan filter tanggal, minggu, bulan, dan jenis transaksi (grafik garis gaya dashboard) — grafik garis tiga seri dengan toggle Semua bulan/Bulan ini dan filter jenis transaksi selesai; filter tanggal/minggu/bulan belum.
+- [~] Halaman riwayat transaksi dengan admin pencatat — tabel mock selesai.
 - [ ] Halaman daftar audit log untuk Super Admin (Should), diakses sesuai jawaban QD3
 - [ ] Halaman/menu pengaturan dan avatar sebatas isi yang disetujui di QD3
 

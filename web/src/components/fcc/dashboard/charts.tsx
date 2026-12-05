@@ -1,7 +1,8 @@
 "use client";
 
-import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip as RechartsTooltip, XAxis, YAxis } from "recharts";
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, LabelList, Pie, PieChart, ResponsiveContainer, Tooltip as RechartsTooltip, XAxis, YAxis } from "recharts";
 import { DashboardChartTooltip } from "@/components/watermelon/capitalio-dashboard/components/capitalio/shared";
+import type { ClassAttendancePoint } from "@/lib/data/classes";
 import type { AttendancePoint, MemberCompositionPoint, MoneyPoint } from "@/lib/data/dashboard";
 import { formatNumber, formatRupiahCompact } from "@/lib/format";
 
@@ -9,6 +10,8 @@ const boxingColor = "var(--fcc-boxing)";
 const muayThaiColor = "var(--fcc-muaythai)";
 const incomeColor = "var(--fcc-income)";
 const expenseColor = "var(--fcc-expense)";
+const netColor = "var(--fcc-muaythai)";
+const visitColor = "var(--fcc-visit-general)";
 
 const statusColors: Record<MemberCompositionPoint["tone"], string> = {
   boxing: "var(--fcc-boxing)",
@@ -235,41 +238,172 @@ export function AttendanceBarChart({ data }: { data: AttendancePoint[] }) {
   );
 }
 
-export function MoneyLineChart({ data }: { data: MoneyPoint[] }) {
+export function MoneyLineChart({
+  data,
+  showNet = false,
+}: {
+  data: MoneyPoint[];
+  showNet?: boolean;
+}) {
+  const chartData = showNet
+    ? data.map((point) => ({
+        ...point,
+        net: point.income - point.expense,
+      }))
+    : data;
+
   return (
-    <div className="dashboard-dot-grid h-64 w-full overflow-hidden rounded-md" role="img" aria-label="Grafik uang masuk dan uang keluar">
+    <div className="w-full">
+      <div
+        className="dashboard-dot-grid h-72 w-full overflow-hidden rounded-md"
+        role="img"
+        aria-label={
+          showNet
+            ? "Grafik uang masuk, uang keluar, dan keuntungan bersih"
+            : "Grafik uang masuk dan uang keluar"
+        }
+      >
+        <ResponsiveContainer width="100%" height="100%">
+          <AreaChart
+            data={chartData}
+            margin={{ top: 16, right: 8, bottom: 0, left: 0 }}
+          >
+            <defs>
+              <linearGradient id="fcc-income-fill" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stopColor={incomeColor} stopOpacity="0.32" />
+                <stop offset="100%" stopColor={incomeColor} stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <XAxis
+              axisLine={false}
+              dataKey="label"
+              tick={false}
+              tickLine={false}
+            />
+            <YAxis
+              axisLine={false}
+              domain={[0, "auto"]}
+              tick={axisTick}
+              tickFormatter={formatRupiahAxis}
+              tickLine={false}
+              width={48}
+            />
+            <RechartsTooltip
+              cursor={false}
+              content={
+                <DashboardChartTooltip
+                  colors={{
+                    income: incomeColor,
+                    expense: expenseColor,
+                    net: netColor,
+                  }}
+                  names={{
+                    income: "Uang masuk",
+                    expense: "Uang keluar",
+                    net: "Keuntungan bersih",
+                  }}
+                  valueFormatter={(value) => formatRupiahCompact(Number(value))}
+                />
+              }
+            />
+            <Area activeDot={{ r: 4, strokeWidth: 0, fill: incomeColor }} dataKey="income" dot={false} fill="url(#fcc-income-fill)" isAnimationActive={false} stroke={incomeColor} strokeWidth={3} type="monotone" />
+            <Area activeDot={{ r: 4, strokeWidth: 0, fill: expenseColor }} dataKey="expense" dot={false} fill="transparent" isAnimationActive={false} stroke={expenseColor} strokeWidth={3} type="monotone" />
+            {showNet ? (
+              <Area
+                activeDot={{ r: 4, strokeWidth: 0, fill: netColor }}
+                dataKey="net"
+                dot={false}
+                fill="transparent"
+                isAnimationActive={false}
+                stroke={netColor}
+                strokeWidth={3}
+                type="monotone"
+              />
+            ) : null}
+          </AreaChart>
+        </ResponsiveContainer>
+      </div>
+
+      <div
+        className="mt-3 grid min-w-0 pl-12 text-center text-xs text-muted-foreground"
+        style={{
+          gridTemplateColumns: `repeat(${data.length}, minmax(0, 1fr))`,
+        }}
+      >
+        {data.map((point) => (
+          <span key={point.label} className="truncate">
+            {point.label}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function ClassAttendanceBarChart({
+  data,
+  color,
+  name,
+}: {
+  data: readonly ClassAttendancePoint[];
+  color: string;
+  name: string;
+}) {
+  return (
+    <div
+      className="h-64 w-full"
+      role="img"
+      aria-label={`Grafik absensi member dan visit ${name}`}
+    >
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 16, right: 8, bottom: 0, left: 0 }}>
-          <defs>
-            <linearGradient id="fcc-income-fill" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor={incomeColor} stopOpacity="0.32" />
-              <stop offset="100%" stopColor={incomeColor} stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <XAxis axisLine={false} dataKey="label" dy={8} tick={axisTick} tickLine={false} />
-          <YAxis axisLine={false} domain={[0, "auto"]} tick={axisTick} tickFormatter={formatRupiahAxis} tickLine={false} width={52} />
+        <BarChart
+          data={[...data]}
+          barCategoryGap="38%"
+          margin={{ top: 28, right: 8, bottom: 0, left: -20 }}
+        >
+          <XAxis
+            axisLine={false}
+            dataKey="label"
+            dy={8}
+            tick={axisTick}
+            tickLine={false}
+          />
+          <YAxis hide domain={[0, "auto"]} />
           <RechartsTooltip
-            cursor={{
-              stroke: "var(--border)",
-              strokeDasharray: "3 5",
-            }}
+            cursor={{ fill: "var(--muted)", fillOpacity: 0.5 }}
             content={
               <DashboardChartTooltip
-                colors={{
-                  income: incomeColor,
-                  expense: expenseColor,
-                }}
-                names={{
-                  income: "Uang masuk",
-                  expense: "Uang keluar",
-                }}
-                valueFormatter={(value) => formatRupiahCompact(Number(value))}
+                colors={{ member: color, visit: visitColor }}
+                names={{ member: `Member ${name}`, visit: "Visit" }}
+                valueFormatter={(value) => formatNumber(Number(value))}
               />
             }
           />
-          <Area activeDot={{ r: 4, strokeWidth: 0, fill: incomeColor }} dataKey="income" dot={false} fill="url(#fcc-income-fill)" isAnimationActive stroke={incomeColor} strokeWidth={3} type="monotone" />
-          <Area activeDot={{ r: 4, strokeWidth: 0, fill: expenseColor }} dataKey="expense" dot={false} fill="transparent" isAnimationActive stroke={expenseColor} strokeDasharray="8 8" strokeWidth={2} type="monotone" />
-        </AreaChart>
+          <Bar
+            dataKey="member"
+            fill={color}
+            isAnimationActive={false}
+            maxBarSize={52}
+            stackId="attendance"
+          />
+          <Bar
+            dataKey="visit"
+            fill={visitColor}
+            isAnimationActive={false}
+            maxBarSize={52}
+            radius={[10, 10, 0, 0]}
+            stackId="attendance"
+          >
+            <LabelList
+              dataKey="total"
+              fill="var(--foreground)"
+              fontSize={14}
+              fontWeight={500}
+              offset={10}
+              position="top"
+            />
+          </Bar>
+        </BarChart>
       </ResponsiveContainer>
     </div>
   );

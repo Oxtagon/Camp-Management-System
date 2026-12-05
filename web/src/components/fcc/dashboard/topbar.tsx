@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import {
   Bell,
   CalendarDays,
@@ -16,12 +17,12 @@ import { dashboardMeta } from "@/lib/data/dashboard";
 import { ExpandableTabs, type TabItem } from "./expandable-tabs";
 
 const primaryNavigation: TabItem[] = [
-  { title: "Dashboard", icon: LayoutDashboard },
+  { title: "Dashboard", icon: LayoutDashboard, href: "/dashboard" },
   { type: "separator" },
-  { title: "Member", icon: Users },
-  { title: "Kelas", icon: CalendarDays },
-  { title: "Verifikasi", icon: ScanLine },
-  { title: "Keuangan", icon: Wallet },
+  { title: "Member", icon: Users, href: "/dashboard/member" },
+  { title: "Kelas", icon: CalendarDays, href: "/dashboard/kelas" },
+  { title: "Verifikasi", icon: ScanLine, href: "/dashboard/verifikasi" },
+  { title: "Keuangan", icon: Wallet, href: "/dashboard/keuangan" },
 ];
 
 const utilityNavigation: TabItem[] = [
@@ -60,10 +61,19 @@ function BrandMark() {
   );
 }
 
-export function FccTopbar() {
+export function FccTopbar({
+  title = dashboardMeta.title,
+}: {
+  title?: string;
+}) {
+  const pathname = usePathname();
+  const activePrimaryTab = primaryNavigation.findIndex(
+    (tab) => tab.type !== "separator" && tab.href === pathname,
+  );
+
   return (
     <>
-      <h1 className="sr-only">{dashboardMeta.title}</h1>
+      <h1 className="sr-only">{title}</h1>
 
       <header className="flex shrink-0 items-center justify-between gap-3 border-b border-border/60 bg-white px-4 py-3 md:px-8">
         <BrandMark />
@@ -85,6 +95,7 @@ export function FccTopbar() {
         >
           <ExpandableTabs
             tabs={primaryNavigation}
+            defaultSelected={activePrimaryTab === -1 ? null : activePrimaryTab}
             className="mx-auto w-fit max-w-full justify-center shadow-lg"
           />
         </nav>
