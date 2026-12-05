@@ -1,52 +1,76 @@
 "use client";
 
-import { CalendarDays, Download, ScanLine } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { SidebarTrigger } from "@/components/ui/sidebar";
+import Image from "next/image";
+import {
+  Bell,
+  CalendarDays,
+  Download,
+  LayoutDashboard,
+  ScanLine,
+  Settings,
+  Users,
+  Wallet,
+} from "lucide-react";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { dashboardMeta } from "@/lib/data/dashboard";
+import { ExpandableTabs, type TabItem } from "./expandable-tabs";
+
+const navigation: TabItem[] = [
+  { title: "Dashboard", icon: LayoutDashboard },
+  { type: "separator" },
+  { title: "Member", icon: Users },
+  { title: "Kelas", icon: CalendarDays },
+  { title: "Verifikasi", icon: ScanLine },
+  { title: "Keuangan", icon: Wallet },
+  { type: "separator" },
+  { title: "Pengaturan", icon: Settings },
+  { title: "Notifikasi", icon: Bell },
+  {
+    title: "Unduh laporan",
+    icon: Download,
+    disabled: true,
+    hint: "Unduh laporan (menunggu keputusan QD1)",
+  },
+];
+
+function BrandMark() {
+  return (
+    <div className="flex h-11 shrink-0 items-center" title="Future Combat Camp">
+      <Image
+        src="/icon.png"
+        alt="Future Combat Camp"
+        width={1536}
+        height={1024}
+        priority
+        className="h-11 w-auto rounded-md object-contain"
+      />
+    </div>
+  );
+}
+
+function NavAccount() {
+  return (
+    <Avatar className="size-9 border border-border" title="Admin FCC">
+      <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
+        AD
+      </AvatarFallback>
+    </Avatar>
+  );
+}
 
 export function FccTopbar() {
   return (
-    <header className="flex shrink-0 flex-col gap-3 px-4 py-4 md:px-8 lg:flex-row lg:items-center lg:justify-between">
-      <div className="flex min-w-0 items-center gap-3">
-        <SidebarTrigger className="size-8.5 shrink-0 md:hidden [&_svg]:size-5!" />
+    <header className="shrink-0 px-4 py-4 md:px-8">
+      <h1 className="sr-only">{dashboardMeta.title}</h1>
 
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <h1 className="truncate text-lg leading-none font-semibold text-foreground md:text-xl">
-            {dashboardMeta.title}
-          </h1>
-          <p className="truncate text-xs text-muted-foreground md:text-sm">
-            {dashboardMeta.subtitle}
-          </p>
-        </div>
-      </div>
-
-      <div className="flex min-w-0 flex-wrap items-center gap-2 lg:shrink-0 lg:justify-end">
-        <div className="hidden h-9 min-w-0 items-center gap-2 rounded-md border border-border bg-background px-2.5 text-sm text-muted-foreground shadow-xs lg:flex">
-          <CalendarDays className="size-4 shrink-0" />
-          <span className="truncate">{dashboardMeta.period}</span>
-        </div>
-
-        <Button
-          type="button"
-          variant="outline"
-          disabled
-          title="Menunggu keputusan QD1"
-          className="h-9 gap-2 border-border bg-background px-3 text-sm font-normal text-muted-foreground"
-        >
-          <Download className="size-4" />
-          Unduh laporan
-        </Button>
-
-        <Button
-          type="button"
-          title="Tersedia di Fase 4"
-          className="h-9 gap-2 px-3 text-sm font-normal"
-        >
-          <ScanLine className="size-4" />
-          Scan verifikasi
-        </Button>
-      </div>
+      <nav aria-label="Navigasi utama">
+        <ExpandableTabs
+          tabs={navigation}
+          leading={<BrandMark />}
+          trailing={<NavAccount />}
+          className="mx-auto w-fit max-w-full"
+        />
+      </nav>
     </header>
   );
 }

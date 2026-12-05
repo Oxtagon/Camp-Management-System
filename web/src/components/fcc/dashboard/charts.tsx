@@ -2,7 +2,7 @@
 
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip as RechartsTooltip, XAxis, YAxis } from "recharts";
 import { DashboardChartTooltip } from "@/components/watermelon/capitalio-dashboard/components/capitalio/shared";
-import type { AttendancePoint, MemberStatusPoint, MoneyPoint } from "@/lib/data/dashboard";
+import type { AttendancePoint, MemberCompositionPoint, MoneyPoint } from "@/lib/data/dashboard";
 import { formatNumber, formatRupiahCompact } from "@/lib/format";
 
 const boxingColor = "var(--fcc-boxing)";
@@ -10,10 +10,10 @@ const muayThaiColor = "var(--fcc-muaythai)";
 const incomeColor = "var(--fcc-income)";
 const expenseColor = "var(--fcc-expense)";
 
-const statusColors: Record<MemberStatusPoint["tone"], string> = {
-  active: "var(--fcc-active)",
-  ending: "var(--fcc-ending)",
-  inactive: "var(--fcc-inactive)",
+const statusColors: Record<MemberCompositionPoint["tone"], string> = {
+  boxing: "var(--fcc-boxing)",
+  "muay-thai": "var(--fcc-muaythai)",
+  visit: "var(--fcc-visit-general)",
 };
 
 const axisTick = {
@@ -39,33 +39,59 @@ function formatRupiahAxis(value: number) {
 
 // Capitalio-style chart for Net Worth (used for Uang Keluar)
 function createLineChartData(points: readonly { label: string; value: number }[], baseline: number) {
+  const values = points.map((point) => point.value);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const span = max - min || 1;
+  const floor = 8;
+  const ceiling = baseline - 8;
+
   return points.map((point, index) => ({
     name: point.label,
     x: index * 48,
-    value: baseline - point.value,
+    value: floor + ((point.value - min) / span) * (ceiling - floor),
   }));
+}
+
+function getAxisLabels(points: readonly { label: string }[]) {
+  const visible = points.length <= 3 ? points : points.filter((_, index) => index % 2 === 0);
+  return visible.map((point) => point.label);
+}
+
+function AxisLabels({ labels }: { labels: readonly string[] }) {
+  return (
+    <div className="flex items-center justify-between text-xs leading-none text-muted-foreground">
+      {labels.map((label) => (
+        <span key={label}>{label}</span>
+      ))}
+    </div>
+  );
 }
 
 export function KpiLineChart({ data, color, baseline = 58 }: { data: readonly { label: string; value: number }[]; color: string; baseline?: number }) {
   const chartData = createLineChartData(data, baseline);
   const xDomain = [chartData[0]?.x ?? 0, chartData[chartData.length - 1]?.x ?? 0];
+  const axisLabels = getAxisLabels(data);
 
   return (
-    <div className="h-16 w-full" role="img" style={{ color }} aria-label="Trend grafik">
-      <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={chartData} margin={{ top: 2, right: 0, bottom: 0, left: 0 }}>
-          <defs>
-            <linearGradient id={`kpi-line-fill`} x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor="currentColor" stopOpacity="0.32" />
-              <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <XAxis dataKey="x" type="number" hide domain={xDomain} />
-          <YAxis hide domain={[0, baseline]} />
-          <RechartsTooltip cursor={false} content={<DashboardChartTooltip colors={{ value: color }} names={{ value: "Trend" }} />} />
-          <Area dataKey="value" dot={false} fill="url(#kpi-line-fill)" isAnimationActive stroke="currentColor" strokeWidth={2} type="monotone" />
-        </AreaChart>
-      </ResponsiveContainer>
+    <div className="space-y-2">
+      <div className="h-16 w-full" role="img" style={{ color }} aria-label="Trend grafik">
+        <ResponsiveContainer width="100%" height="100%">
+          <AreaChart data={chartData} margin={{ top: 2, right: 0, bottom: 0, left: 0 }}>
+            <defs>
+              <linearGradient id={`kpi-line-fill`} x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stopColor="currentColor" stopOpacity="0.32" />
+                <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <XAxis dataKey="x" type="number" hide domain={xDomain} />
+            <YAxis hide domain={[0, baseline]} />
+            <RechartsTooltip cursor={false} content={<DashboardChartTooltip colors={{ value: color }} names={{ value: "Trend" }} />} />
+            <Area dataKey="value" dot={false} fill="url(#kpi-line-fill)" isAnimationActive stroke="currentColor" strokeWidth={2} type="monotone" />
+          </AreaChart>
+        </ResponsiveContainer>
+      </div>
+      <AxisLabels labels={axisLabels} />
     </div>
   );
 }
@@ -74,28 +100,31 @@ export function KpiLineChart({ data, color, baseline = 58 }: { data: readonly { 
 export function KpiAreaChart({ data, color, baseline = 48 }: { data: readonly { label: string; value: number }[]; color: string; baseline?: number }) {
   const chartData = createLineChartData(data, baseline);
   const xDomain = [chartData[0]?.x ?? 0, chartData[chartData.length - 1]?.x ?? 0];
+  const axisLabels = getAxisLabels(data);
 
   return (
-    <div className="h-12 w-full" role="img" style={{ color }} aria-label="History grafik">
-      <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={chartData} margin={{ top: 2, right: 0, bottom: 0, left: 0 }}>
-          <defs>
-            <linearGradient id={`kpi-area-fill`} x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor="currentColor" stopOpacity="0.36" />
-              <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <XAxis dataKey="x" type="number" hide domain={xDomain} />
-          <YAxis hide domain={[0, baseline]} />
-          <RechartsTooltip cursor={false} content={<DashboardChartTooltip colors={{ value: color }} names={{ value: "History" }} />} />
-          <Area dataKey="value" dot={false} fill="url(#kpi-area-fill)" isAnimationActive stroke="currentColor" strokeWidth={2} type="monotone" />
-        </AreaChart>
-      </ResponsiveContainer>
+    <div className="space-y-2">
+      <div className="h-12 w-full" role="img" style={{ color }} aria-label="History grafik">
+        <ResponsiveContainer width="100%" height="100%">
+          <AreaChart data={chartData} margin={{ top: 2, right: 0, bottom: 0, left: 0 }}>
+            <defs>
+              <linearGradient id={`kpi-area-fill`} x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stopColor="currentColor" stopOpacity="0.36" />
+                <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <XAxis dataKey="x" type="number" hide domain={xDomain} />
+            <YAxis hide domain={[0, baseline]} />
+            <RechartsTooltip cursor={false} content={<DashboardChartTooltip colors={{ value: color }} names={{ value: "History" }} />} />
+            <Area dataKey="value" dot={false} fill="url(#kpi-area-fill)" isAnimationActive stroke="currentColor" strokeWidth={2} type="monotone" />
+          </AreaChart>
+        </ResponsiveContainer>
+      </div>
+      <AxisLabels labels={axisLabels} />
     </div>
   );
 }
 
-// Capitalio-style chart for Portfolio Return (used for Member Aktif)
 // Capitalio-style chart for Portfolio Return (used for Member Aktif)
 interface BarShapeProps {
   x?: number;
@@ -127,7 +156,7 @@ export function KpiBarsChart({
     value: bar.value,
     isActive: index === data.length - 1,
   }));
-  const axisLabels = data.filter((_, index) => index % 2 === 0).map((bar) => bar.label);
+  const axisLabels = getAxisLabels(data);
 
   return (
     <div className="space-y-3">
@@ -168,67 +197,7 @@ export function KpiBarsChart({
             </BarChart>
           </ResponsiveContainer>
         </div>
-        <div className="grid grid-cols-3 text-xs leading-none text-muted-foreground">
-          {axisLabels.map((label) => (
-            <span
-              key={label}
-              className={
-                label === axisLabels[1] ? "text-center"
-                : label === axisLabels[2] ?
-                  "text-right"
-                : ""
-              }>
-              {label}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// Capitalio-style chart for Asset Classes (used for Uang Masuk)
-export function KpiAllocationChart({ data }: { data: readonly { label: string; value: number; color: string }[] }) {
-  const total = data.reduce((sum, item) => sum + item.value, 0);
-  const chartData = [Object.fromEntries(data.map((item) => [item.label, (item.value / total) * 100]))];
-
-  return (
-    <div className="flex flex-1 flex-col justify-between gap-4">
-      <div role="img" aria-label="Allocation" className="h-5 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={chartData} layout="vertical" margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
-            <XAxis type="number" hide domain={[0, 100]} />
-            <YAxis type="category" hide />
-            <defs>
-              {data.map((allocation, index) => (
-                <pattern key={allocation.label} id={`kpi-alloc-${index}-${allocation.label.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-")}-pattern`} width="24" height="24" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-                  <rect width="24" height="24" fill={allocation.color} />
-                  <rect width="10" height="24" fill={`color-mix(in oklab, ${allocation.color} 89%, black)`} />
-                </pattern>
-              ))}
-            </defs>
-            {data.map((allocation, index) => (
-              <Bar
-                key={allocation.label}
-                dataKey={allocation.label}
-                fill={`url(#kpi-alloc-${index}-${allocation.label.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-")}-pattern)`}
-                isAnimationActive
-                radius={index === 0 ? [6, 0, 0, 6] : [0, 6, 6, 0]}
-                stackId="allocation"
-              />
-            ))}
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
-
-      <div className="space-y-3">
-        {data.map((item) => (
-          <div key={item.label} className="flex items-center gap-2">
-            <span className="size-3 shrink-0 rounded-xs" style={{ backgroundColor: item.color }} />
-            <span className="min-w-0 flex-1 truncate text-xs text-foreground/80">{item.label}</span>
-            <span className="text-xs font-semibold text-foreground">{formatRupiahCompact(item.value)}</span>
-          </div>
-        ))}
+        <AxisLabels labels={axisLabels} />
       </div>
     </div>
   );
@@ -306,7 +275,7 @@ export function MoneyLineChart({ data }: { data: MoneyPoint[] }) {
   );
 }
 
-export function MemberStatusDonut({ segments }: { segments: MemberStatusPoint[] }) {
+export function MemberCompositionDonut({ segments }: { segments: MemberCompositionPoint[] }) {
   const total = segments.reduce((sum, segment) => sum + segment.value, 0);
   const chartData = segments.map((segment) => ({
     name: segment.label,
@@ -315,7 +284,11 @@ export function MemberStatusDonut({ segments }: { segments: MemberStatusPoint[] 
   }));
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-56">
+    <div
+      className="relative mx-auto aspect-square w-full max-w-56"
+      role="img"
+      aria-label="Komposisi member Boxing, member Muay Thai, dan visit"
+    >
       <ResponsiveContainer width="100%" height="100%">
         <PieChart>
           <Pie cornerRadius={4} data={chartData} dataKey="value" endAngle={-270} innerRadius="68%" isAnimationActive outerRadius="88%" paddingAngle={6} startAngle={90} stroke="none">
@@ -328,7 +301,7 @@ export function MemberStatusDonut({ segments }: { segments: MemberStatusPoint[] 
       </ResponsiveContainer>
       <div className="pointer-events-none absolute inset-0 z-0 flex flex-col items-center justify-center">
         <span className="text-3xl font-semibold leading-none">{formatNumber(total)}</span>
-        <span className="mt-2 text-base text-muted-foreground">member</span>
+        <span className="mt-2 text-base text-muted-foreground">total</span>
       </div>
     </div>
   );

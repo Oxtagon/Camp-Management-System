@@ -27,7 +27,7 @@ import {
   expiringMembers,
   incomeSources,
   kpis,
-  memberStatus,
+  memberComposition,
   moneyMonthly,
   moneyThisMonth,
   sessionCapacity,
@@ -38,11 +38,10 @@ import { formatNumber, formatRupiahCompact } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import {
   AttendanceBarChart,
-  KpiAllocationChart,
   KpiAreaChart,
   KpiBarsChart,
   KpiLineChart,
-  MemberStatusDonut,
+  MemberCompositionDonut,
   MoneyLineChart,
 } from "./charts";
 import {
@@ -73,9 +72,9 @@ const kpiTones = {
 } as const;
 
 const statusColors = {
-  active: "var(--fcc-active)",
-  ending: "var(--fcc-ending)",
-  inactive: "var(--fcc-inactive)",
+  boxing: "var(--fcc-boxing)",
+  "muay-thai": "var(--fcc-muaythai)",
+  visit: "var(--fcc-visit-general)",
 } as const;
 
 const queueColors = {
@@ -116,8 +115,8 @@ export function FccDashboard({ state = "ready" }: { state?: DashboardState }) {
           <CardStateView emptyTitle="Belum ada data absensi">
             <AttendanceCard />
           </CardStateView>
-          <CardStateView emptyTitle="Belum ada data status member">
-            <MemberStatusCard />
+          <CardStateView emptyTitle="Belum ada data member dan visit">
+            <MemberCompositionCard />
           </CardStateView>
         </div>
 
@@ -209,41 +208,39 @@ function KpiCard({ kpi }: { kpi: Kpi }) {
       chartColor = "var(--fcc-active)";
       chart = (
         <KpiBarsChart
-          data={attendanceMonthly.map((p) => ({ label: p.label, value: p.boxing + p.muayThai }))}
+          data={memberComposition
+            .filter((item) => item.tone !== "visit")
+            .map((item) => ({
+              label: item.label.replace("Member ", ""),
+              value: item.value,
+            }))}
           color={chartColor}
-          maxValue={500}
-          targetProgress={73}
-          targetGained="122 member"
-          targetGoal="Target 167"
+          maxValue={80}
         />
       );
       break;
     case "attendance":
-      // Absensi bulan ini → Risk Score (area chart)
+      // Absensi bulan ini → bar chart seperti komponen Capitalio
       chartColor = "var(--fcc-muaythai)";
       chart = (
-        <KpiAreaChart
-          data={attendanceMonthly.map((p) => ({ label: p.label, value: p.boxing + p.muayThai }))}
+        <KpiBarsChart
+          data={attendanceMonthly.map((p) => ({
+            label: p.label,
+            value: p.boxing + p.muayThai,
+          }))}
           color={chartColor}
-          baseline={48}
+          maxValue={500}
         />
       );
       break;
     case "income":
-      // Uang masuk → Asset Classes (allocation chart)
+      // Uang masuk → area chart seperti Absensi bulan ini
       chartColor = "var(--fcc-income)";
       chart = (
-        <KpiAllocationChart
-          data={incomeSources.map((s) => ({
-            label: s.label,
-            value: s.amount,
-            color: {
-              "membership-general": "var(--fcc-membership-general)",
-              "membership-student": "var(--fcc-membership-student)",
-              "visit-general": "var(--fcc-visit-general)",
-              "visit-student": "var(--fcc-visit-student)",
-            }[s.tone],
-          }))}
+        <KpiAreaChart
+          data={moneyMonthly.map((p) => ({ label: p.label, value: p.income }))}
+          color={chartColor}
+          baseline={48}
         />
       );
       break;
@@ -394,25 +391,29 @@ function AttendanceSummary({
   );
 }
 
-function MemberStatusCard() {
-  const total = memberStatus.reduce((sum, item) => sum + item.value, 0);
-  const active = memberStatus.find((item) => item.tone === "active");
+function MemberCompositionCard() {
+  const memberTotal = memberComposition
+    .filter((item) => item.tone !== "visit")
+    .reduce((sum, item) => sum + item.value, 0);
+  const visitTotal =
+    memberComposition.find((item) => item.tone === "visit")?.value ?? 0;
+  const boxing = memberComposition.find((item) => item.tone === "boxing");
 
   return (
     <DashboardCard className="flex flex-col">
       <DetailHeader
-        title="Status member"
-        subtitle={`${formatNumber(total)} member terdaftar · data contoh`}
+        title="Member dan visit"
+        subtitle={`${formatNumber(memberTotal)} member · ${formatNumber(visitTotal)} visit`}
       >
-        <DetailTag color="var(--fcc-active)">
-          {active?.percent ?? 0}% aktif
+        <DetailTag color="var(--fcc-boxing)">
+          {boxing?.percent ?? 0}% boxing
         </DetailTag>
       </DetailHeader>
       <div className="mt-6 flex flex-1 items-center justify-center">
-        <MemberStatusDonut segments={memberStatus} />
+        <MemberCompositionDonut segments={memberComposition} />
       </div>
       <div className="mt-6 space-y-3">
-        {memberStatus.map((item) => (
+        {memberComposition.map((item) => (
           <div key={item.label} className="flex items-center justify-between gap-3">
             <span className="flex items-center gap-2 text-sm text-muted-foreground">
               <ChartMarker color={statusColors[item.tone]} />

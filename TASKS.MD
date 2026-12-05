@@ -50,7 +50,7 @@ Aturan desain: tampilan Admin mengikuti gambar `docs/design/dashboard-admin.jpeg
    - Absensi bulan ini **472** (↑11%), rincian "Boxing 253 · Muay Thai 219".
    - Uang masuk **Rp 48,5 jt** (↑5%), rincian "Renew 18 · Baru 9 · Visit 14".
    - Uang keluar **Rp 21,2 jt** (↓4%), rincian "Cashflow bersih Rp 27,3 jt".
-3. Baris dua: **Absensi per minggu** (grafik batang berpasangan Boxing/Muay Thai, toggle Minggu/Bulan, total dan rata-rata per kelas di bawah) dan **Status member** (donat; Aktif 122 · 73%, Akan berakhir 14 · 8%, Tidak aktif 31 · 19%).
+3. Baris dua: **Absensi per minggu** (grafik batang berpasangan Boxing/Muay Thai, toggle Minggu/Bulan, total dan rata-rata per kelas di bawah) dan **Member dan visit** (donat; Member Boxing 66 · 49%, Member Muay Thai 56 · 41%, Visit 14 · 10% — revisi 2026-12-04).
 4. Baris tiga: **Uang masuk dan keluar** (grafik garis dua seri Jun–Nov, toggle 6 bulan/Bulan ini, total masuk Rp 258,1 jt, total keluar Rp 125,1 jt, cashflow bersih Rp 133,0 jt berwarna hijau) dan **Kapasitas sesi hari ini** (84%, "terisi, 67 dari 80 tempat", empat batang per kelas dan sesi, badge "Penuh").
 5. Baris empat: **Antrean verifikasi** (3 baris dengan badge jumlah dan tombol `Buka`), **Pemasukan per sumber** (4 batang) dan **Segera berakhir** (4 member dengan tombol `Perpanjang` dan tautan "Lihat semua 14 member →").
 
@@ -155,22 +155,22 @@ Aturan desain: tampilan Admin mengikuti gambar `docs/design/dashboard-admin.jpeg
 
 **Tanya dulu:** Q13 (login Admin email atau username), QD2 (isi lonceng), QD3 (isi pengaturan/avatar), QD5 (ambang 14 hari, pembanding persen), QD6 (siapa boleh melihat kartu keuangan).
 
-> **Status 2026-12-03:** Dashboard dikerjakan lebih dulu atas permintaan user. Layout memakai shell Capitalio (sidebar + topbar) dengan konten FCC yang sudah ada. QD2, QD3, QD5, dan QD6 sudah dijawab; Q13 belum karena login ditunda. Menu Super Admin dan perbandingan visual dengan `docs/design/dashboard-admin.jpeg` belum selesai.
+> **Status 2026-12-03:** Dashboard dikerjakan lebih dulu atas permintaan user. Layout memakai shell Capitalio (topbar + konten) dengan konten FCC yang sudah ada. QD2, QD3, QD5, dan QD6 sudah dijawab; Q13 belum karena login ditunda. Menu Super Admin dan perbandingan visual dengan `docs/design/dashboard-admin.jpeg` belum selesai. **Update 2026-12-04:** kartu KPI memakai pola ringkasan Capitalio (Member aktif → Portfolio return, Absensi bulan ini → bar chart Capitalio, Uang masuk → area chart seperti Absensi, Uang keluar → Total Net worth); donat member diubah menjadi Member Boxing/Member Muay Thai/Visit atas feedback user. **Update 2026-12-05:** sidebar kiri dihapus dan diganti navigasi `ExpandableTabs` horizontal; navbar dipusatkan di atas, blok judul/aksi terpisah dihapus, ikon Unduh laporan masuk grup Pengaturan/Notifikasi, ikon Scan verifikasi dihapus, dan avatar tetap di navbar. Logo memakai `src/app/icon.png`.
 
 **Layout dan navigasi**
 
 - [ ] Halaman login Admin (logo FCC, gaya kartu sama dengan desain) — ditunda; user memilih dashboard saja.
-- [x] Shell layout Capitalio: sidebar brand FCC + menu Dashboard/Member/Kelas/Verifikasi/Keuangan, Pengaturan/Notifikasi, avatar Admin; topbar berisi judul, subjudul, periode, `Unduh laporan`, dan `Scan verifikasi`
+- [x] Shell layout Capitalio: navbar tunggal di tengah atas dengan logo `src/app/icon.png`, tab `ExpandableTabs` (Dashboard/Member/Kelas/Verifikasi/Keuangan, Pengaturan/Notifikasi), ikon `Unduh laporan` nonaktif di grup Pengaturan/Notifikasi, dan avatar Admin; judul/subjudul/periode dan ikon Scan verifikasi dihapus
 - [ ] Menu Super Admin (mis. audit log) hanya muncul pada tampilan Super Admin, ditempatkan sesuai jawaban QD3, dari data mock — belum dibuat; QD3 memilih placeholder statis.
-- [x] Navigasi responsif: sidebar tetap di desktop/tablet, menjadi sheet di ponsel lewat tombol menu; tidak ada gulir horizontal pada 1440/768/390 px.
-- [x] Header halaman/topbar: judul, subjudul (periode dan label "data contoh"), tombol `Unduh laporan` (nonaktif sampai QD1 dijawab) dan `Scan verifikasi` (placeholder Fase 4)
+- [x] Navigasi responsif: `ExpandableTabs` horizontal di tengah atas; label tab yang dipilih terbuka, ikon lain tetap terlihat, dan klik di luar menciutkan label; tidak ada gulir horizontal pada 1440/768/390 px.
+- [x] Header halaman/topbar: navbar tunggal dengan tab navigasi, ikon `Unduh laporan` (nonaktif sampai QD1 dijawab) di grup Pengaturan/Notifikasi, dan avatar Admin; ikon Scan verifikasi dihapus dari navbar
 
 **Komponen dashboard**
 
 - [x] Komponen kartu KPI: ikon berwarna, panah tautan (desktop), angka besar, chip perubahan persen (naik hijau, turun merah), rincian kecil
 - [x] Kartu KPI: Member aktif, Absensi bulan ini, Uang masuk, Uang keluar (angka mock sesuai Acuan Desain)
 - [x] Grafik batang absensi per minggu (Boxing pink, Muay Thai biru), toggle Minggu/Bulan, total dan rata-rata per kelas
-- [x] Donat status member (Aktif, Akan berakhir, Tidak aktif) dengan legenda jumlah dan persen; angka di tengah
+- [x] Donat komposisi member dan visit (Member Boxing, Member Muay Thai, Visit) dengan legenda jumlah dan persen; angka total di tengah — diubah atas feedback user 2026-12-04
 - [x] Grafik garis uang masuk dan keluar Jun–Nov, toggle 6 bulan/Bulan ini, ringkasan total masuk, total keluar, cashflow bersih
 - [x] Kartu kapasitas sesi hari ini: persen total, "67 dari 80 tempat", batang per kelas dan sesi, badge "Penuh"; maksimal 20 per sesi
 - [x] Kartu antrean verifikasi: Pendaftaran menunggu, QR absensi menunggu, Visit belum lunas, tombol `Buka` (tautan placeholder ke Fase 4)
@@ -182,8 +182,8 @@ Aturan desain: tampilan Admin mengikuti gambar `docs/design/dashboard-admin.jpeg
 **Cek akhir:**
 
 - [~] Apakah tampilan desktop (±1280px) cocok dengan gambar desain, dibandingkan berdampingan (bukti tangkapan layar)? — tertunda; `docs/design/dashboard-admin.jpeg` belum tersedia.
-- [x] Apakah tablet (±768px) dan ponsel (±390px) terbaca tanpa potongan atau gulir horizontal? — body scrollWidth = viewport pada 1440/768/390; sidebar tetap di desktop/tablet dan menjadi sheet di ponsel.
-- [~] Apakah semua angka mock cocok dengan gambar (472, 122, 48,5 jt, 21,2 jt, 84%, dan seterusnya)? — angka acuan TASKS sudah dipakai; nilai turunan bulanan/mingguan menunggu cek gambar.
+- [x] Apakah tablet (±768px) dan ponsel (±390px) terbaca tanpa potongan atau gulir horizontal? — body scrollWidth = viewport pada 1440/768/390; navigasi expandable tabs membungkus tanpa gulir horizontal.
+- [~] Apakah semua angka mock cocok dengan gambar (472, 122, 48,5 jt, 21,2 jt, 84%, donat 66/56/14, dan seterusnya)? — angka acuan TASKS sudah dipakai; nilai turunan bulanan/mingguan menunggu cek gambar.
 - [x] Apakah menu Super Admin tidak muncul pada tampilan Admin biasa? — belum ada menu Super Admin di tampilan ini.
 - [x] Apakah `lint` dan `build` lulus? — lint exit 0 (1 warning lama Capitalio), build exit 0, test 1 pass.
 
@@ -435,8 +435,9 @@ Satu endpoint ringkasan per kartu dashboard agar tiap kartu bisa dimuat dan gaga
 - Deploy: Vercel + PostgreSQL terkelola (default, belum dikonfirmasi user).
 - Fase 1–5 memakai data mock lewat satu lapisan akses data; diganti ke API di Fase 6–10.
 - Acuan tampilan Admin: `docs/design/dashboard-admin.jpeg`. Data mock memakai angka dari gambar itu. Gambar belum tersedia per 2026-12-03; perbandingan visual dashboard masih tertunda.
-- Grafik: SVG buatan sendiri (diputuskan di Fase 1); Recharts dari template Capitalio tidak dipakai untuk dashboard FCC.
-- Layout dashboard FCC memakai shell Capitalio (`SidebarProvider` + `Sidebar` + `dashboard.css`) dengan konten FCC. Komponen Capitalio lama tetap ada dan tidak diubah.
+- Grafik dashboard FCC memakai Recharts yang sudah ada dari template Capitalio (`AreaChart`, `BarChart`, `PieChart`) dan komponen bersama `DashboardChartTooltip`; tidak ada dependency chart baru. Kartu KPI mengikuti pola ringkasan Capitalio: Member aktif → Portfolio return (bars), Absensi bulan ini → bar chart Capitalio, Uang masuk → area chart seperti Absensi, Uang keluar → Total Net worth (line/area). Target progress Portfolio return tidak dipakai karena PRD/TASKS tidak menetapkan angka target member.
+- Layout dashboard FCC memakai `DashboardLayout` Capitalio tanpa sidebar (`sidebar={null}`), dengan prop `topbar` dan `surfaceClassName`; topbar berupa navbar tunggal di tengah atas dengan `ExpandableTabs`, ikon Unduh laporan nonaktif di grup Pengaturan/Notifikasi, dan avatar. Konten tetap FCC. Komponen Capitalio lama tetap ada; `DashboardLayout` hanya ditambah dukungan sidebar opsional.
+- Navigasi `ExpandableTabs` memakai `framer-motion` dan `usehooks-ts` (dipasang 2026-12-05) untuk animasi label dan deteksi klik di luar. Ikon tab memakai `lucide-react`; logo brand memakai `src/app/icon.png`.
 - State dashboard: pratinjau `/dashboard?state=loading|empty|error`; normal `/dashboard` siap. Route dashboard dirender dinamis (`instant = false`) karena membaca query state.
 - Tarif ditunda (Q18). Jangan menambahkan harga atau perhitungan tarif; nominal transaksi diisi Admin.
 - Tombol `Unduh laporan` tetap nonaktif sampai QD1 dijawab.

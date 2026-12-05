@@ -36,6 +36,13 @@
 | QD4 | 1 | Member terikat satu kelas atau boleh ikut Boxing dan Muay Thai? | Satu kelas per member. | 2026-12-03 |
 | QD5 | 3 | Ambang "Segera berakhir" 14 hari dan pembanding persen KPI? | Ambang 14 hari; persen dibandingkan dengan bulan lalu. | 2026-12-03 |
 | QD6 | 3, 5 | Siapa yang boleh melihat kartu dan grafik keuangan di Dashboard? | Admin dan Super Admin. | 2026-12-03 |
+| QD7 | 3 | Apa isi donat pada kartu member di dashboard? | Member Boxing 66, Member Muay Thai 56, Visit 14 (total 136). | 2026-12-04 |
+| QD8 | 3 | Pola kartu Uang masuk di dashboard? | Area chart seperti kartu Absensi bulan ini, bukan alokasi Asset classes. | 2026-12-04 |
+| QD9 | 3 | Pola kartu Absensi bulan ini di dashboard? | Bar chart seperti komponen Capitalio, bukan area chart. | 2026-12-04 |
+| QD10 | 3 | Navigasi dashboard setelah sidebar dihapus? | `ExpandableTabs` horizontal di bawah topbar, ikon lucide, logo `Swords`. | 2026-12-05 |
+| QD11 | 3 | Susunan topbar setelah navbar dipusatkan? | Navbar tunggal di tengah atas berisi logo, tab, ikon Unduh laporan, ikon Scan verifikasi, dan avatar; judul/subjudul/periode dihapus. | 2026-12-05 |
+| QD12 | 3 | Posisi ikon Unduh laporan dan Scan verifikasi? | Unduh laporan masuk grup Pengaturan/Notifikasi (nonaktif); ikon Scan verifikasi dihapus; avatar tetap di ujung navbar. | 2026-12-05 |
+| QD13 | 3 | Logo brand di navbar dashboard? | Ganti ikon lucide `Swords` dengan `src/app/icon.png` (logo Future Combat Camp). | 2026-12-05 |
 
 ## Keputusan Desain Fase 1
 
@@ -66,18 +73,27 @@ Gambar `docs/design/dashboard-admin.jpeg` belum tersedia saat implementasi dimul
 | Font judul | Geist Sans | Geometris |
 | Font isi | Inter | Teks dan form |
 
-**Grafik:** memakai SVG buatan sendiri, bukan pustaka chart baru. Recharts yang sudah ada dari template Capitalio tidak dipakai untuk dashboard FCC dan dapat dibersihkan saat preview Capitalio dihapus. Alasan: kontrol penuh atas tampilan desain, tanpa dependency tambahan, dan grafiknya sederhana (batang, donat, garis).
+**Grafik:** dashboard FCC memakai Recharts yang sudah ada dari template Capitalio (`AreaChart`, `BarChart`, `PieChart`) dan komponen bersama `DashboardChartTooltip`; tidak ada dependency chart baru. Pemetaan kartu KPI: Member aktif → pola Portfolio return (bars), Absensi bulan ini → bar chart Capitalio, Uang masuk → area chart seperti Absensi bulan ini, Uang keluar → Total Net worth (line/area). Target progress pada pola Portfolio return tidak dipakai karena PRD/TASKS tidak menetapkan angka target member.
 
 ## Catatan Implementasi Fase 3
 
 - Dashboard dikerjakan lebih dulu atas permintaan user. Halaman login Admin belum dibuat; user memilih **Dashboard saja**, sehingga Q13 tetap kosong dan login ditunda ke Fase 6.
 - State per kartu dapat dipratinjau di `/dashboard?state=loading`, `?state=empty`, atau `?state=error`; `/dashboard` normal menampilkan data contoh.
-- Atas permintaan user, dashboard kembali memakai **shell layout Capitalio**: sidebar dengan brand FCC dan menu Dashboard/Member/Kelas/Verifikasi/Keuangan, topbar dengan judul/periode/aksi, serta kartu `rounded-lg` bergaya template. Konten fitur tetap FCC. Sidebar tetap di desktop/tablet dan menjadi sheet di ponsel. Komponen `watermelon/capitalio-dashboard` tidak dihapus atau diubah; shell FCC baru memakai CSS dan primitif layout yang sama.
+- Atas permintaan user, dashboard memakai **navbar tunggal di tengah atas** dengan logo `src/app/icon.png`, tab `ExpandableTabs` (Dashboard/Member/Kelas/Verifikasi/Keuangan, Pengaturan/Notifikasi), ikon `Unduh laporan` nonaktif di grup Pengaturan/Notifikasi, dan avatar Admin. Blok judul/subjudul/periode terpisah dan ikon Scan verifikasi dihapus. `DashboardLayout` Capitalio dipakai dengan `sidebar={null}`; komponen lama tetap ada dan hanya ditambah dukungan sidebar opsional. Navigasi memakai `framer-motion` dan `usehooks-ts`.
 - `docs/design/dashboard-admin.jpeg` masih belum tersedia. Angka yang ditetapkan di `TASKS.MD` sudah dipakai; nilai bulanan Jun–Okt dan pecahan mingguan November adalah mock turunan sampai gambar asli diperiksa.
 - Dashboard memakai data mock dari `web/src/lib/data/dashboard.ts`; tidak ada autentikasi, API, atau perhitungan server. Route `/dashboard` dirender dinamis (`instant = false`) karena membaca query state.
+- Kartu KPI memakai pola ringkasan Capitalio; angka tetap dari lapisan data mock. Uang masuk memakai area chart seperti Absensi bulan ini dengan seri pemasukan bulanan yang sudah ada; tidak ada tarif atau perhitungan baru.
+- Donat kartu member diubah menjadi komposisi Member Boxing/Member Muay Thai/Visit atas feedback user 2026-12-04. Angka 66 dan 56 berasal dari rincian KPI Member aktif; angka 14 berasal dari rincian Visit. Tidak ada field atau angka baru di luar data mock.
 
 ## Perubahan Keputusan
 
 | Tanggal | Kode | Dari | Menjadi | Alasan |
 | --- | --- | --- | --- | --- |
-| | | | | |
+| 2026-12-04 | QD7 | Donat status member (Aktif, Akan berakhir, Tidak aktif) | Donat Member Boxing, Member Muay Thai, Visit | Feedback user pada halaman `/dashboard`; angka diambil dari data mock yang ada |
+| 2026-12-04 | QD8 | Uang masuk memakai pola Asset classes (alokasi + legenda) | Uang masuk memakai area chart seperti Absensi bulan ini | Feedback user pada halaman `/dashboard` |
+| 2026-12-04 | QD9 | Absensi bulan ini memakai area chart Risk score | Absensi bulan ini memakai bar chart seperti komponen Capitalio | Feedback user pada halaman `/dashboard` |
+| 2026-12-05 | QD10 | Sidebar kiri Capitalio dengan menu vertikal | `ExpandableTabs` horizontal di bawah topbar; logo ikon lucide `Swords` | Feedback user pada halaman `/dashboard` |
+| 2026-12-05 | QD11 | Navbar di bawah blok judul/aksi | Navbar tunggal di tengah atas; Unduh/Scan/avatar di dalam navbar; judul/subjudul/periode dihapus | Feedback user pada halaman `/dashboard` |
+| 2026-12-05 | QD12 | Unduh dan Scan berada di ujung kanan navbar | Unduh laporan masuk grup Pengaturan/Notifikasi (nonaktif); ikon Scan verifikasi dihapus; avatar tetap di ujung navbar | Feedback user pada halaman `/dashboard` |
+| 2026-12-05 | QD13 | Logo brand memakai ikon lucide `Swords` | Logo brand memakai `src/app/icon.png` | Feedback user pada halaman `/dashboard` |
+| 2026-12-04 | — | Grafik dashboard memakai SVG buatan sendiri | Grafik dashboard memakai Recharts dari template Capitalio | Reuse komponen Capitalio dan tooltip; tidak ada dependency baru |

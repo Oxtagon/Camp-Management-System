@@ -24,11 +24,11 @@ export type AttendancePoint = {
   muayThai: number;
 };
 
-export type MemberStatusPoint = {
+export type MemberCompositionPoint = {
   label: string;
   value: number;
   percent: number;
-  tone: "active" | "ending" | "inactive";
+  tone: "boxing" | "muay-thai" | "visit";
 };
 
 export type MoneyPoint = {
@@ -138,10 +138,10 @@ export const attendanceMonthly: AttendancePoint[] = [
   { label: "Nov", boxing: 253, muayThai: 219 },
 ];
 
-export const memberStatus: MemberStatusPoint[] = [
-  { label: "Aktif", value: 122, percent: 73, tone: "active" },
-  { label: "Akan berakhir", value: 14, percent: 8, tone: "ending" },
-  { label: "Tidak aktif", value: 31, percent: 19, tone: "inactive" },
+export const memberComposition: MemberCompositionPoint[] = [
+  { label: "Member Boxing", value: 66, percent: 49, tone: "boxing" },
+  { label: "Member Muay Thai", value: 56, percent: 41, tone: "muay-thai" },
+  { label: "Visit", value: 14, percent: 10, tone: "visit" },
 ];
 
 export const moneyMonthly: MoneyPoint[] = [

@@ -9,7 +9,7 @@ import './dashboard.css'
 
 type DashboardLayoutProps = {
   children: ReactNode
-  sidebar?: ReactNode
+  sidebar?: ReactNode | null
   topbar?: ReactNode
   className?: string
   surfaceClassName?: string
@@ -22,6 +22,8 @@ export default function DashboardLayout({
   className,
   surfaceClassName = 'bg-background',
 }: DashboardLayoutProps) {
+  const hasSidebar = sidebar !== null
+
   return (
     <SidebarProvider
       defaultOpen
@@ -32,9 +34,9 @@ export default function DashboardLayout({
         } as CSSProperties
       }
     >
-      {sidebar ?? <DashboardSidebar />}
+      {hasSidebar ? (sidebar ?? <DashboardSidebar />) : null}
 
-      <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden p-0.5 pl-0">
+      <main className={cn('flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden p-0.5', hasSidebar && 'pl-0')}>
         <div className={cn('flex min-h-0 min-w-0 flex-1 flex-col shadow-custom', surfaceClassName)}>
           {topbar ?? <DashboardTopbar />}
           <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
