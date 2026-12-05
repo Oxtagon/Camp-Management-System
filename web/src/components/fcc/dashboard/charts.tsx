@@ -1,9 +1,9 @@
 "use client";
 
-import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, LabelList, Pie, PieChart, ResponsiveContainer, Tooltip as RechartsTooltip, XAxis, YAxis } from "recharts";
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, LabelList, ResponsiveContainer, Tooltip as RechartsTooltip, XAxis, YAxis } from "recharts";
 import { DashboardChartTooltip } from "@/components/watermelon/capitalio-dashboard/components/capitalio/shared";
 import type { ClassAttendancePoint } from "@/lib/data/classes";
-import type { AttendancePoint, MemberCompositionPoint, MoneyPoint } from "@/lib/data/dashboard";
+import type { AttendancePoint, MoneyPoint } from "@/lib/data/dashboard";
 import { formatNumber, formatRupiahCompact } from "@/lib/format";
 
 const boxingColor = "var(--fcc-boxing)";
@@ -12,12 +12,6 @@ const incomeColor = "var(--fcc-income)";
 const expenseColor = "var(--fcc-expense)";
 const netColor = "var(--fcc-muaythai)";
 const visitColor = "var(--fcc-visit-general)";
-
-const statusColors: Record<MemberCompositionPoint["tone"], string> = {
-  boxing: "var(--fcc-boxing)",
-  "muay-thai": "var(--fcc-muaythai)",
-  visit: "var(--fcc-visit-general)",
-};
 
 const axisTick = {
   fill: "var(--muted-foreground)",
@@ -207,10 +201,15 @@ export function KpiBarsChart({
 }
 
 export function AttendanceBarChart({ data }: { data: AttendancePoint[] }) {
+  const chartData = data.map((point) => ({
+    ...point,
+    visit: point.boxingVisit + point.muayThaiVisit,
+  }));
+
   return (
-    <div className="h-64 w-full" role="img" aria-label="Grafik absensi Boxing dan Muay Thai">
+    <div className="h-64 w-full" role="img" aria-label="Grafik absensi member dan visit Boxing dan Muay Thai">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} barCategoryGap="22%" barGap={2} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
+        <BarChart data={chartData} barCategoryGap="18%" barGap={4} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
           <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="3 5" />
           <XAxis axisLine={false} dataKey="label" dy={8} tick={axisTick} tickLine={false} />
           <YAxis axisLine={false} tick={axisTick} tickLine={false} width={42} />
@@ -221,17 +220,20 @@ export function AttendanceBarChart({ data }: { data: AttendancePoint[] }) {
                 colors={{
                   boxing: boxingColor,
                   muayThai: muayThaiColor,
+                  visit: visitColor,
                 }}
                 names={{
                   boxing: "Boxing",
                   muayThai: "Muay Thai",
+                  visit: "Visit",
                 }}
                 valueFormatter={(value) => formatNumber(Number(value))}
               />
             }
           />
-          <Bar dataKey="boxing" fill={boxingColor} isAnimationActive maxBarSize={22} radius={[4, 4, 0, 0]} />
-          <Bar dataKey="muayThai" fill={muayThaiColor} isAnimationActive maxBarSize={22} radius={[4, 4, 0, 0]} />
+          <Bar dataKey="boxing" fill={boxingColor} isAnimationActive={false} maxBarSize={28} radius={[4, 4, 0, 0]} />
+          <Bar dataKey="muayThai" fill={muayThaiColor} isAnimationActive={false} maxBarSize={28} radius={[4, 4, 0, 0]} />
+          <Bar dataKey="visit" fill={visitColor} isAnimationActive={false} maxBarSize={28} radius={[4, 4, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -358,7 +360,8 @@ export function ClassAttendanceBarChart({
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           data={[...data]}
-          barCategoryGap="38%"
+          barCategoryGap="32%"
+          barGap={4}
           margin={{ top: 28, right: 8, bottom: 0, left: -20 }}
         >
           <XAxis
@@ -383,19 +386,27 @@ export function ClassAttendanceBarChart({
             dataKey="member"
             fill={color}
             isAnimationActive={false}
-            maxBarSize={52}
-            stackId="attendance"
-          />
+            maxBarSize={40}
+            radius={[10, 10, 0, 0]}
+          >
+            <LabelList
+              dataKey="member"
+              fill="var(--foreground)"
+              fontSize={14}
+              fontWeight={500}
+              offset={10}
+              position="top"
+            />
+          </Bar>
           <Bar
             dataKey="visit"
             fill={visitColor}
             isAnimationActive={false}
-            maxBarSize={52}
+            maxBarSize={40}
             radius={[10, 10, 0, 0]}
-            stackId="attendance"
           >
             <LabelList
-              dataKey="total"
+              dataKey="visit"
               fill="var(--foreground)"
               fontSize={14}
               fontWeight={500}
@@ -409,34 +420,3 @@ export function ClassAttendanceBarChart({
   );
 }
 
-export function MemberCompositionDonut({ segments }: { segments: MemberCompositionPoint[] }) {
-  const total = segments.reduce((sum, segment) => sum + segment.value, 0);
-  const chartData = segments.map((segment) => ({
-    name: segment.label,
-    value: segment.percent,
-    fill: statusColors[segment.tone],
-  }));
-
-  return (
-    <div
-      className="relative mx-auto aspect-square w-full max-w-56"
-      role="img"
-      aria-label="Komposisi member Boxing, member Muay Thai, dan visit"
-    >
-      <ResponsiveContainer width="100%" height="100%">
-        <PieChart>
-          <Pie cornerRadius={4} data={chartData} dataKey="value" endAngle={-270} innerRadius="68%" isAnimationActive outerRadius="88%" paddingAngle={6} startAngle={90} stroke="none">
-            {chartData.map((segment) => (
-              <Cell key={segment.name} fill={segment.fill} />
-            ))}
-          </Pie>
-          <RechartsTooltip content={<DashboardChartTooltip valueFormatter={(value) => `${value}%`} />} cursor={false} wrapperStyle={{ zIndex: 20 }} />
-        </PieChart>
-      </ResponsiveContainer>
-      <div className="pointer-events-none absolute inset-0 z-0 flex flex-col items-center justify-center">
-        <span className="text-3xl font-semibold leading-none">{formatNumber(total)}</span>
-        <span className="mt-2 text-base text-muted-foreground">total</span>
-      </div>
-    </div>
-  );
-}

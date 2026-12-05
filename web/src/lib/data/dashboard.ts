@@ -21,14 +21,9 @@ export type Kpi = {
 export type AttendancePoint = {
   label: string;
   boxing: number;
+  boxingVisit: number;
   muayThai: number;
-};
-
-export type MemberCompositionPoint = {
-  label: string;
-  value: number;
-  percent: number;
-  tone: "boxing" | "muay-thai" | "visit";
+  muayThaiVisit: number;
 };
 
 export type MoneyPoint = {
@@ -123,34 +118,19 @@ export const kpis: Kpi[] = [
 ];
 
 export const attendanceWeekly: AttendancePoint[] = [
-  { label: "Minggu 1", boxing: 58, muayThai: 49 },
-  { label: "Minggu 2", boxing: 64, muayThai: 55 },
-  { label: "Minggu 3", boxing: 61, muayThai: 52 },
-  { label: "Minggu 4", boxing: 70, muayThai: 63 },
+  { label: "Minggu 1", boxing: 52, boxingVisit: 6, muayThai: 43, muayThaiVisit: 6 },
+  { label: "Minggu 2", boxing: 58, boxingVisit: 6, muayThai: 49, muayThaiVisit: 6 },
+  { label: "Minggu 3", boxing: 56, boxingVisit: 5, muayThai: 46, muayThaiVisit: 6 },
+  { label: "Minggu 4", boxing: 64, boxingVisit: 6, muayThai: 57, muayThaiVisit: 6 },
 ];
 
 export const attendanceMonthly: AttendancePoint[] = [
-  { label: "Jun", boxing: 180, muayThai: 150 },
-  { label: "Jul", boxing: 190, muayThai: 160 },
-  { label: "Agu", boxing: 200, muayThai: 170 },
-  { label: "Sep", boxing: 210, muayThai: 180 },
-  { label: "Okt", boxing: 230, muayThai: 200 },
-  { label: "Nov", boxing: 253, muayThai: 219 },
-];
-
-export const memberComposition: MemberCompositionPoint[] = [
-  { label: "Member Boxing", value: 66, percent: 49, tone: "boxing" },
-  { label: "Member Muay Thai", value: 56, percent: 41, tone: "muay-thai" },
-  { label: "Visit", value: 14, percent: 10, tone: "visit" },
-];
-
-export const moneyMonthly: MoneyPoint[] = [
-  { label: "Jun", income: 38_000_000, expense: 20_000_000 },
-  { label: "Jul", income: 40_000_000, expense: 21_000_000 },
-  { label: "Agu", income: 42_000_000, expense: 20_500_000 },
-  { label: "Sep", income: 44_000_000, expense: 21_500_000 },
-  { label: "Okt", income: 45_600_000, expense: 20_900_000 },
-  { label: "Nov", income: 48_500_000, expense: 21_200_000 },
+  { label: "Jun", boxing: 165, boxingVisit: 15, muayThai: 138, muayThaiVisit: 12 },
+  { label: "Jul", boxing: 174, boxingVisit: 16, muayThai: 147, muayThaiVisit: 13 },
+  { label: "Agu", boxing: 186, boxingVisit: 14, muayThai: 158, muayThaiVisit: 12 },
+  { label: "Sep", boxing: 193, boxingVisit: 17, muayThai: 165, muayThaiVisit: 15 },
+  { label: "Okt", boxing: 212, boxingVisit: 18, muayThai: 184, muayThaiVisit: 16 },
+  { label: "Nov", boxing: 230, boxingVisit: 23, muayThai: 195, muayThaiVisit: 24 },
 ];
 
 export const moneyThisMonth: MoneyPoint[] = [
@@ -215,16 +195,10 @@ export const incomeSources: IncomeSource[] = [
     tone: "membership-student",
   },
   {
-    id: "visit-general",
-    label: "Visit Umum",
-    amount: 8_000_000,
+    id: "visit",
+    label: "Visit",
+    amount: 13_000_000,
     tone: "visit-general",
-  },
-  {
-    id: "visit-student",
-    label: "Visit Pelajar",
-    amount: 5_000_000,
-    tone: "visit-student",
   },
 ];
 

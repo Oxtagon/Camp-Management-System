@@ -27,9 +27,6 @@ import {
   expiringMembers,
   incomeSources,
   kpis,
-  memberComposition,
-  moneyMonthly,
-  moneyThisMonth,
   sessionCapacity,
   verificationQueue,
   type Kpi,
@@ -38,8 +35,6 @@ import { formatNumber, formatRupiahCompact } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import {
   AttendanceBarChart,
-  MemberCompositionDonut,
-  MoneyLineChart,
 } from "./charts";
 import {
   AvatarInitials,
@@ -53,6 +48,7 @@ import {
   TrendChip,
   type ClassKey,
 } from "./ui";
+import { ChartLegendItem } from "./page-ui";
 
 const kpiIcons = {
   members: Users,
@@ -66,12 +62,6 @@ const kpiTones = {
   blue: "bg-fcc-muaythai/10 text-fcc-muaythai",
   teal: "bg-fcc-income/10 text-fcc-income",
   orange: "bg-fcc-expense/10 text-fcc-expense",
-} as const;
-
-const statusColors = {
-  boxing: "var(--fcc-boxing)",
-  "muay-thai": "var(--fcc-muaythai)",
-  visit: "var(--fcc-visit-general)",
 } as const;
 
 const queueColors = {
@@ -111,15 +101,6 @@ export function FccDashboard({ state = "ready" }: { state?: DashboardState }) {
         <div className="grid min-w-0 gap-3 xl:grid-cols-[1.15fr_0.85fr]">
           <CardStateView emptyTitle="Belum ada data absensi">
             <AttendanceCard />
-          </CardStateView>
-          <CardStateView emptyTitle="Belum ada data member dan visit">
-            <MemberCompositionCard />
-          </CardStateView>
-        </div>
-
-        <div className="grid min-w-0 gap-3 xl:grid-cols-[1.15fr_0.85fr]">
-          <CardStateView emptyTitle="Belum ada data keuangan">
-            <MoneyCard />
           </CardStateView>
           <CardStateView emptyTitle="Belum ada data kapasitas sesi">
             <CapacityCard />
@@ -245,10 +226,12 @@ function AttendanceCard() {
     () =>
       data.reduce(
         (total, point) => ({
-          boxing: total.boxing + point.boxing,
-          muayThai: total.muayThai + point.muayThai,
+          boxing: total.boxing + point.boxing + point.boxingVisit,
+          boxingVisit: total.boxingVisit + point.boxingVisit,
+          muayThai: total.muayThai + point.muayThai + point.muayThaiVisit,
+          muayThaiVisit: total.muayThaiVisit + point.muayThaiVisit,
         }),
-        { boxing: 0, muayThai: 0 },
+        { boxing: 0, boxingVisit: 0, muayThai: 0, muayThaiVisit: 0 },
       ),
     [data],
   );
@@ -279,16 +262,24 @@ function AttendanceCard() {
         <AttendanceBarChart data={data} />
       </div>
 
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-5">
+        <ChartLegendItem color="var(--fcc-boxing)" label="Boxing" />
+        <ChartLegendItem color="var(--fcc-muaythai)" label="Muay Thai" />
+        <ChartLegendItem color="var(--fcc-visit-general)" label="Visit" />
+      </div>
+
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <AttendanceSummary
           classKey="boxing"
           total={totals.boxing}
+          visit={totals.boxingVisit}
           average={Math.round(totals.boxing / data.length)}
           unit={unit}
         />
         <AttendanceSummary
           classKey="muay-thai"
           total={totals.muayThai}
+          visit={totals.muayThaiVisit}
           average={Math.round(totals.muayThai / data.length)}
           unit={unit}
         />
@@ -300,11 +291,13 @@ function AttendanceCard() {
 function AttendanceSummary({
   classKey,
   total,
+  visit,
   average,
   unit,
 }: {
   classKey: ClassKey;
   total: number;
+  visit: number;
   average: number;
   unit: string;
 }) {
@@ -323,126 +316,8 @@ function AttendanceSummary({
         <span className="text-[11px] text-muted-foreground">total</span>
       </div>
       <p className="mt-0.5 text-[11px] text-muted-foreground">
-        Rata-rata {formatNumber(average)} / {unit}
-      </p>
-    </div>
-  );
-}
-
-function MemberCompositionCard() {
-  const memberTotal = memberComposition
-    .filter((item) => item.tone !== "visit")
-    .reduce((sum, item) => sum + item.value, 0);
-  const visitTotal =
-    memberComposition.find((item) => item.tone === "visit")?.value ?? 0;
-  const boxing = memberComposition.find((item) => item.tone === "boxing");
-
-  return (
-    <DashboardCard className="flex flex-col">
-      <DetailHeader
-        title="Member dan visit"
-        subtitle={`${formatNumber(memberTotal)} member · ${formatNumber(visitTotal)} visit`}
-      >
-        <DetailTag color="var(--fcc-boxing)">
-          {boxing?.percent ?? 0}% boxing
-        </DetailTag>
-      </DetailHeader>
-      <div className="mt-6 flex flex-1 items-center justify-center">
-        <MemberCompositionDonut segments={memberComposition} />
-      </div>
-      <div className="mt-6 space-y-3">
-        {memberComposition.map((item) => (
-          <div key={item.label} className="flex items-center justify-between gap-3">
-            <span className="flex items-center gap-2 text-sm text-muted-foreground">
-              <ChartMarker color={statusColors[item.tone]} />
-              {item.label}
-            </span>
-            <span className="text-sm font-medium">
-              {formatNumber(item.value)} · {item.percent}%
-            </span>
-          </div>
-        ))}
-      </div>
-    </DashboardCard>
-  );
-}
-
-function MoneyCard() {
-  const [mode, setMode] = useState<"six-months" | "this-month">("six-months");
-  const data = mode === "six-months" ? moneyMonthly : moneyThisMonth;
-  const totals = useMemo(
-    () =>
-      data.reduce(
-        (total, point) => ({
-          income: total.income + point.income,
-          expense: total.expense + point.expense,
-        }),
-        { income: 0, expense: 0 },
-      ),
-    [data],
-  );
-  const net = totals.income - totals.expense;
-
-  return (
-    <DashboardCard>
-      <DetailHeader
-        title="Uang masuk dan keluar"
-        subtitle={
-          mode === "six-months" ? "Juni–November 2026" : "November 2026"
-        }
-      >
-        <SegmentedPills
-          label="Periode uang masuk dan keluar"
-          value={mode}
-          onChange={setMode}
-          options={[
-            { value: "six-months", label: "6 bulan" },
-            { value: "this-month", label: "Bulan ini" },
-          ]}
-        />
-      </DetailHeader>
-
-      <div className="mt-6">
-        <MoneyLineChart data={data} />
-      </div>
-
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        <MoneyStat label="Total masuk" value={totals.income} tone="income" />
-        <MoneyStat label="Total keluar" value={totals.expense} tone="expense" />
-        <MoneyStat label="Cashflow bersih" value={net} tone="positive" />
-      </div>
-    </DashboardCard>
-  );
-}
-
-function MoneyStat({
-  label,
-  value,
-  tone,
-}: {
-  label: string;
-  value: number;
-  tone: "income" | "expense" | "positive";
-}) {
-  const color = {
-    income: "var(--fcc-income)",
-    expense: "var(--fcc-expense)",
-    positive: "var(--fcc-active)",
-  }[tone];
-
-  return (
-    <div className="rounded-lg border border-border bg-foreground/5 p-3">
-      <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
-        <ChartMarker color={color} />
-        {label}
-      </div>
-      <p
-        className={cn(
-          "mt-1 text-xl font-semibold tracking-normal",
-          tone === "positive" && "text-fcc-active",
-        )}
-      >
-        {formatRupiahCompact(value)}
+        Rata-rata {formatNumber(average)} / {unit} · termasuk{" "}
+        {formatNumber(visit)} visit
       </p>
     </div>
   );
