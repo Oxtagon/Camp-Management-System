@@ -185,7 +185,7 @@ export function FccFinancePage() {
           <h3 className="text-xl font-medium">Pemasukan per sumber</h3>
           <p className="mt-1 text-sm text-muted-foreground">November 2026</p>
 
-          <div className="mt-4 space-y-4">
+          <div className="mt-4 space-y-2.5">
             {incomeSources.map((source) => {
               const percent = Math.round(
                 (source.amount / financeSummary.income) * 100,
@@ -199,7 +199,7 @@ export function FccFinancePage() {
                       {formatRupiah(source.amount)}
                     </span>
                   </div>
-                  <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-foreground/[0.06]">
+                  <div className="mt-1 h-5 overflow-hidden rounded-full bg-foreground/[0.06]">
                     <div
                       className={cn(
                         "h-full rounded-full",
