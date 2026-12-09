@@ -1,0 +1,153 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { Bell, QrCode, ShieldCheck } from "lucide-react";
+import { QrSheet } from "@/components/fcc/user/qr-sheet";
+import { UserPageShell, UserToast } from "@/components/fcc/user/user-shell";
+import { userMember, userSessions, userToday, userWeek, userWeekSummary } from "@/lib/data/user";
+import { cn } from "@/lib/utils";
+
+export default function UserHomePage() {
+  const [selectedSession, setSelectedSession] = useState(0);
+  const [qrOpen, setQrOpen] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const session = userSessions[selectedSession];
+
+  function showNotificationNotice() {
+    setNotice("Belum ada notifikasi baru.");
+  }
+
+  return (
+    <UserPageShell className="">
+      <section className="px-4 pb-3 pt-4 text-white">
+        <div className="relative flex items-center justify-between gap-3 rounded-[1.75rem] border border-white/25 bg-white/10 px-3.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_18px_40px_rgba(8,18,74,0.16)] backdrop-blur-sm backdrop-saturate-150">
+          <div className="min-w-0">
+            <p className="font-mono text-[8px] font-light uppercase leading-none tracking-[0.1em] text-white">Selamat sore</p>
+            <h1 className="mt-0 truncate text-lg font-semibold leading-none tracking-tight">{userMember.name}</h1>
+          </div>
+
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-mono text-sm font-normal tracking-tight">{userToday.time}</span>
+
+          <button type="button" onClick={showNotificationNotice} aria-label="Notifikasi" className="relative ml-auto flex size-8 shrink-0 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20">
+            <Bell className="size-3.5" />
+            <span className="absolute right-1 top-1 size-2.5 rounded-full border-2 border-[#415ae8] bg-[#ff4d5f]" />
+          </button>
+        </div>
+
+        <div className="mt-5 flex justify-between px-1">
+          {userWeek.map((day) => (
+            <div key={`${day.day}-${day.date}`} className="flex w-8 flex-col items-center gap-1.5">
+              <span className={cn("text-[10px] font-semibold", day.isToday ? "text-white" : "text-white/60")}>{day.day}</span>
+              <span className={cn("flex size-9 items-center justify-center rounded-full text-base font-bold", day.isToday ? "bg-white text-[#1e43e8] shadow-[0_8px_20px_rgba(7,18,80,0.22)]" : "text-white")}>{day.date}</span>
+              <span className={cn("size-1.5 rounded-full", day.hasSession ? "bg-white" : "bg-transparent")} />
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-3 rounded-[1.75rem] border border-white/25 bg-white/10 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_24px_50px_rgba(8,18,74,0.18)] backdrop-blur-sm backdrop-saturate-150">
+          <div className="flex items-start justify-between gap-3">
+            <p className="text-[13px] font-semibold">Minggu Ini</p>
+            <span className="flex items-center gap-1.5 rounded-full bg-[#c8f5d9] px-2.5 py-0.5 text-[10px] font-bold text-[#187544]">
+              <span className="size-1.5 rounded-full bg-[#20a35b]" />
+              Member aktif
+            </span>
+          </div>
+
+          <div className="mt-2.5 flex items-end gap-2.5">
+            <span className="text-[2.75rem] font-extrabold leading-[0.8] tracking-tight">{userWeekSummary.sessions}</span>
+            <span className="pb-0.5 text-base font-medium text-white/85">sesi latihan</span>
+          </div>
+
+          <div className="mt-4 border-t border-white/25" />
+
+          <div className="mt-3 grid grid-cols-3 divide-x divide-white/20 text-center">
+            <div>
+              <p className="text-xl font-bold">{userWeekSummary.today}</p>
+              <p className="mt-1 text-[11px] text-white/80">Hari ini</p>
+            </div>
+            <div>
+              <p className="text-xl font-bold">{userWeekSummary.upcoming}</p>
+              <p className="mt-1 text-[11px] text-white/80">Mendatang</p>
+            </div>
+            <div>
+              <p className="text-xl font-bold">{userMember.remainingSessions}</p>
+              <p className="mt-1 text-[11px] text-white/80">Sisa dari {userMember.totalSessions}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative z-10 flex flex-1 flex-col rounded-t-[2.75rem] bg-white px-4 pb-[4.5rem] pt-3 text-[#101633]">
+        <div className="flex items-start justify-between gap-3">
+          <h2 className="text-lg font-extrabold tracking-tight">Pilih sesi hari ini</h2>
+          <p className="shrink-0 pt-1 text-right text-[12px] leading-4 text-[#73809c]">{userToday.shortDate}</p>
+        </div>
+
+        <div className="mt-3 grid grid-cols-2 gap-2.5">
+          {userSessions.map((option, index) => {
+            const active = selectedSession === index;
+
+            return (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => setSelectedSession(index)}
+                aria-pressed={active}
+                className={cn("min-w-0 rounded-[1.25rem] border p-2 text-left transition-colors", active ? "border-[#2046e9] bg-[#eef3ff] shadow-[inset_0_0_0_1px_rgba(32,70,233,0.12)]" : "border-[#dce4f4] bg-white hover:bg-[#f8faff]")}>
+                <div className="flex items-start justify-between gap-2">
+                  <span className="text-[13px] font-bold">{option.label}</span>
+                  <span className={cn("mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border-2", active ? "border-blue-900" : "border-[#b9c7e8]")}>
+                    {active ?
+                      <span className="size-2 rounded-full bg-blue-900" />
+                    : null}
+                  </span>
+                </div>
+                <p className="mt-1 text-[15px] font-bold tracking-tight">{option.time}</p>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-3 rounded-[1.5rem] bg-[#f5f7ff] p-2.5">
+          <div className="flex items-start justify-between gap-3">
+            <p className="text-sm font-extrabold tracking-tight">Muay Thai · {session.label}</p>
+            <p className="shrink-0 pt-1 text-[10px] text-[#687591]">Absen {session.attendanceWindow}</p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setQrOpen(true)}
+            className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-800 text-sm font-bold text-white shadow-[0_12px_26px_rgba(32,70,233,0.32)] transition-transform active:translate-y-px">
+            <QrCode className="size-4" />
+            Tampilkan QR absen
+          </button>
+
+          <p className="mt-2 flex items-center gap-2 text-[10px] text-[#687591]">
+            <ShieldCheck className="size-3.5 shrink-0" />
+            Admin akan scan QR kamu saat tiba
+          </p>
+        </div>
+
+        <div className="mt-3 rounded-[1.5rem] border border-[#efd394] bg-[#fff5dc] p-2.5">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[13px] font-extrabold leading-5">Member berakhir {userMember.membershipEnds}</p>
+              <p className="mt-0.5 text-[10px] leading-4 text-[#7a642e]">Sisa {userMember.remainingDays} hari · perpanjang sebelum habis</p>
+            </div>
+            <Link href="/user/perpanjang" className="shrink-0 rounded-lg bg-blue-800 px-3 py-2 text-[10px] font-bold text-white shadow-[0_8px_18px_rgba(32,70,233,0.22)] transition-transform active:translate-y-px">
+              Perpanjang
+            </Link>
+          </div>
+
+          <div className="mt-2.5 h-1.5 rounded-full bg-[#e9d7a1]">
+            <div className="h-1.5 rounded-full bg-[#a77a00]" style={{ width: `${userMember.membershipProgress}%` }} />
+          </div>
+        </div>
+      </section>
+
+      <UserToast message={notice} onClose={() => setNotice(null)} className="bottom-24" />
+      <QrSheet open={qrOpen} onOpenChange={setQrOpen} session={session} />
+    </UserPageShell>
+  );
+}

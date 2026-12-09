@@ -61,6 +61,13 @@
 | QD29 | 3 | Setelah feedback dashboard, bagaimana visit ditampilkan dan apa pengganti donat member/visit? | Bar visit ditambahkan sebagai segmen bertumpuk pada bar Boxing dan Muay Thai di kartu Absensi; kartu donat "Member dan visit" dihapus dan kartu Absensi memakai lebar penuh. | 2026-12-06 |
 | QD30 | 3 | Setelah feedback lanjutan, bagaimana susunan bar absensi dan kartu dashboard? | Visit menjadi bar sendiri (gabungan visit Boxing + Muay Thai) di samping bar Boxing dan Muay Thai; kartu "Uang masuk dan keluar" dihapus; kartu Kapasitas sesi naik ke samping Absensi per minggu. | 2026-12-06 |
 | QD31 | 4 | Setelah feedback halaman Kelas, bagaimana bar visit dan border kartu grafik? | Visit menjadi bar sendiri di samping bar member (tidak bertumpuk) pada grafik absensi; kartu grafik tidak lagi `self-start` agar tingginya sama dengan kartu di sampingnya. | 2026-12-06 |
+| QD32 | 2 | Atas permintaan user 2026-12-09, halaman user apa saja yang dibuat dari `docs/design`? | Semua layar user: `/user` (Beranda), `/user/jadwal`, `/user/materi`, `/user/riwayat`, `/user/profil`, dan `/user/perpanjang` (dari `Member.png`). QR Absen tetap drawer di Beranda; Materi ditautkan dari Profil karena bottom nav desain tetap 4 tab; Perpanjang ditautkan dari Beranda dan Profil. Semua data mock, tanpa login/API; harga tetap `Rp [HARGA]` dan pembayaran nonaktif (Q18). Detail route ada di `docs/USER-PAGES.md`. | 2026-12-09 |
+| QD33 | 3 | Setelah feedback sidebar, bagaimana navigasi Admin di PC dan mobile? | `FccSidebar` dipakai di PC (mulai `md`); dock bawah hanya tampil di mobile. Topbar utilitas tetap; sidebar berisi navigasi utama, aksi cepat, dan info member. | 2026-12-09 |
+| QD34 | 2 | Feedback 2026-12-09 pada `/user`: di halaman mana dock navigasi pengguna ditampilkan? | Dock navigasi pengguna tampil di seluruh halaman `/user/*` (Beranda, Jadwal, Riwayat, Profil, Materi, Perpanjang), bukan hanya Beranda. Area dashboard Admin tidak memakai dock ini. Tab aktif mengikuti route; Materi dan Perpanjang menandai tab Profil. | 2026-12-09 |
+| QD35 | 2 | Feedback visual 2026-12-09 pada `/user`: bagaimana latar, kartu, dock, dan tombol kembali? | Latar area user memakai komponen React Bits **Heatwave** (`web/src/components/Heatwave.tsx`) dengan palette default `#4a3a9c`, `#8eb2ea`, `#6e8c3c`, `#d6f2ef`, `#f2d48c`. Kartu header dan ringkasan Beranda memakai glass transparan (border putih, blur, saturasi). Dock diperkecil menjadi maksimal 360 px dengan ikon aktif berbentuk lingkaran; tombol kembali dihapus dari semua topbar halaman user, navigasi lewat dock. | 2026-12-09 |
+| QD36 | 2 | Feedback 2026-12-09 pada `/user/profil`: bagaimana penambahan edit profil tahap pertama? | Ikon pensil diletakkan di kanan topbar Profil dengan gaya tombol bulat glass. Klik menampilkan toast placeholder; form dan penyimpanan edit belum dibuat karena field dan alur edit belum diputuskan. | 2026-12-09 |
+| QD37 | 2 | Feedback 2026-12-10 pada `/user`: bagaimana ukuran teks Beranda? | Skala tipografi Beranda dikecilkan dan padding kartu dirapatkan: nama/judul 18 px, angka sesi utama 44 px, metrik 20 px, label 10–13 px. Pada 1495×766 halaman pas tanpa scroll dan kartu membership berakhir di atas dock; pada 390×1000 tidak ada overflow horizontal maupun vertikal. | 2026-12-10 |
+| QD38 | 2 | Permintaan 2026-12-10: di mana markup QR Absen diletakkan? | Drawer QR dipindahkan dari `web/src/app/user/page.tsx` ke komponen bersama `QrSheet` di `web/src/components/fcc/user/qr-sheet.tsx`. Beranda memakai komponen itu; tidak ada markup QR duplikat di halaman user lain. | 2026-12-10 |
 
 ## Keputusan Desain Fase 1
 
@@ -99,6 +106,7 @@ Gambar `docs/design/dashboard-admin.jpeg` belum tersedia saat implementasi dimul
 - State per kartu dapat dipratinjau di `/dashboard?state=loading`, `?state=empty`, atau `?state=error`; `/dashboard` normal menampilkan data contoh.
 - Atas permintaan user, dashboard memakai **navbar utilitas full-width di atas** dengan logo `src/app/icon.png` di kiri serta tab Pengaturan/Notifikasi, ikon `Unduh laporan` nonaktif, dan avatar Admin di kanan. Tab utilitas menyatu langsung ke navbar tanpa pill terpisah. Tab utama Dashboard/Member/Kelas/Verifikasi/Keuangan berada di **dock tetap bawah tengah**. Blok judul/subjudul/periode terpisah dan ikon Scan verifikasi dihapus. Konten dashboard diberi ruang bawah agar tidak tertutup dock. Latar dashboard memakai `bg-fcc-bg` (`#ECECE8`), lebih gelap dari card/navbar/dock yang putih (QD20). `DashboardLayout` Capitalio dipakai dengan `sidebar={null}`; komponen lama tetap ada dan hanya ditambah dukungan sidebar opsional. Navigasi memakai `framer-motion` dan `usehooks-ts`.
 - `docs/design/dashboard-admin.jpeg` masih belum tersedia. Angka yang ditetapkan di `TASKS.MD` sudah dipakai; nilai bulanan Jun–Okt dan pecahan mingguan November adalah mock turunan sampai gambar asli diperiksa.
+- Atas feedback user 2026-12-09, `FccSidebar` (sidebar kiri bergaya Watermelon) dipakai di PC mulai breakpoint `md`; dock bawah tetap di mobile dan disembunyikan di PC. Sidebar berisi navigasi utama, aksi cepat, dan info member. Kode ada di `web/src/components/fcc/dashboard/sidebar.tsx` dan disambungkan lewat `FccDashboardLayout` (QD33).
 - Dashboard memakai data mock dari `web/src/lib/data/dashboard.ts`; tidak ada autentikasi, API, atau perhitungan server. Route `/dashboard` dirender dinamis (`instant = false`) karena membaca query state.
 - Kartu KPI tidak memakai grafik mini (QD14); angka tetap dari lapisan data mock. Uang masuk memakai area chart seperti Absensi bulan ini dengan seri pemasukan bulanan yang sudah ada; tidak ada tarif atau perhitungan baru.
 - Donat kartu member diubah menjadi komposisi Member Boxing/Member Muay Thai/Visit atas feedback user 2026-12-04. Angka 66 dan 56 berasal dari rincian KPI Member aktif; angka 14 berasal dari rincian Visit. Tidak ada field atau angka baru di luar data mock.
@@ -114,6 +122,28 @@ Gambar `docs/design/dashboard-admin.jpeg` belum tersedia saat implementasi dimul
 - Kartu "Pemasukan per sumber" di dashboard dan Keuangan digabung menjadi tiga batang: Membership Umum, Membership Pelajar, dan Visit (Visit Umum + Visit Pelajar = Rp 13,0 jt). Penggabungan dilakukan di `incomeSources` (`lib/data/dashboard.ts`) agar kedua halaman konsisten. Batang di Keuangan memakai `h-5` dengan jarak baris `space-y-2.5` (QD27–QD28, feedback user 2026-12-06).
 - Kartu Absensi dashboard memakai tiga bar per periode: Boxing, Muay Thai, dan Visit (gabungan visit Boxing + Muay Thai), dengan total kelas tetap 253 dan 219 serta visit 23 dan 24. Kartu donat "Member dan visit" dan kartu "Uang masuk dan keluar" dihapus; kartu Kapasitas sesi dipindah ke samping Absensi per minggu (QD29–QD30, feedback user 2026-12-06). Angka Visit 14 di KPI Uang masuk tetap berasal dari transaksi, bukan absensi.
 - Token `--primary` di `dashboard.css` diubah dari biru ke `#171717` agar pil aktif sesuai warna gelap pada gambar desain. Token ini dipakai shell dashboard FCC.
+
+## Catatan Implementasi Halaman User (2026-12-09)
+
+Atas permintaan user, semua layar user di `docs/design` dibuat sebagai area `/user` dengan data mock dan tanpa backend. Gambar acuan: `Beranda.png`, `Jadwal.png`, `Riwayat.png`, `Profil.png`, `Materi.png`, `Member.png`, dan `Drawer.png`.
+
+| Route | Acuan | Isi |
+| --- | --- | --- |
+| `/user` | `Beranda.png` | Header Karina, minggu 6–13 Des, ringkasan 3 sesi, pilih Sesi 1/2, QR Absen bottom sheet, kartu membership, bottom nav Beranda/Jadwal/Riwayat/Profil. |
+| `/user/jadwal` | `Jadwal.png` | Kelas Muay Thai Sen–Rab–Jum, sesi 19.00–21.00 dan 21.00–23.00, jadwal minggu ini/depan, tombol Absen hari ini, info kelas Boxing. |
+| `/user/materi` | `Materi.png` | Kurikulum bulanan Boxing 12 pertemuan/4 minggu, toggle Boxing/Muay Thai, accordion materi. |
+| `/user/riwayat` | `Riwayat.png` | Ringkasan hadir/tidak hadir/sisa, filter Semua/Hadir/Tidak hadir, daftar riwayat. |
+| `/user/profil` | `Profil.png` | Kartu keanggotaan dan data diri, tautan Materi latihan, Perpanjang member, tombol Keluar. |
+| `/user/perpanjang` | `Member.png` | Status member, pilihan paket 1/3/6 bulan, pilihan kelas, total dan tombol pembayaran nonaktif. |
+
+- Data mock berada di `web/src/lib/data/user.ts`; komponen shell, nav, toast, dan QR ada di `web/src/components/fcc/user/`.
+- Latar area user memakai komponen React Bits `Heatwave` di `web/src/components/Heatwave.tsx` dengan palette default `#4a3a9c`, `#8eb2ea`, `#6e8c3c`, `#d6f2ef`, `#f2d48c`; kartu header dan ringkasan Beranda memakai glass transparan (border putih, blur, saturasi).
+- Topbar semua halaman user tidak memakai tombol kembali; judul berada di tengah dan navigasi dilakukan lewat dock. Dock ringkas memakai ikon aktif berbentuk lingkaran.
+- QR Absen memakai `Sheet` yang sudah ada dan pola QR dekoratif; tidak ada QR asli, token, atau verifikasi.
+- `Materi` ditautkan dari kartu Keanggotaan di Profil karena bottom nav desain hanya 4 tab. Muay Thai belum punya isi kurikulum di data contoh, jadi tab menampilkan keadaan kosong; kurikulum Boxing disalin dari gambar.
+- `Member.png` menampilkan `Rp [HARGA]`; nilai itu dipertahankan sebagai placeholder. Tidak ada harga, total, atau perhitungan otomatis; tombol pembayaran hanya menampilkan notice (Q18). Periode paket memakai teks desain; aturan perpanjangan Q2/Q3 belum diputuskan dan tidak diimplementasikan.
+- Q5, Q9, Q10, dan Q18 masih terbuka. Halaman ini belum memakai login/identifikasi member, belum membuat QR asli, dan belum memakai API; keputusan tersebut tetap diperlukan untuk Fase 6.
+- Belum ada tautan dari halaman publik `/` ke `/user`; halaman user diakses lewat route langsung. Akar `/` tetap placeholder agar tidak menambah scope Fase 1.
 
 ## Perubahan Keputusan
 
