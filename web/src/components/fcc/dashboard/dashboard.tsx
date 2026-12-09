@@ -142,7 +142,7 @@ export function FccDashboard({ state = "ready" }: { state?: DashboardState }) {
           Data contoh · Angka mengikuti Acuan Desain Fase 3
         </p>
 
-        <div className="h-32 md:h-16" aria-hidden="true" />
+        <div className="h-32 md:h-0" aria-hidden="true" />
       </section>
     </DashboardStateContext.Provider>
   );

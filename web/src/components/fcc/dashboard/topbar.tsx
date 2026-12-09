@@ -88,7 +88,7 @@ export function FccTopbar({
         </nav>
       </header>
 
-      <header className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">
+      <header className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4 md:hidden">
         <nav
           aria-label="Navigasi utama"
           className="pointer-events-auto w-fit max-w-full"

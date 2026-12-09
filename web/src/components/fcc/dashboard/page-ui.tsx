@@ -196,5 +196,5 @@ export function ChartLegendItem({
 }
 
 export function PageBottomSpace() {
-  return <div className="h-32 md:h-16" aria-hidden="true" />;
+  return <div className="h-32 md:h-0" aria-hidden="true" />;
 }
