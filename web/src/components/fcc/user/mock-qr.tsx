@@ -52,11 +52,17 @@ const qrPattern = Array.from(
   },
 );
 
-export function MockQr({ className }: { className?: string }) {
+export function MockQr({
+  className,
+  label = "Contoh QR absen Karina",
+}: {
+  className?: string;
+  label?: string;
+}) {
   return (
     <div
       role="img"
-      aria-label="Contoh QR absen Karina"
+      aria-label={label}
       className={cn(
         "grid aspect-square w-full overflow-hidden rounded-xl bg-white p-3",
         className,

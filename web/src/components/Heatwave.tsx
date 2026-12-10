@@ -34,6 +34,7 @@ export interface HeatwaveProps extends HTMLAttributes<HTMLDivElement> {
   clickWave?: boolean;
   paused?: boolean;
   dpr?: number;
+  fallbackSrc?: string;
 }
 
 type Program = { program: WebGLProgram; uniforms: Record<string, WebGLUniformLocation | null> };
@@ -292,6 +293,7 @@ const Heatwave = ({
   clickWave = true,
   paused = false,
   dpr,
+  fallbackSrc,
   className = '',
   ...rest
 }: HeatwaveProps) => {
@@ -299,6 +301,7 @@ const Heatwave = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wakeRef = useRef<(() => void) | null>(null);
   const [generation, setGeneration] = useState(0);
+  const [fallback, setFallback] = useState(false);
   const palette = (Array.isArray(colors) && colors.length ? colors : DEFAULT_COLORS).slice(0, MAX_COLORS).map(String);
   const settings = {
     colors: palette,
@@ -343,10 +346,22 @@ const Heatwave = ({
       stencil: false,
       powerPreference: 'default'
     });
-    if (!gl) return undefined;
+    if (!gl) {
+      setFallback(true);
+      return undefined;
+    }
     const scene = createProgram(gl);
-    if (!scene) return undefined;
+    if (!scene) {
+      setFallback(true);
+      return undefined;
+    }
     const vao = gl.createVertexArray();
+    if (!vao) {
+      setFallback(true);
+      gl.deleteProgram(scene.program);
+      return undefined;
+    }
+    setFallback(false);
     const probe = document.createElement('canvas');
     probe.width = 1;
     probe.height = 1;
@@ -602,6 +617,7 @@ const Heatwave = ({
     const onLost = (event: Event) => {
       event.preventDefault();
       lost = true;
+      setFallback(true);
       cancelAnimationFrame(raf);
       raf = 0;
     };
@@ -650,13 +666,30 @@ const Heatwave = ({
     };
   }, [generation]);
 
+  const [fallbackPurple = '#4a3a9c', fallbackBlue = '#8eb2ea', fallbackGreen = '#6e8c3c', fallbackMint = '#d6f2ef', fallbackGold = '#f2d48c'] = palette;
+  const fallbackGradient = [
+    fallbackSrc ? `url("${fallbackSrc}")` : '',
+    `radial-gradient(ellipse 160% 110% at 50% 108%, #13111b 0%, #13111b 58%, ${fallbackPurple} 66%, ${fallbackBlue} 74%, ${fallbackGreen} 82%, ${fallbackMint} 90%, ${fallbackGold} 97%, #13111b 100%)`
+  ].filter(Boolean).join(', ');
+
   return (
     <div
       ref={containerRef}
       className={['relative h-full w-full overflow-hidden', className].filter(Boolean).join(' ')}
       {...rest}
     >
-      <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" aria-hidden="true" />
+      {fallback ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-cover bg-top"
+          style={{ backgroundColor: '#13111b', backgroundImage: fallbackGradient }}
+        />
+      ) : null}
+      <canvas
+        ref={canvasRef}
+        className={['absolute inset-0 block h-full w-full', fallback ? 'opacity-0' : 'opacity-100'].join(' ')}
+        aria-hidden="true"
+      />
     </div>
   );
 };

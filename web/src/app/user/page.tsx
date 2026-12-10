@@ -1,27 +1,48 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Bell, QrCode, ShieldCheck, Users } from "lucide-react";
 import { QrSheet } from "@/components/fcc/user/qr-sheet";
+import { UserHomeSkeleton } from "@/components/fcc/user/user-home-skeleton";
 import { UserPageShell, UserToast } from "@/components/fcc/user/user-shell";
 import { userMember, userSessions, userToday, userWeek, userWeekSummary } from "@/lib/data/user";
 import { cn } from "@/lib/utils";
+
+const HOME_LOADING_DELAY_MS = 650;
 
 export default function UserHomePage() {
   const [selectedSession, setSelectedSession] = useState(0);
   const [qrOpen, setQrOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   const session = userSessions[selectedSession];
+
+  useEffect(() => {
+    const timeout = window.setTimeout(
+      () => setIsLoading(false),
+      HOME_LOADING_DELAY_MS,
+    );
+
+    return () => window.clearTimeout(timeout);
+  }, []);
 
   function showNotificationNotice() {
     setNotice("Belum ada notifikasi baru.");
   }
 
+  if (isLoading) {
+    return (
+      <UserPageShell>
+        <UserHomeSkeleton />
+      </UserPageShell>
+    );
+  }
+
   return (
     <UserPageShell className="">
-      <section className="px-4 pb-3 pt-4 text-white">
-        <div className="relative flex items-center justify-between gap-3 rounded-[1.75rem] border border-white/25 bg-white/10 px-3.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_18px_40px_rgba(8,18,74,0.16)] backdrop-blur-sm backdrop-saturate-150">
+      <section className="px-6 pb-3 pt-4 text-white">
+        <div className="sticky top-0 z-50 relative flex items-center justify-between gap-3 rounded-[1.75rem] border border-white/25 bg-white/10 px-3.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_18px_40px_rgba(8,18,74,0.16)] backdrop-blur-sm backdrop-saturate-150">
           <div className="min-w-0">
             <p className="font-mono text-[8px] font-light uppercase leading-none tracking-[0.1em] text-white">Selamat sore</p>
             <h1 className="mt-0 truncate text-lg font-semibold leading-none tracking-tight">{userMember.name}</h1>
@@ -35,7 +56,7 @@ export default function UserHomePage() {
           </button>
         </div>
 
-        <div className="mt-5 flex justify-between px-1">
+        <div className="mt-5 flex justify-between px-2">
           {userWeek.map((day) => (
             <div key={`${day.day}-${day.date}`} className="flex w-8 flex-col items-center gap-1.5">
               <span className={cn("text-[10px] font-semibold", day.isToday ? "text-white" : "text-white/60")}>{day.day}</span>
@@ -78,7 +99,7 @@ export default function UserHomePage() {
         </div>
       </section>
 
-      <section className="relative z-10 flex flex-1 flex-col rounded-t-[2.75rem] bg-white px-4 pb-[4.5rem] pt-3 text-[#101633]">
+      <section className="relative z-10 flex flex-1 flex-col rounded-t-[2.75rem] bg-white px-8 pb-[4.5rem] pt-4 text-[#101633]">
         <div className="flex items-start justify-between gap-3">
           <h2 className="text-lg font-extrabold tracking-tight">Pilih sesi hari ini</h2>
           <p className="shrink-0 pt-1 text-right text-[12px] leading-4 text-[#73809c]">{userToday.shortDate}</p>
@@ -129,7 +150,7 @@ export default function UserHomePage() {
           </p>
         </div>
 
-        <div className="mt-3 rounded-[1.5rem] border border-[#efd394] bg-[#fff5dc] p-2.5">
+        <div className="mt-4 rounded-[1.5rem] border border-[#efd394] bg-[#fff5dc] p-2.5">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[13px] font-extrabold leading-5">Member berakhir {userMember.membershipEnds}</p>
