@@ -9,11 +9,12 @@ Semua halaman di bawah ini adalah **frontend dengan data mock**. `/login` adalah
 
 | Route | Layar | Acuan | Isi dan interaksi |
 | --- | --- | --- | --- |
+| `/` | Halaman utama | `Login.png` | Redirect ke `/login`; tidak ada konten terpisah di akar situs. |
 | `/login` | Masuk / pilih peran | `Login.png` | Logo Future Combat Camp, judul, tombol putih **Lanjut sebagai Member**, tombol glass **Lanjut sebagai Visitor**, dan tautan **Registrasi disini**. Latar Heatwave penuh sampai bawah dengan progressive blur; Member membuka `/login/member`, Visitor membuka `/login/visitor`, Registrasi membuka `/login/register`. |
 | `/login/register` | Form Registrasi | `Regist.png` | Kartu glass berisi Nama Lengkap, Email, Nomor Telepon, Umur (pemilih tanggal lahir), Jenis Kelamin, Kelas, dan Kategori. Tombol Registrasi hanya menampilkan toast sukses mock; belum membuat akun. |
 | `/login/member` | Masuk Member | `member.png` | Kartu glass dengan Username/Email dan Kata Sandi. Tombol Masuk membuka `/user` sebagai mock tanpa memeriksa kredensial; tautan Ubah kata sandi menampilkan toast. |
 | `/login/visitor` | Form Visitor | `visitor.png` | Kartu glass berisi Nama Lengkap, Nomor Telepon, Umur (pemilih tanggal lahir), Jenis Kelamin, Kelas, dan Kategori. Tombol QR Absensi membuka drawer QR contoh berstatus menunggu verifikasi admin, tanpa token asli atau masa berlaku. |
-| `/user` | Beranda | `Beranda.png` | Sapaan Karina, minggu 6–13 Des, ringkasan 3 sesi, pilih Sesi 1/2, QR Absen drawer, kartu membership. Dock nav Beranda/Jadwal/Riwayat/Profil tampil di semua route user. |
+| `/user` | Beranda | `Beranda.png` | Sapaan Karina, minggu 6–13 Des, ringkasan 3 sesi, pilih Sesi 1/2, QR Absen drawer, kartu membership. Saat mount, seluruh elemen konten diganti skeleton shadcn selama 650 ms (mock loading). Dock nav Beranda/Jadwal/Riwayat/Profil tampil di semua route user. |
 | `/user/jadwal` | Jadwal | `Jadwal.png` | Kelas Muay Thai Sen · Rab · Jum, sesi 19.00–21.00 dan 21.00–23.00, jadwal minggu ini/depan, tombol Absen hari ini, info kelas Boxing. |
 | `/user/materi` | Materi | `Materi.png` | Kurikulum Boxing 12 pertemuan/4 minggu, toggle Boxing/Muay Thai, accordion materi. Tautan masuk dari Profil; topbar tanpa tombol kembali. |
 | `/user/riwayat` | Riwayat Absensi | `Riwayat.png` | Ringkasan 2 hadir/1 tidak hadir/9 sisa, filter Semua/Hadir/Tidak hadir, daftar riwayat. |
@@ -24,6 +25,7 @@ Semua halaman di bawah ini adalah **frontend dengan data mock**. `/login` adalah
 
 - Data mock: `web/src/lib/data/user.ts` (member, jadwal, absensi, kurikulum, paket, kelas).
 - Shell halaman, topbar, bottom nav, dan toast: `web/src/components/fcc/user/user-shell.tsx`.
+- Skeleton Beranda: `UserHomeSkeleton` di `web/src/components/fcc/user/user-home-skeleton.tsx`, memakai `Skeleton` dari `web/src/components/ui/skeleton.tsx`.
 - Shell halaman publik (login, register, member, visitor; tanpa dock): `PublicPageShell` dan `PublicToast` di `web/src/components/fcc/user/public-shell.tsx`; latar Heatwave penuh sampai bawah. `/login` menambahkan progressive blur lima lapis.
 - Komponen form publik bersama: `PublicFormPage`, `PublicField`, `PublicInput`, `PublicSelect`, `PublicDateField`, dan `PublicSubmitButton` di `web/src/components/fcc/user/public-form.tsx`. Drawer QR visitor ada di `web/src/components/fcc/user/visitor-qr-sheet.tsx` dan memakai `MockQr`.
 - Aset logo login: `web/public/brand/future-combat-camp.png`, diekstrak dari `Login.png` karena tidak ada berkas logo terpisah. Halaman login, register, member, dan visitor memakai Plus Jakarta Sans lewat layout route masing-masing.
@@ -42,6 +44,7 @@ Semua halaman di bawah ini adalah **frontend dengan data mock**. `/login` adalah
 - Profil: tombol Keluar membuka `/login` sebagai mock; belum ada penghapusan sesi.
 - Registrasi: validasi UI lalu toast sukses mock; belum membuat akun atau halaman status.
 - Visitor: validasi UI lalu drawer QR contoh; data yang diisi ditampilkan di drawer.
+- Beranda menampilkan skeleton 650 ms saat mount, lalu data mock dan interaksi aktif.
 - Pilih sesi di Beranda; QR drawer menampilkan sesi yang dipilih.
 - Filter riwayat.
 - Toggle kurikulum dan accordion materi.
@@ -56,5 +59,5 @@ Semua halaman di bawah ini adalah **frontend dengan data mock**. `/login` adalah
 - **Tarif ditunda (Q18).** Semua harga di halaman Perpanjang tetap `Rp [HARGA]`; tidak ada total atau perhitungan otomatis. Tombol pembayaran hanya menampilkan notice. Aturan periode/perpanjangan (Q2/Q3) belum diterapkan.
 - **Materi Muay Thai belum punya isi.** Gambar hanya menyediakan kurikulum Boxing; tab Muay Thai menampilkan keadaan kosong dan tidak mengarang materi.
 - **Materi tidak masuk bottom nav.** Bottom nav desain tetap 4 tab; tautan Materi diletakkan di kartu Keanggotaan Profil.
-- **Belum ada tautan dari `/`.** Halaman user diakses lewat route langsung; halaman publik `/` tetap placeholder agar tidak menambah scope Fase 1.
+- **Akar situs mengarah ke login.** `/` redirect ke `/login`; halaman user tetap diakses lewat alur login mock, bukan dari tautan publik langsung.
 - QR absen adalah pola dekoratif, bukan QR yang dapat dipindai. Verifikasi dan kuota tetap pekerjaan backend Fase 6.

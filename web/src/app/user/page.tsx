@@ -1,21 +1,42 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Bell, QrCode, ShieldCheck } from "lucide-react";
 import { QrSheet } from "@/components/fcc/user/qr-sheet";
+import { UserHomeSkeleton } from "@/components/fcc/user/user-home-skeleton";
 import { UserPageShell, UserToast } from "@/components/fcc/user/user-shell";
 import { userMember, userSessions, userToday, userWeek, userWeekSummary } from "@/lib/data/user";
 import { cn } from "@/lib/utils";
+
+const HOME_LOADING_DELAY_MS = 650;
 
 export default function UserHomePage() {
   const [selectedSession, setSelectedSession] = useState(0);
   const [qrOpen, setQrOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   const session = userSessions[selectedSession];
+
+  useEffect(() => {
+    const timeout = window.setTimeout(
+      () => setIsLoading(false),
+      HOME_LOADING_DELAY_MS,
+    );
+
+    return () => window.clearTimeout(timeout);
+  }, []);
 
   function showNotificationNotice() {
     setNotice("Belum ada notifikasi baru.");
+  }
+
+  if (isLoading) {
+    return (
+      <UserPageShell>
+        <UserHomeSkeleton />
+      </UserPageShell>
+    );
   }
 
   return (
