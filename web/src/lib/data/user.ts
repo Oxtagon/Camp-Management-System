@@ -52,6 +52,7 @@ export const userMember = {
   remainingSessions: 9,
   totalSessions: 12,
   membershipProgress: 28,
+  birthDate: "12 Mei 1998",
   phone: "[NO. HP]",
   email: "[EMAIL]",
 };

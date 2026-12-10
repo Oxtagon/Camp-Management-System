@@ -68,6 +68,8 @@
 | QD36 | 2 | Feedback 2026-12-09 pada `/user/profil`: bagaimana penambahan edit profil tahap pertama? | Ikon pensil diletakkan di kanan topbar Profil dengan gaya tombol bulat glass. Klik menampilkan toast placeholder; form dan penyimpanan edit belum dibuat karena field dan alur edit belum diputuskan. | 2026-12-09 |
 | QD37 | 2 | Feedback 2026-12-10 pada `/user`: bagaimana ukuran teks Beranda? | Skala tipografi Beranda dikecilkan dan padding kartu dirapatkan: nama/judul 18 px, angka sesi utama 44 px, metrik 20 px, label 10–13 px. Pada 1495×766 halaman pas tanpa scroll dan kartu membership berakhir di atas dock; pada 390×1000 tidak ada overflow horizontal maupun vertikal. | 2026-12-10 |
 | QD38 | 2 | Permintaan 2026-12-10: di mana markup QR Absen diletakkan? | Drawer QR dipindahkan dari `web/src/app/user/page.tsx` ke komponen bersama `QrSheet` di `web/src/components/fcc/user/qr-sheet.tsx`. Beranda memakai komponen itu; tidak ada markup QR duplikat di halaman user lain. | 2026-12-10 |
+| QD39 | 2 | Feedback 2026-12-10 pada `/user/profil`: bagaimana penambahan tanggal lahir? | Baris "Tanggal lahir" ditambahkan di kartu Data diri, setelah Nama. Nilai awal berupa placeholder; atas klarifikasi user 2026-12-10 bahwa tanggal lahir akan dipakai, nilai diganti contoh `12 Mei 1998`. Field ini baru tampilan, belum ada di form pendaftaran, skema member, atau PRD bagian 7. | 2026-12-10 |
+| QD40 | 2 | Feedback 2026-12-10 pada `/user`: bagaimana bar join komunitas? | Bar "Join komunitas FCC" ditambahkan di bagian bawah Beranda (setelah kartu masa aktif) dengan tombol `Gabung`. Klik menampilkan toast karena tautan/kanal komunitas belum diputuskan; belum ada API atau tautan luar. | 2026-12-10 |
 
 ## Keputusan Desain Fase 1
 

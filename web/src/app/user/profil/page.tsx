@@ -77,6 +77,7 @@ export default function UserProfilePage() {
           <h3 className="text-base font-extrabold tracking-tight">Data diri</h3>
           <dl className="mt-1.5 divide-y divide-[#edf1f8]">
             <ProfileRow label="Nama" value={userMember.name} />
+            <ProfileRow label="Tanggal lahir" value={userMember.birthDate} />
             <ProfileRow label="No. HP" value={userMember.phone} />
             <ProfileRow label="Email" value={userMember.email} />
           </dl>

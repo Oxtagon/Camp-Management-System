@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Bell, QrCode, ShieldCheck } from "lucide-react";
+import { Bell, QrCode, ShieldCheck, Users } from "lucide-react";
 import { QrSheet } from "@/components/fcc/user/qr-sheet";
 import { UserPageShell, UserToast } from "@/components/fcc/user/user-shell";
 import { userMember, userSessions, userToday, userWeek, userWeekSummary } from "@/lib/data/user";
@@ -143,6 +143,22 @@ export default function UserHomePage() {
           <div className="mt-2.5 h-1.5 rounded-full bg-[#e9d7a1]">
             <div className="h-1.5 rounded-full bg-[#a77a00]" style={{ width: `${userMember.membershipProgress}%` }} />
           </div>
+        </div>
+
+        <div className="mt-3 flex items-center gap-3 rounded-[1.5rem] border border-[#c9d7fb] bg-[#eef3ff] p-2.5">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-blue-800 text-white">
+            <Users className="size-4" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-[13px] font-extrabold leading-5">Join komunitas FCC</p>
+            <p className="text-[10px] leading-4 text-[#687591]">Info latihan dan event di grup member</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setNotice("Tautan komunitas belum tersedia.")}
+            className="shrink-0 rounded-lg bg-blue-800 px-3 py-2 text-[10px] font-bold text-white shadow-[0_8px_18px_rgba(32,70,233,0.22)] transition-transform active:translate-y-px">
+            Gabung
+          </button>
         </div>
       </section>
 
