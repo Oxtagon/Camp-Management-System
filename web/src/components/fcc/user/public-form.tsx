@@ -180,7 +180,7 @@ function formatDateLabel(value: string): string {
 
 export function PublicDateField({ id, value, onChange, className }: { id: string; value: string; onChange: (value: string) => void; className?: string }) {
   const [open, setOpen] = useState(false);
-  const [draftDate, setDraftDate] = useState<Date>(() => parseDateValue(value) ?? new Date());
+  const [draftDate, setDraftDate] = useState<Date | undefined>(() => parseDateValue(value) ?? undefined);
   const label = formatDateLabel(value);
 
   const openPicker = () => {
@@ -189,6 +189,7 @@ export function PublicDateField({ id, value, onChange, className }: { id: string
   };
 
   const handleConfirm = () => {
+    if (!draftDate) return;
     onChange(formatDateValue(draftDate));
     setOpen(false);
   };
