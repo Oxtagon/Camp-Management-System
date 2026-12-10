@@ -110,7 +110,7 @@ Aturan desain: tampilan Admin mengikuti gambar `docs/design/dashboard-admin.jpeg
 - [~] Data mock: contoh pendaftaran
 - [~] Halaman utama dengan tombol Member dan Visit
 - [~] Menu Member dengan pilihan Absen dan Daftar
-- [~] Form pendaftaran member (kategori Pelajar/Umum, validasi di UI)
+- [x] Form pendaftaran member (kategori Pelajar/Umum, validasi di UI) - halaman `/login/register` dibuat dari `Regist.png`; Umur (tanggal lahir) ditambahkan sesuai jawaban user 2026-12-10 (QD42).
 - [~] Halaman status pendaftaran (Pending/Approved/Rejected)
 - [~] State UI: loading, kosong, error, sukses
 
@@ -132,12 +132,11 @@ Aturan desain: tampilan Admin mengikuti gambar `docs/design/dashboard-admin.jpeg
 
 **Tanya dulu:** Q10 (masa berlaku QR), Q9 (login/identifikasi member), Q5 (jadwal untuk data mock; desain memakai 2 sesi per kelas: 19.00–21.00 dan 21.00–23.00), Q6 (kuota Visit).
 
-> **Tambahan 2026-12-09:** atas permintaan user, seluruh layar user di `docs/design` dibuat sebagai UI mock: `/user` (Beranda), `/user/jadwal`, `/user/materi`, `/user/riwayat`, `/user/profil`, dan `/user/perpanjang`; QR Absen berupa drawer di Beranda; dock navigasi pengguna tampil di semua halaman `/user/*` (kecuali dashboard Admin). Ini UI tambahan di luar checklist Fase 2, belum memakai login, QR asli, API, atau tarif. Q5, Q6, Q9, Q10, dan Q18 tetap terbuka; lihat `docs/DECISIONS.md` QD32 dan catatan implementasi halaman user. Halaman Visit, identifikasi member, dan alur error Fase 2 belum selesai. **Update feedback visual 2026-12-09:** latar user memakai Heatwave palette default, kartu Beranda glass transparan, dock ringkas dengan ikon aktif lingkaran, dan topbar user tanpa tombol kembali (QD35). **Update edit profil:** ikon pensil ditambahkan di topbar kanan Profil sebagai placeholder; form edit belum dibuat (QD36). **Update 2026-12-10:** tipografi Beranda dikecilkan dan padding dirapatkan agar pas di 1495×766 (QD37); drawer QR dipisah menjadi komponen `QrSheet` di `web/src/components/fcc/user/qr-sheet.tsx` (QD38).
+> **Tambahan 2026-12-09:** atas permintaan user, seluruh layar user di `docs/design` dibuat sebagai UI mock: `/user` (Beranda), `/user/jadwal`, `/user/materi`, `/user/riwayat`, `/user/profil`, dan `/user/perpanjang`; QR Absen berupa drawer di Beranda; dock navigasi pengguna tampil di semua halaman `/user/*` (kecuali dashboard Admin). Ini UI tambahan di luar checklist Fase 2, belum memakai login, QR asli, API, atau tarif. Q5, Q6, Q9, Q10, dan Q18 tetap terbuka; lihat `docs/DECISIONS.md` QD32 dan catatan implementasi halaman user. Halaman Visit, identifikasi member, dan alur error Fase 2 belum selesai. **Update feedback visual 2026-12-09:** latar user memakai Heatwave palette default, kartu Beranda glass transparan, dock ringkas dengan ikon aktif lingkaran, dan topbar user tanpa tombol kembali (QD35). **Update edit profil:** ikon pensil ditambahkan di topbar kanan Profil sebagai placeholder; form edit belum dibuat (QD36). **Update 2026-12-10:** tipografi Beranda dikecilkan dan padding dirapatkan agar pas di 1495×766 (QD37); drawer QR dipisah menjadi komponen `QrSheet` di `web/src/components/fcc/user/qr-sheet.tsx` (QD38); header Beranda dibuat sticky dan padding kiri-kanan diperbesar ke `px-6` (QD39). **Update 2026-12-10 (2):** halaman publik `/login` dibuat dari `Login.png` sebagai layar pilih peran (Member mock ke `/user`, Visitor/Registrasi toast) dengan Heatwave penuh dan progressive blur dari bawah (QD40); padding kiri-kanan konten section putih Beranda dinaikkan ke `px-8` (QD41). **Update 2026-12-10 (3):** atas permintaan user, `/login/register` (`Regist.png`), `/login/member` (`member.png`), dan `/login/visitor` (`visitor.png`) dibuat sebagai UI mock dengan kartu glass dan form bersama; `/login` sekarang mengarah ke ketiganya. Member Masuk ke `/user` mock, registrasi menampilkan toast, visitor membuka QR contoh. Q9/Q10 tetap terbuka; Q6 tidak diterapkan (QD42).
 
-- [ ] Form Visit (nama, kategori, telepon sesuai kebijakan)
-
-- [ ] Halaman tampilan QR/barcode untuk visit (data mock), termasuk status dan masa berlaku
-- [ ] Halaman identifikasi member sesuai jawaban Q9
+- [x] Form Visit (nama, kategori, telepon sesuai kebijakan) - `/login/visitor` mengikuti `visitor.png`; field Umur, Jenis Kelamin, dan Kelas ditambahkan atas permintaan user 2026-12-10 (QD42). Validasi UI dan submit mock; Q6 belum diterapkan.
+- [~] Halaman tampilan QR/barcode untuk visit (data mock), termasuk status dan masa berlaku - drawer QR contoh dengan status "Menunggu verifikasi admin" sudah ada di `/login/visitor`; masa berlaku menunggu Q10.
+- [~] Halaman identifikasi member sesuai jawaban Q9 - `/login/member` sudah berupa form Username/Email + Kata Sandi mock; Q9 belum dijawab sehingga belum ada autentikasi/identifikasi sebenarnya.
 - [ ] Halaman pilih tanggal, sesi, dan kelas (Boxing/Muay Thai), kuota tersisa dari data mock; badge "Penuh" untuk sesi 20/20, gaya sama dengan kartu Kapasitas di desain
 - [ ] Halaman QR absensi dan halaman status absensi member
 - [ ] Pesan penolakan di UI (membership tidak aktif, sesi penuh, absensi ganda)

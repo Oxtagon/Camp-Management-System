@@ -21,10 +21,11 @@ const userNavigation: {
 export function UserPageShell({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div className="min-h-svh bg-white">
-      <div className={cn("relative mx-auto flex min-h-svh w-full max-w-[480px] flex-col overflow-x-hidden bg-blue-900", className)}>
+      <div className={cn("relative mx-auto flex min-h-svh w-full max-w-[480px] flex-col overflow-x-hidden bg-black", className)}>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <Heatwave
             className="h-full w-full"
+            fallbackSrc="/brand/heatwave-fallback.webp"
             colors={["#4a3a9c", "#8eb2ea", "#6e8c3c", "#d6f2ef", "#f2d48c"]}
             source="bottom"
             heat={0.8}
@@ -47,7 +48,9 @@ export function UserTopBar({ title, right }: { title: string; right?: ReactNode 
   return (
     <header className="relative flex shrink-0 items-center justify-center px-4 pb-4 pt-6 text-white">
       <h1 className="text-xl font-bold tracking-tight">{title}</h1>
-      {right ? <div className="absolute right-4 top-6">{right}</div> : null}
+      {right ?
+        <div className="absolute right-4 top-6">{right}</div>
+      : null}
     </header>
   );
 }

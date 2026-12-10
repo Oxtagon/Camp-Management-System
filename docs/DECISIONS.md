@@ -25,7 +25,7 @@
 | Q11 | 4 | Perangkat scan Admin (kamera HP, webcam, scanner)? | | |
 | Q12 | 1 | Kanal pemberitahuan ke user (halaman status saja, atau WhatsApp/email)? | Halaman status saja; tanpa WhatsApp/email. | 2026-12-03 |
 | Q13 | 3 | Login Admin memakai email atau username? | | |
-| Q14 | 1 | Field wajib form pendaftaran apa saja? | Nama, email, telepon, jenis kelamin, kategori, kelas. | 2026-12-03 |
+| Q14 | 1 | Field wajib form pendaftaran apa saja? | Nama, email, telepon, umur (tanggal lahir), jenis kelamin, kategori, kelas. | 2026-12-10 |
 | Q15 | 5 | Kategori pengeluaran apa saja, dan bukti berupa unggah file atau cukup catatan? | | |
 | Q16 | 4 | Siapa yang boleh koreksi absensi: Admin atau hanya Super Admin? | | |
 | Q17 | 1 | Acuan desain: ada logo, warna, atau contoh tampilan yang harus diikuti? | Admin: `docs/design/dashboard-admin.jpeg`. Halaman publik mengikuti bahasa visual yang sama. | 2026-12-03 |
@@ -68,6 +68,10 @@
 | QD36 | 2 | Feedback 2026-12-09 pada `/user/profil`: bagaimana penambahan edit profil tahap pertama? | Ikon pensil diletakkan di kanan topbar Profil dengan gaya tombol bulat glass. Klik menampilkan toast placeholder; form dan penyimpanan edit belum dibuat karena field dan alur edit belum diputuskan. | 2026-12-09 |
 | QD37 | 2 | Feedback 2026-12-10 pada `/user`: bagaimana ukuran teks Beranda? | Skala tipografi Beranda dikecilkan dan padding kartu dirapatkan: nama/judul 18 px, angka sesi utama 44 px, metrik 20 px, label 10–13 px. Pada 1495×766 halaman pas tanpa scroll dan kartu membership berakhir di atas dock; pada 390×1000 tidak ada overflow horizontal maupun vertikal. | 2026-12-10 |
 | QD38 | 2 | Permintaan 2026-12-10: di mana markup QR Absen diletakkan? | Drawer QR dipindahkan dari `web/src/app/user/page.tsx` ke komponen bersama `QrSheet` di `web/src/components/fcc/user/qr-sheet.tsx`. Beranda memakai komponen itu; tidak ada markup QR duplikat di halaman user lain. | 2026-12-10 |
+| QD39 | 2 | Feedback 2026-12-10 pada `/user`: bagaimana sticky header dan padding kiri-kanan? | Header Beranda dibuat sticky (`sticky top-0 z-50`) sehingga mengikuti scroll; padding kiri-kanan diperbesar dari `px-4` menjadi `px-6` di section atas dan konten bawah agar lebih lega. Terverifikasi pada 1495×766 (sticky aktif, header tetap di atas saat scroll) dan 390×1000 (tidak ada overflow horizontal). | 2026-12-10 |
+| QD40 | 2 | Permintaan 2026-12-10: halaman login user dibuat dari `docs/design/Login.png`; bagaimana bentuk dan alurnya? | Halaman publik `/login` dibuat mengikuti `Login.png`: logo Future Combat Camp diekstrak dari desain ke `web/public/brand/future-combat-camp.png`, judul "Selamat datang di Future Combat Camp", tombol putih "Lanjut sebagai Member", tombol glass "Lanjut sebagai Visitor", dan tautan "Registrasi disini". Latar memakai Heatwave palette yang sama sampai bawah, ditutup progressive blur lima lapis dari bawah agar teks tetap terbaca. Tombol Member mengarah ke `/user` sebagai mock; Visitor dan Registrasi menampilkan toast. Tidak ada form/OTP, registrasi, atau backend karena Q9 dan alur registrasi belum diputuskan. | 2026-12-10 |
+| QD41 | 2 | Feedback 2026-12-10 pada `/user`: bagaimana padding kiri-kanan konten di section putih? | Padding kiri-kanan konten di dalam section putih Beranda ditambah dari `px-6` menjadi `px-8` (24 → 32 px). Kartu sesi, QR, dan membership ikut menyempit; tinggi halaman tetap pas di 1495×766 tanpa scroll dan tidak ada overflow horizontal di 390×1000. Section gelap atas tetap `px-6` sesuai QD39 karena feedback hanya menunjuk konten putih. | 2026-12-10 |
+| QD42 | 1, 2 | Permintaan 2026-12-10: halaman register, member, dan visitor dari `Regist.png`, `member.png`, dan `visitor.png`; bagaimana bentuk dan alurnya? | Tiga route publik baru: `/login/register` (Form Registrasi), `/login/member` (masuk member), dan `/login/visitor` (Form Visitor). Ketiganya memakai Heatwave, logo, kartu glass, dan shell publik yang sama dengan `/login`. Tombol `/login` diarahkan ke Member → `/login/member`, Visitor → `/login/visitor`, Registrasi → `/login/register`. Form registrasi mengikuti desain: Nama, Email, Nomor Telepon, Umur (pemilih tanggal lahir), Jenis Kelamin, Kelas, Kategori; submit hanya menampilkan toast sukses mock dan belum membuat akun. Login member memakai Username/Email + Kata Sandi; Masuk mengarah ke `/user` sebagai mock dan "Ubah kata sandi" menampilkan toast. Form visitor memakai Nama, Nomor Telepon, Umur (pemilih tanggal lahir), Jenis Kelamin, Kelas, Kategori; tombol QR Absensi membuka drawer QR contoh dengan status menunggu verifikasi admin, tanpa token asli atau masa berlaku. `/user/perpanjang` dipertahankan. Semua tanpa autentikasi, API, OTP, atau tarif; Q9 dan Q10 tetap terbuka. | 2026-12-10 |
 
 ## Keputusan Desain Fase 1
 
@@ -145,10 +149,20 @@ Atas permintaan user, semua layar user di `docs/design` dibuat sebagai area `/us
 - Q5, Q9, Q10, dan Q18 masih terbuka. Halaman ini belum memakai login/identifikasi member, belum membuat QR asli, dan belum memakai API; keputusan tersebut tetap diperlukan untuk Fase 6.
 - Belum ada tautan dari halaman publik `/` ke `/user`; halaman user diakses lewat route langsung. Akar `/` tetap placeholder agar tidak menambah scope Fase 1.
 
+## Catatan Implementasi Halaman Publik (2026-12-10)
+
+- Tiga halaman publik baru dibuat dari desain terbaru: `/login/register` (`Regist.png`), `/login/member` (`member.png`), dan `/login/visitor` (`visitor.png`). Folder route berada di `web/src/app/login/register`, `web/src/app/login/member`, dan `web/src/app/login/visitor`; karena itu URL memakai prefix `/login`. Ketiganya memakai `PublicPageShell` sehingga Heatwave, fallback, logo, dan lebar maksimal 480 px sama dengan `/login`.
+- Komponen form bersama ada di `web/src/components/fcc/user/public-form.tsx`: shell kartu glass, label, input, select, pemilih tanggal lahir, dan tombol submit. Judul memakai gradient dengan garis luar gelap seperti desain. Drawer QR visitor ada di `web/src/components/fcc/user/visitor-qr-sheet.tsx` dan memakai `MockQr`.
+- Umur di form registrasi dan visitor diimplementasikan sebagai pemilih tanggal lahir (bukan angka) sesuai jawaban user 2026-12-10. Nilainya hanya state lokal; tidak ada perhitungan umur atau validasi server.
+- `/login` sekarang mengarahkan Member ke `/login/member`, Visitor ke `/login/visitor`, dan Registrasi disini ke `/login/register`. Alur member tetap mock: tombol Masuk di `/login/member` langsung membuka `/user` tanpa memeriksa kredensial.
+- Form registrasi menampilkan toast sukses mock dan belum membuat akun atau halaman status; form visitor membuka QR contoh tanpa token asli, verifikasi, atau masa berlaku. Q9 (cara login/identifikasi member) dan Q10 (masa berlaku QR) tetap terbuka.
+- `/user/perpanjang` tidak diubah. File desain lama `Member.png` sudah tertimpa oleh `member.png` yang baru; halaman perpanjangan tetap dipertahankan atas jawaban user.
+
 ## Perubahan Keputusan
 
 | Tanggal | Kode | Dari | Menjadi | Alasan |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 | Q14 | Nama, email, telepon, jenis kelamin, kategori, kelas | Ditambah Umur (tanggal lahir) pada form registrasi sesuai `Regist.png` | Permintaan user 2026-12-10 |
 | 2026-12-06 | QD26 | Batang bertumpuk member + visit dengan toggle Bulan ini/Semua bulan | Visit menjadi bar terpisah di samping bar member; kartu grafik setinggi kartu di sampingnya | Feedback user pada halaman `/dashboard/kelas` |
 | 2026-12-06 | QD29 | Visit sebagai segmen bertumpuk di bar Boxing/Muay Thai; kartu Absensi lebar penuh | Visit menjadi bar terpisah; kartu Absensi kembali dua kolom bersama kartu Kapasitas | Feedback user pada halaman `/dashboard` |
 | 2026-12-06 | QD7 | Donat Member Boxing/Muay Thai/Visit | Kartu donat dihapus; visit dipindah ke grafik absensi sebagai segmen bertumpuk | Feedback user pada halaman `/dashboard` |
