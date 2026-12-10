@@ -7,10 +7,10 @@ import {
   Bell,
   CalendarDays,
   ChevronDown,
-  LayoutDashboard,
-  ScanLine,
+  House,
+  QrCode,
   Settings,
-  Users,
+  UserRound,
   Wallet,
   type LucideIcon,
 } from "lucide-react";
@@ -58,12 +58,12 @@ const navSections: SidebarSection[] = [
       {
         label: "Dashboard",
         href: "/dashboard",
-        icon: LayoutDashboard,
+        icon: House,
       },
       {
         label: "Member",
         href: "/dashboard/member",
-        icon: Users,
+        icon: UserRound,
       },
       {
         label: "Kelas",
@@ -73,7 +73,7 @@ const navSections: SidebarSection[] = [
       {
         label: "Verifikasi",
         href: "/dashboard/verifikasi",
-        icon: ScanLine,
+        icon: QrCode,
       },
       {
         label: "Keuangan",
@@ -84,8 +84,8 @@ const navSections: SidebarSection[] = [
   },
 ];
 
-const utilityItems = [
-  { label: "Pengaturan", icon: Settings },
+const utilityItems: { label: string; icon: LucideIcon; href?: string }[] = [
+  { label: "Pengaturan", icon: Settings, href: "/dashboard/pengaturan" },
   { label: "Notifikasi", icon: Bell },
 ];
 
@@ -181,14 +181,49 @@ function SidebarAccount() {
       >
         <DropdownMenuLabel>Akun Admin</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem disabled>Profil</DropdownMenuItem>
-        <DropdownMenuItem disabled>Pengaturan</DropdownMenuItem>
+        <DropdownMenuItem render={<Link href="/dashboard/admin" />}>
+          Profil
+        </DropdownMenuItem>
+        <DropdownMenuItem render={<Link href="/dashboard/pengaturan" />}>
+          Pengaturan
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" disabled>
           Keluar
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+  );
+}
+
+function SidebarUtilityItem({
+  item,
+}: {
+  item: { label: string; icon: LucideIcon; href?: string };
+}) {
+  const { isMobile, setOpenMobile } = useSidebar();
+  const Icon = item.icon;
+
+  return (
+    <SidebarMenuItem>
+      <SidebarMenuButton
+        tooltip={item.label}
+        className="h-9 gap-3 rounded-lg px-3 text-sm text-muted-foreground"
+        render={
+          item.href ? (
+            <Link
+              href={item.href}
+              onClick={() => {
+                if (isMobile) setOpenMobile(false);
+              }}
+            />
+          ) : undefined
+        }
+      >
+        <Icon className="size-4" />
+        <span>{item.label}</span>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
   );
 }
 
@@ -223,22 +258,9 @@ export function FccSidebar() {
 
       <SidebarFooter className="gap-1 p-3">
         <SidebarMenu className="gap-1">
-          {utilityItems.map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <SidebarMenuItem key={item.label}>
-                <SidebarMenuButton
-                  type="button"
-                  tooltip={item.label}
-                  className="h-9 gap-3 rounded-lg px-3 text-sm text-muted-foreground"
-                >
-                  <Icon className="size-4" />
-                  <span>{item.label}</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            );
-          })}
+          {utilityItems.map((item) => (
+            <SidebarUtilityItem key={item.label} item={item} />
+          ))}
           <SidebarMenuItem>
             <SidebarAccount />
           </SidebarMenuItem>

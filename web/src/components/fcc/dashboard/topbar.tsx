@@ -7,10 +7,10 @@ import {
   Bell,
   CalendarDays,
   Download,
-  LayoutDashboard,
-  ScanLine,
+  House,
+  QrCode,
   Settings,
-  Users,
+  UserRound,
   Wallet,
 } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -19,15 +19,15 @@ import { cn } from "@/lib/utils";
 import { ExpandableTabs, type TabItem } from "./expandable-tabs";
 
 const primaryNavigation = [
-  { title: "Dashboard", icon: LayoutDashboard, href: "/dashboard" },
-  { title: "Member", icon: Users, href: "/dashboard/member" },
+  { title: "Dashboard", icon: House, href: "/dashboard" },
+  { title: "Member", icon: UserRound, href: "/dashboard/member" },
   { title: "Kelas", icon: CalendarDays, href: "/dashboard/kelas" },
-  { title: "Verifikasi", icon: ScanLine, href: "/dashboard/verifikasi" },
+  { title: "Verifikasi", icon: QrCode, href: "/dashboard/verifikasi" },
   { title: "Keuangan", icon: Wallet, href: "/dashboard/keuangan" },
 ];
 
 const utilityNavigation: TabItem[] = [
-  { title: "Pengaturan", icon: Settings },
+  { title: "Pengaturan", icon: Settings, href: "/dashboard/pengaturan" },
   { title: "Notifikasi", icon: Bell },
   {
     title: "Unduh laporan",
@@ -39,11 +39,18 @@ const utilityNavigation: TabItem[] = [
 
 function NavAccount() {
   return (
-    <Avatar className="size-9 border border-border" title="Admin FCC">
-      <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
-        AD
-      </AvatarFallback>
-    </Avatar>
+    <Link
+      href="/dashboard/admin"
+      aria-label="Profil admin"
+      title="Profil admin"
+      className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+    >
+      <Avatar className="size-9 border border-border">
+        <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
+          AD
+        </AvatarFallback>
+      </Avatar>
+    </Link>
   );
 }
 

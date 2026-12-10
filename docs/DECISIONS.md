@@ -75,6 +75,7 @@
 | QD43 | 1, 2 | Permintaan 2026-12-10: halaman utama aplikasi. | Akar `/` redirect ke `/login`; route login tetap `/login` dan seluruh tautan internal yang sudah ada tidak berubah. | 2026-12-10 |
 | QD44 | 2 | Page feedback 2026-12-10 pada `/user`: bagaimana skeleton setiap elemen? | Beranda menampilkan `UserHomeSkeleton` berbasis `Skeleton` shadcn selama 650 ms saat mount sebagai mock loading, mencakup header, strip minggu, ringkasan, kartu sesi, QR, dan membership; setelah itu data mock tampil. Dock navigasi tetap tampil karena berada di layout. | 2026-12-10 |
 | QD45 | 1, 2 | Permintaan 2026-12-10: logo pada halaman login. | Logo utama di `/login` memakai `web/src/app/icon.png` (route `/icon.png`) dengan ukuran 97×64 seperti sebelumnya, menggantikan `future-combat-camp.png`. Halaman form di bawah `/login/*` belum diubah dan tetap memakai logo lama. | 2026-12-10 |
+| QD46 | 3, 5 | Feedback 2026-12-10 pada `/dashboard`: ikon sidebar sesuai `Beranda.png`, halaman Admin, dan halaman Pengaturan? | Ikon navigasi memakai ikon dock Beranda: Dashboard `House`, Member `UserRound`, Kelas `CalendarDays`, Verifikasi `QrCode`, Keuangan `Wallet`; ikon yang sama dipakai dock mobile. Avatar "AD" membuka `/dashboard/admin` berisi profil admin mock (nama, email/username, role, status, tombol Keluar placeholder). Tab Pengaturan membuka `/dashboard/pengaturan` berisi form profil admin dan ganti kata sandi; simpan hanya mengubah state lokal, tanpa API, autentikasi, atau aturan kata sandi baru. Data mock di `web/src/lib/data/admin.ts`. | 2026-12-10 |
 
 ## Keputusan Desain Fase 1
 
@@ -129,6 +130,14 @@ Gambar `docs/design/dashboard-admin.jpeg` belum tersedia saat implementasi dimul
 - Kartu "Pemasukan per sumber" di dashboard dan Keuangan digabung menjadi tiga batang: Membership Umum, Membership Pelajar, dan Visit (Visit Umum + Visit Pelajar = Rp 13,0 jt). Penggabungan dilakukan di `incomeSources` (`lib/data/dashboard.ts`) agar kedua halaman konsisten. Batang di Keuangan memakai `h-5` dengan jarak baris `space-y-2.5` (QD27–QD28, feedback user 2026-12-06).
 - Kartu Absensi dashboard memakai tiga bar per periode: Boxing, Muay Thai, dan Visit (gabungan visit Boxing + Muay Thai), dengan total kelas tetap 253 dan 219 serta visit 23 dan 24. Kartu donat "Member dan visit" dan kartu "Uang masuk dan keluar" dihapus; kartu Kapasitas sesi dipindah ke samping Absensi per minggu (QD29–QD30, feedback user 2026-12-06). Angka Visit 14 di KPI Uang masuk tetap berasal dari transaksi, bukan absensi.
 - Token `--primary` di `dashboard.css` diubah dari biru ke `#171717` agar pil aktif sesuai warna gelap pada gambar desain. Token ini dipakai shell dashboard FCC.
+
+## Catatan Implementasi Profil Admin dan Pengaturan (2026-12-10)
+
+- Ikon sidebar dan dock mobile disamakan dengan ikon dock `Beranda.png`: `House` (Dashboard), `UserRound` (Member), `CalendarDays` (Kelas), `QrCode` (Verifikasi), dan `Wallet` (Keuangan). Keuangan tidak punya padanan ikon di Beranda, jadi tetap memakai `Wallet` (QD46).
+- Avatar "AD" di topbar dan menu akun sidebar membuka `/dashboard/admin`; tab Pengaturan di topbar, sidebar, dan menu akun membuka `/dashboard/pengaturan`.
+- `/dashboard/admin` menampilkan profil admin mock dari `web/src/lib/data/admin.ts`; tombol Keluar nonaktif sampai autentikasi Fase 6.
+- `/dashboard/pengaturan` berisi form profil (nama, email/username) dan ganti kata sandi. Simpan hanya mengubah state lokal dan menampilkan notice; tidak ada API, hash, sesi, atau aturan kata sandi baru. Q13 (email/username) dan Q18 (tarif) tetap terbuka.
+- Cek visual 2026-12-10: `/dashboard`, `/dashboard/admin`, dan `/dashboard/pengaturan` tampil di 1638×895; pada 390×844 `scrollWidth = 390` (tidak ada overflow horizontal). Form pengaturan dapat di-scroll dan tidak tertutup dock karena `PageBottomSpace`.
 
 ## Catatan Implementasi Halaman User (2026-12-09)
 
