@@ -21,7 +21,7 @@ export function UserHomeSkeleton() {
             <Skeleton className="h-4 w-24 rounded-full bg-white/40" />
           </div>
 
-          <Skeleton className="absolute left-1/2 top-1/2 h-4 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/35" />
+          <Skeleton className="absolute left-1/2 top-1/2 h-7 w-10 -translate-x-1/2 -translate-y-1/2 rounded-md bg-white/30" />
 
           <Skeleton className="ml-auto size-8 rounded-full bg-white/25" />
         </div>
@@ -73,13 +73,15 @@ export function UserHomeSkeleton() {
           {sessionSlots.map((slot) => (
             <div
               key={slot}
-              className="min-h-[67px] rounded-[1.25rem] border border-[#dce4f4] p-2"
+              className="min-h-[60px] rounded-[1.25rem] border border-[#dce4f4] p-3"
             >
-              <div className="flex items-start justify-between gap-2">
-                <Skeleton className="h-4 w-14 rounded-full bg-[#e6ebf5]" />
-                <Skeleton className="size-5 rounded-full bg-[#e6ebf5]" />
+              <div className="flex items-center gap-2.5">
+                <Skeleton className="size-[18px] shrink-0 rounded-md bg-[#e6ebf5]" />
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <Skeleton className="h-4 w-14 rounded-full bg-[#e6ebf5]" />
+                  <Skeleton className="h-3 w-24 rounded-full bg-[#e6ebf5]" />
+                </div>
               </div>
-              <Skeleton className="mt-2 h-4 w-24 rounded-full bg-[#e6ebf5]" />
             </div>
           ))}
         </div>

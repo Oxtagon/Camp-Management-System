@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { UserPageShell, UserTopBar } from "@/components/fcc/user/user-shell";
+import { UserMaterialSkeleton } from "@/components/fcc/user/user-page-skeletons";
+import { useUserPageLoading } from "@/hooks/use-user-page-loading";
 import { userCurricula, type CurriculumLesson } from "@/lib/data/user";
 import { cn } from "@/lib/utils";
 
@@ -17,8 +19,17 @@ export default function UserMaterialPage() {
   const [selectedCurriculum, setSelectedCurriculum] =
     useState<CurriculumKey>("boxing");
   const [openLesson, setOpenLesson] = useState<number | null>(1);
+  const isLoading = useUserPageLoading();
 
   const curriculum = userCurricula[selectedCurriculum];
+
+  if (isLoading) {
+    return (
+      <UserPageShell>
+        <UserMaterialSkeleton />
+      </UserPageShell>
+    );
+  }
 
   return (
     <UserPageShell>

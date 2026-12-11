@@ -1,31 +1,34 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+<<<<<<< HEAD
 import { Bell, QrCode, ShieldCheck, Users } from "lucide-react";
+=======
+import { Bell, Flame, QrCode, ShieldCheck } from "lucide-react";
+>>>>>>> cd5645f (update UI user)
 import { QrSheet } from "@/components/fcc/user/qr-sheet";
 import { UserHomeSkeleton } from "@/components/fcc/user/user-home-skeleton";
 import { UserPageShell, UserToast } from "@/components/fcc/user/user-shell";
+import { PaymentMethods, type PaymentMethod } from "@/components/ui/payment-methods";
+import { useUserPageLoading } from "@/hooks/use-user-page-loading";
 import { userMember, userSessions, userToday, userWeek, userWeekSummary } from "@/lib/data/user";
 import { cn } from "@/lib/utils";
 
-const HOME_LOADING_DELAY_MS = 650;
+const sessionOptions: PaymentMethod[] = userSessions.map((option) => ({
+  id: option.id,
+  label: option.label,
+  description: option.time,
+  icon: <Flame className="size-[18px]" strokeWidth={1.8} />,
+}));
 
 export default function UserHomePage() {
   const [selectedSession, setSelectedSession] = useState(0);
   const [qrOpen, setQrOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const isLoading = useUserPageLoading();
   const session = userSessions[selectedSession];
-
-  useEffect(() => {
-    const timeout = window.setTimeout(
-      () => setIsLoading(false),
-      HOME_LOADING_DELAY_MS,
-    );
-
-    return () => window.clearTimeout(timeout);
-  }, []);
 
   function showNotificationNotice() {
     setNotice("Belum ada notifikasi baru.");
@@ -48,7 +51,14 @@ export default function UserHomePage() {
             <h1 className="mt-0 truncate text-lg font-semibold leading-none tracking-tight">{userMember.name}</h1>
           </div>
 
-          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-mono text-sm font-normal tracking-tight">{userToday.time}</span>
+          <Image
+            src="/brand/future-combat-camp-logo.webp"
+            alt="Future Combat Camp"
+            width={480}
+            height={335}
+            priority
+            className="pointer-events-none absolute left-1/2 top-1/2 h-7 w-auto -translate-x-1/2 -translate-y-1/2 object-contain drop-shadow-[0_0_3px_rgba(255,255,255,0.35)]"
+          />
 
           <button type="button" onClick={showNotificationNotice} aria-label="Notifikasi" className="relative ml-auto flex size-8 shrink-0 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20">
             <Bell className="size-3.5" />
@@ -105,30 +115,16 @@ export default function UserHomePage() {
           <p className="shrink-0 pt-1 text-right text-[12px] leading-4 text-[#73809c]">{userToday.shortDate}</p>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-2.5">
-          {userSessions.map((option, index) => {
-            const active = selectedSession === index;
-
-            return (
-              <button
-                key={option.id}
-                type="button"
-                onClick={() => setSelectedSession(index)}
-                aria-pressed={active}
-                className={cn("min-w-0 rounded-[1.25rem] border p-2 text-left transition-colors", active ? "border-[#2046e9] bg-[#eef3ff] shadow-[inset_0_0_0_1px_rgba(32,70,233,0.12)]" : "border-[#dce4f4] bg-white hover:bg-[#f8faff]")}>
-                <div className="flex items-start justify-between gap-2">
-                  <span className="text-[13px] font-bold">{option.label}</span>
-                  <span className={cn("mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border-2", active ? "border-blue-900" : "border-[#b9c7e8]")}>
-                    {active ?
-                      <span className="size-2 rounded-full bg-blue-900" />
-                    : null}
-                  </span>
-                </div>
-                <p className="mt-1 text-[15px] font-bold tracking-tight">{option.time}</p>
-              </button>
-            );
-          })}
-        </div>
+        <PaymentMethods
+          methods={sessionOptions}
+          value={session.id}
+          onValueChange={(id) => {
+            const nextIndex = userSessions.findIndex((option) => option.id === id);
+            if (nextIndex >= 0) setSelectedSession(nextIndex);
+          }}
+          aria-label="Pilih sesi hari ini"
+          className="mt-3"
+        />
 
         <div className="mt-3 rounded-[1.5rem] bg-[#f5f7ff] p-2.5">
           <div className="flex items-start justify-between gap-3">
@@ -183,7 +179,7 @@ export default function UserHomePage() {
         </div>
       </section>
 
-      <UserToast message={notice} onClose={() => setNotice(null)} className="bottom-24" />
+      <UserToast message={notice} onClose={() => setNotice(null)} />
       <QrSheet open={qrOpen} onOpenChange={setQrOpen} session={session} />
     </UserPageShell>
   );

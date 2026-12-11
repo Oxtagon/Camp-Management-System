@@ -4,10 +4,21 @@ import { useState } from "react";
 import Link from "next/link";
 import { BookOpen, ChevronRight, Pencil } from "lucide-react";
 import { UserPageShell, UserTopBar, UserToast } from "@/components/fcc/user/user-shell";
+import { UserProfileSkeleton } from "@/components/fcc/user/user-page-skeletons";
+import { useUserPageLoading } from "@/hooks/use-user-page-loading";
 import { userMember } from "@/lib/data/user";
 
 export default function UserProfilePage() {
   const [notice, setNotice] = useState<string | null>(null);
+  const isLoading = useUserPageLoading();
+
+  if (isLoading) {
+    return (
+      <UserPageShell>
+        <UserProfileSkeleton />
+      </UserPageShell>
+    );
+  }
 
   return (
     <UserPageShell>
@@ -79,7 +90,7 @@ export default function UserProfilePage() {
         </Link>
       </section>
 
-      <UserToast message={notice} onClose={() => setNotice(null)} className="bottom-24" />
+      <UserToast message={notice} onClose={() => setNotice(null)} />
     </UserPageShell>
   );
 }

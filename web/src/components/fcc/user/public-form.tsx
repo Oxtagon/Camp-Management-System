@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Children, isValidElement, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
-import { CalendarDays, X, type LucideIcon } from "lucide-react";
+import { CalendarDays, Eye, EyeOff, X, type LucideIcon } from "lucide-react";
 import { AnimatedDropdown, type AnimatedDropdownOption } from "@/components/ui/animated-dropdown";
 import { DateWheelPicker } from "@/components/ui/date-wheel-picker";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -39,7 +39,7 @@ export function PublicFormPage({
           cardClassName,
         )}>
         {title ?
-          <h1 className={cn("mx-auto mb-4 w-fit bg-clip-text text-center text-[28px] font-black leading-8 tracking-[-0.045em] text-white ")}>{title}</h1>
+          <h1 className={cn("mx-auto mb-4 w-fit text-center text-[28px] font-black leading-8 tracking-[-0.045em]", titleTone === "gold" ? "text-[#f5d967]" : "text-white")}>{title}</h1>
         : null}
 
         {children}
@@ -64,6 +64,27 @@ export function PublicField({ label, htmlFor, required, children, className }: {
 
 export function PublicInput({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cn(fieldClass, className)} {...props} />;
+}
+
+export function PublicPasswordInput({ className, ...props }: Omit<InputHTMLAttributes<HTMLInputElement>, "type">) {
+  const [visible, setVisible] = useState(false);
+
+  return (
+    <div className="relative">
+      <input type={visible ? "text" : "password"} className={cn(fieldClass, "pr-11", className)} {...props} />
+      <button
+        type="button"
+        onClick={() => setVisible((current) => !current)}
+        onMouseDown={(event) => event.preventDefault()}
+        aria-label={visible ? "Sembunyikan password" : "Tampilkan password"}
+        aria-pressed={visible}
+        className="absolute right-1 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center text-[#4d465d] transition-colors hover:bg-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+        {visible ?
+          <EyeOff className="size-4" />
+        : <Eye className="size-4" />}
+      </button>
+    </div>
+  );
 }
 
 function getSelectOptions(children: ReactNode): AnimatedDropdownOption[] {
@@ -142,7 +163,7 @@ export function PublicSelect({
         onChange={handleChange}
         leadingIcon={LeadingIcon}
         disabled={disabled}
-        triggerClassName={cn(fieldClass, "flex cursor-pointer items-center gap-2 text-left", className)}
+        triggerClassName={cn(fieldClass, "flex cursor-pointer items-center gap-2 bg-none bg-transparent text-left", className)}
       />
     </div>
   );

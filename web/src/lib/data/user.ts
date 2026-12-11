@@ -34,6 +34,9 @@ export type UserAttendanceStatus = "present" | "absent" | "not-started";
 
 export type UserAttendanceRecord = {
   id: string;
+  date: number;
+  /** Zero-based month, matching JavaScript's Date API. */
+  month: number;
   dateLabel: string;
   className: string;
   status: UserAttendanceStatus;
@@ -172,6 +175,13 @@ export const userScheduleWeeks: UserScheduleWeek[] = [
   },
 ];
 
+export const userScheduleCalendar = {
+  year: 2026,
+  /** Zero-based month: 11 = Desember. */
+  month: 11,
+  today: 9,
+} as const;
+
 export const userOtherClass = {
   name: "Boxing",
   days: "Sel · Kam · Sab",
@@ -189,6 +199,8 @@ export const userAttendanceSummary = {
 export const userAttendanceRecords: UserAttendanceRecord[] = [
   {
     id: "rab-9",
+    date: 9,
+    month: 11,
     dateLabel: "Rab, 9 Des · Sesi 1 · 19.00",
     className: "Muay Thai",
     status: "not-started",
@@ -197,6 +209,8 @@ export const userAttendanceRecords: UserAttendanceRecord[] = [
   },
   {
     id: "sen-7",
+    date: 7,
+    month: 11,
     dateLabel: "Sen, 7 Des · Sesi 1 · 19.00",
     className: "Muay Thai",
     status: "present",
@@ -205,6 +219,8 @@ export const userAttendanceRecords: UserAttendanceRecord[] = [
   },
   {
     id: "jum-4",
+    date: 4,
+    month: 11,
     dateLabel: "Jum, 4 Des · Sesi 2 · 21.00",
     className: "Muay Thai",
     status: "present",
@@ -213,6 +229,8 @@ export const userAttendanceRecords: UserAttendanceRecord[] = [
   },
   {
     id: "rab-2",
+    date: 2,
+    month: 11,
     dateLabel: "Rab, 2 Des · Sesi 1 · 19.00",
     className: "Muay Thai",
     status: "absent",
@@ -221,6 +239,8 @@ export const userAttendanceRecords: UserAttendanceRecord[] = [
   },
   {
     id: "jum-27",
+    date: 27,
+    month: 10,
     dateLabel: "Jum, 27 Nov · Sesi 1 · 19.00",
     className: "Muay Thai",
     status: "present",

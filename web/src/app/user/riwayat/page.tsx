@@ -1,12 +1,18 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Clock, X } from "lucide-react";
 import { UserPageShell, UserTopBar } from "@/components/fcc/user/user-shell";
+import { UserHistorySkeleton } from "@/components/fcc/user/user-page-skeletons";
+import {
+  CellToCardCalendarExpansion,
+  type CellToCardCalendarEvent,
+  type CellToCardLegendItem,
+} from "@/components/ui/cell-to-card-calendar-expansion";
+import { useUserPageLoading } from "@/hooks/use-user-page-loading";
 import {
   userAttendanceRecords,
   userAttendanceSummary,
-  type UserAttendanceStatus,
+  userScheduleCalendar,
 } from "@/lib/data/user";
 import { cn } from "@/lib/utils";
 
@@ -18,29 +24,22 @@ const filters: { id: AttendanceFilter; label: string }[] = [
   { id: "absent", label: "Tidak hadir" },
 ];
 
-const statusStyles: Record<
-  UserAttendanceStatus,
-  { badge: string; icon: typeof Check; iconClass: string }
-> = {
-  present: {
-    badge: "bg-[#dcf8e7] text-[#1e8450]",
-    icon: Check,
-    iconClass: "size-3.5",
-  },
-  absent: {
-    badge: "bg-[#ffe3e6] text-[#c53b4a]",
-    icon: X,
-    iconClass: "size-3.5",
-  },
-  "not-started": {
-    badge: "bg-[#eef1f7] text-[#66738e]",
-    icon: Clock,
-    iconClass: "size-3.5",
-  },
-};
+const attendanceLegend: CellToCardLegendItem[] = [
+  { label: "Hadir", tone: "present" },
+  { label: "Tidak hadir", tone: "absent" },
+  { label: "Belum mulai", tone: "not-started" },
+];
+
+const earliestAttendanceMonth = Math.min(
+  ...userAttendanceRecords.map((record) => record.month),
+);
 
 export default function UserHistoryPage() {
   const [filter, setFilter] = useState<AttendanceFilter>("all");
+  const [calendarMonth, setCalendarMonth] = useState<number>(
+    userScheduleCalendar.month,
+  );
+  const isLoading = useUserPageLoading();
 
   const records = useMemo(
     () =>
@@ -49,6 +48,29 @@ export default function UserHistoryPage() {
       ),
     [filter],
   );
+
+  const attendanceEvents: CellToCardCalendarEvent[] = records
+    .filter((record) => record.month === calendarMonth)
+    .map((record) => {
+      const [, ...sessionParts] = record.dateLabel.split(" · ");
+      const description = [...sessionParts, record.detail].filter(Boolean).join(" · ");
+
+      return {
+        date: record.date,
+        title: record.className,
+        description,
+        badge: record.statusLabel,
+        status: record.status,
+      };
+    });
+
+  if (isLoading) {
+    return (
+      <UserPageShell>
+        <UserHistorySkeleton />
+      </UserPageShell>
+    );
+  }
 
   return (
     <UserPageShell>
@@ -109,56 +131,30 @@ export default function UserHistoryPage() {
           })}
         </div>
 
-        <div className="mt-5 space-y-3">
-          {records.map((record) => {
-            const style = statusStyles[record.status];
-            const Icon = style.icon;
-            const isAbsent = record.status === "absent";
-
-            return (
-              <article
-                key={record.id}
-                className={cn(
-                  "rounded-[1.5rem] border p-4",
-                  isAbsent
-                    ? "border-[#ffc9cf] bg-[#fff1f3]"
-                    : "border-[#e5eaf4] bg-white",
-                )}
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <p className="min-w-0 text-[11px] font-medium leading-5 text-[#8490a8]">
-                    {record.dateLabel}
-                  </p>
-                  <span
-                    className={cn(
-                      "flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold",
-                      style.badge,
-                    )}
-                  >
-                    <Icon className={style.iconClass} />
-                    {record.statusLabel}
-                  </span>
-                </div>
-
-                <p className="mt-2 text-base font-bold">{record.className}</p>
-                <p
-                  className={cn(
-                    "mt-1 text-[13px] leading-5",
-                    isAbsent ? "text-[#c53b4a]" : "text-[#6f7c95]",
-                  )}
-                >
-                  {record.detail}
-                </p>
-              </article>
-            );
-          })}
-
-          {records.length === 0 ? (
-            <div className="rounded-[1.5rem] border border-dashed border-[#dce4f4] px-4 py-8 text-center text-sm text-[#8490a8]">
-              Belum ada riwayat untuk filter ini.
-            </div>
-          ) : null}
-        </div>
+        <CellToCardCalendarExpansion
+          year={userScheduleCalendar.year}
+          month={calendarMonth}
+          today={
+            calendarMonth === userScheduleCalendar.month
+              ? userScheduleCalendar.today
+              : undefined
+          }
+          events={attendanceEvents}
+          eyebrow="Riwayat absensi"
+          legend={attendanceLegend}
+          legendPosition="bottom"
+          onPreviousMonth={() =>
+            setCalendarMonth((month) => Math.max(earliestAttendanceMonth, month - 1))
+          }
+          onNextMonth={() =>
+            setCalendarMonth((month) =>
+              Math.min(userScheduleCalendar.month, month + 1),
+            )
+          }
+          previousMonthDisabled={calendarMonth <= earliestAttendanceMonth}
+          nextMonthDisabled={calendarMonth >= userScheduleCalendar.month}
+          className="mt-5"
+        />
       </section>
     </UserPageShell>
   );

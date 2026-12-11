@@ -53,7 +53,7 @@ export default function VisitorPage() {
             </PublicField>
 
             <PublicField label="Jenis Kelamin" htmlFor="visitor-gender" required>
-              <PublicSelect id="visitor-gender" name="gender" required defaultValue="">
+              <PublicSelect id="visitor-gender" name="gender" leadingIcon={UserRound} required defaultValue="">
                 <option value="" disabled>
                   Jenis kelamin
                 </option>
