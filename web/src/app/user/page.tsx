@@ -3,11 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-<<<<<<< HEAD
-import { Bell, QrCode, ShieldCheck, Users } from "lucide-react";
-=======
-import { Bell, Flame, QrCode, ShieldCheck } from "lucide-react";
->>>>>>> cd5645f (update UI user)
+import { Bell, Flame, QrCode, ShieldCheck, Users } from "lucide-react";
 import { QrSheet } from "@/components/fcc/user/qr-sheet";
 import { UserHomeSkeleton } from "@/components/fcc/user/user-home-skeleton";
 import { UserPageShell, UserToast } from "@/components/fcc/user/user-shell";
