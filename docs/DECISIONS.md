@@ -76,6 +76,7 @@
 | QD44 | 2 | Page feedback 2026-12-10 pada `/user`: bagaimana skeleton setiap elemen? | Beranda menampilkan `UserHomeSkeleton` berbasis `Skeleton` shadcn selama 650 ms saat mount sebagai mock loading, mencakup header, strip minggu, ringkasan, kartu sesi, QR, dan membership; setelah itu data mock tampil. Dock navigasi tetap tampil karena berada di layout. | 2026-12-10 |
 | QD45 | 1, 2 | Permintaan 2026-12-10: logo pada halaman login. | Logo utama di `/login` memakai `web/src/app/icon.png` (route `/icon.png`) dengan ukuran 97×64 seperti sebelumnya, menggantikan `future-combat-camp.png`. Halaman form di bawah `/login/*` belum diubah dan tetap memakai logo lama. | 2026-12-10 |
 | QD46 | 3, 5 | Feedback 2026-12-10 pada `/dashboard`: ikon sidebar sesuai `Beranda.png`, halaman Admin, dan halaman Pengaturan? | Ikon navigasi memakai ikon dock Beranda: Dashboard `House`, Member `UserRound`, Kelas `CalendarDays`, Verifikasi `QrCode`, Keuangan `Wallet`; ikon yang sama dipakai dock mobile. Avatar "AD" membuka `/dashboard/admin` berisi profil admin mock (nama, email/username, role, status, tombol Keluar placeholder). Tab Pengaturan membuka `/dashboard/pengaturan` berisi form profil admin dan ganti kata sandi; simpan hanya mengubah state lokal, tanpa API, autentikasi, atau aturan kata sandi baru. Data mock di `web/src/lib/data/admin.ts`. | 2026-12-10 |
+| QD47 | 2, 3, 4 | Permintaan 2026-12-12: sinkronkan data user ke dashboard dengan dummy JSON. Sampai mana cakupannya dan tanggal mana yang dipakai? | Satu `web/src/lib/data/dummy.json` menjadi sumber data profil, membership, jadwal, dan absensi Karina serta daftar member. Karina muncul di halaman Member dan rekap absensi dashboard; KPI dashboard tetap 122/472/Rp 48,5 jt/Rp 21,2 jt. Tanggal "hari ini" disamakan ke Rabu, 9 Des 2026, sedangkan KPI bulanan tetap November 2026. Tanpa API atau database. | 2026-12-12 |
 
 ## Keputusan Desain Fase 1
 
@@ -170,6 +171,15 @@ Atas permintaan user, semua layar user di `docs/design` dibuat sebagai area `/us
 - `/login` sekarang mengarahkan Member ke `/login/member`, Visitor ke `/login/visitor`, dan Registrasi disini ke `/login/register`. Alur member tetap mock: tombol Masuk di `/login/member` langsung membuka `/user` tanpa memeriksa kredensial.
 - Form registrasi menampilkan toast sukses mock dan belum membuat akun atau halaman status; form visitor membuka QR contoh tanpa token asli, verifikasi, atau masa berlaku. Q9 (cara login/identifikasi member) dan Q10 (masa berlaku QR) tetap terbuka.
 - `/user/perpanjang` tidak diubah. File desain lama `Member.png` sudah tertimpa oleh `member.png` yang baru; halaman perpanjangan tetap dipertahankan atas jawaban user.
+
+## Catatan Implementasi Sinkronisasi Data User–Dashboard (2026-12-12)
+
+- Atas permintaan user, `web/src/lib/data/dummy.json` menjadi satu sumber data mock untuk profil, membership, jadwal, dan absensi Karina serta daftar member. `user.ts` dan `member.ts` membaca JSON itu; `classes.ts` memakai nama/kelas Karina dari JSON yang sama untuk satu baris rekap absensi (QD47).
+- Karina ditambahkan ke daftar member sebagai baris terakhir dengan status `Aktif`, kategori mock `Umum` (profil user tidak menyebut kategori), kelas Muay Thai, masa aktif 1–31 Des 2026, dan sisa 22 hari. Angka ringkasan member (167/122/14/31/5) tidak diubah agar tetap cocok dengan acuan desain.
+- Tanggal "hari ini" disamakan ke Rabu, 9 Des 2026. Tanggal berakhir member yang berstatus "Akan berakhir" digeser enam hari (Andi 11 Des, Siti 12 Des, Budi 14 Des, Dewi 16 Des) beserta `daysLeft` dan riwayat perpanjangan; kartu "Segera berakhir" di dashboard kini diturunkan dari daftar member yang sama. Rekap absensi Kelas memakai tanggal 9 Des 2026 dan input tanggal default `2026-12-09`.
+- KPI dashboard tetap memakai angka acuan desain: 122 member aktif, 472 absensi November, Rp 48,5 jt masuk, Rp 21,2 jt keluar. Data absensi/keuangan November tidak dihitung ulang dari JSON.
+- Baris rekap Karina berstatus `Pending` dengan waktu `—` dan catatan "Absen belum dipindai" karena QR absen di halaman user baru dibuka pukul 18.45; ini hanya status tampilan mock, bukan alur verifikasi baru.
+- Tidak ada API, database, autentikasi, atau perhitungan server. Semua halaman masih memakai lapisan data mock Fase 1–5.
 
 ## Perubahan Keputusan
 

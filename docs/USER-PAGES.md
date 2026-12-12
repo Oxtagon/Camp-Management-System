@@ -1,7 +1,6 @@
 # Halaman User (Mock UI)
 
-Tanggal: 2026-12-09 (diperbarui 2026-12-10)  
-Acuan: `docs/design/Login.png`, `Regist.png`, `member.png`, `visitor.png`, `Beranda.png`, `Jadwal.png`, `Riwayat.png`, `Profil.png`, `Materi.png`, `Member.png`, `Drawer.png`
+Tanggal: 2026-12-09 (diperbarui 2026-12-12) · Acuan: `docs/design/Login.png`, `Regist.png`, `member.png`, `visitor.png`, `Beranda.png`, `Jadwal.png`, `Riwayat.png`, `Profil.png`, `Materi.png`, `Member.png`, `Drawer.png`
 
 Semua halaman di bawah ini adalah **frontend dengan data mock**. `/login` adalah layar pilihan peran; `/login/register`, `/login/member`, dan `/login/visitor` adalah halaman publik baru dari desain terbaru. Folder route ketiganya berada di dalam `web/src/app/login/`, sehingga URL-nya memakai prefix `/login`. Belum ada autentikasi, API, database, QR asli, atau perhitungan tarif. Keputusan produk yang belum final tetap merujuk ke `PRD.md` dan `docs/DECISIONS.md`.
 
@@ -23,7 +22,7 @@ Semua halaman di bawah ini adalah **frontend dengan data mock**. `/login` adalah
 
 ## Data dan komponen
 
-- Data mock: `web/src/lib/data/user.ts` (member, jadwal, absensi, kurikulum, paket, kelas).
+- Data mock bersama: `web/src/lib/data/dummy.json` (profil, membership, jadwal, absensi Karina, dan daftar member). `user.ts`, `member.ts`, dan `classes.ts` membacanya; kurikulum, paket, dan kelas perpanjangan tetap di `user.ts` (QD47). Tanggal acuan halaman user dan dashboard adalah Rabu, 9 Des 2026.
 - Shell halaman, topbar, bottom nav, dan toast: `web/src/components/fcc/user/user-shell.tsx`.
 - Skeleton Beranda: `UserHomeSkeleton` di `web/src/components/fcc/user/user-home-skeleton.tsx`, memakai `Skeleton` dari `web/src/components/ui/skeleton.tsx`.
 - Shell halaman publik (login, register, member, visitor; tanpa dock): `PublicPageShell` dan `PublicToast` di `web/src/components/fcc/user/public-shell.tsx`; latar Heatwave penuh sampai bawah. `/login` menambahkan progressive blur lima lapis.
