@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, History, Home, UserRound, X, type LucideIcon } from "lucide-react";
+import { CalendarDays, History, Home, UserRound, type LucideIcon } from "lucide-react";
 import Heatwave from "@/components/Heatwave";
+import { LiquidNotification } from "@/components/ui/liquid-glass-notification";
 import { cn } from "@/lib/utils";
 
 const userNavigation: {
@@ -82,23 +83,15 @@ export function UserBottomNav() {
   );
 }
 
-export function UserToast({ message, onClose, className }: { message: string | null; onClose: () => void; className?: string }) {
-  useEffect(() => {
-    if (!message) return;
-
-    const timeout = window.setTimeout(onClose, 3600);
-
-    return () => window.clearTimeout(timeout);
-  }, [message, onClose]);
-
+export function UserToast({ message, onClose }: { message: string | null; onClose: () => void }) {
   if (!message) return null;
 
   return (
-    <div role="status" className={cn("fixed inset-x-4 z-[60] mx-auto flex max-w-[420px] items-center gap-2 rounded-2xl bg-[#101b4d] px-4 py-3 text-sm font-medium text-white shadow-[0_16px_40px_rgba(8,18,74,0.32)]", className)}>
-      <span className="min-w-0 flex-1">{message}</span>
-      <button type="button" onClick={onClose} aria-label="Tutup pemberitahuan" className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/80">
-        <X className="size-4" />
-      </button>
-    </div>
+    <LiquidNotification
+      title="Pemberitahuan"
+      message={message}
+      duration={3600}
+      onClose={onClose}
+    />
   );
 }

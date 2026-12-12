@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { UserPageShell, UserTopBar, UserToast } from "@/components/fcc/user/user-shell";
+import { UserRenewalSkeleton } from "@/components/fcc/user/user-page-skeletons";
+import { useUserPageLoading } from "@/hooks/use-user-page-loading";
 import {
   userMember,
   userMembershipClasses,
@@ -13,6 +15,15 @@ export default function UserRenewalPage() {
   const [selectedPackage, setSelectedPackage] = useState("3-bulan");
   const [selectedClass, setSelectedClass] = useState("muay-thai");
   const [notice, setNotice] = useState<string | null>(null);
+  const isLoading = useUserPageLoading();
+
+  if (isLoading) {
+    return (
+      <UserPageShell>
+        <UserRenewalSkeleton />
+      </UserPageShell>
+    );
+  }
 
   return (
     <UserPageShell>
@@ -126,11 +137,7 @@ export default function UserRenewalPage() {
         </button>
       </section>
 
-      <UserToast
-        message={notice}
-        onClose={() => setNotice(null)}
-        className="bottom-24"
-      />
+      <UserToast message={notice} onClose={() => setNotice(null)} />
     </UserPageShell>
   );
 }

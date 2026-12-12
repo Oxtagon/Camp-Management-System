@@ -7,6 +7,7 @@ import {
   PublicField,
   PublicFormPage,
   PublicInput,
+  PublicPasswordInput,
   PublicSubmitButton,
 } from "@/components/fcc/user/public-form";
 
@@ -39,10 +40,9 @@ export default function MemberLoginPage() {
           </PublicField>
 
           <PublicField label="Kata Sandi" htmlFor="member-password" required>
-            <PublicInput
+            <PublicPasswordInput
               id="member-password"
               name="password"
-              type="password"
               autoComplete="current-password"
               placeholder="••••••••••"
               required
@@ -68,11 +68,7 @@ export default function MemberLoginPage() {
         </form>
       </PublicFormPage>
 
-      <PublicToast
-        message={notice}
-        onClose={() => setNotice(null)}
-        className="bottom-6"
-      />
+      <PublicToast message={notice} onClose={() => setNotice(null)} />
     </PublicPageShell>
   );
 }
